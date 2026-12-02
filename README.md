@@ -41,7 +41,7 @@ off to play the open scene. The sample scripts the scenes use are in `Samples/Sc
 | Script | On | Does |
 |---|---|---|
 | XRRig | the play area | the session; head, controllers and hands; renders both eyes |
-| XRUIPointer | the rig | a laser at world-space UI: the trigger (or a pinch) clicks, drags sliders and scrollbars |
+| XRUIPointer | the rig | world-space UI with your hands: a fingertip (or a controller's tip) touching a panel presses it, and drags while it stays; or a laser, the trigger (or a pinch) clicking and dragging |
 | XRLocomotion | the rig | walk (left stick), snap or smooth turn (right stick), teleport (right stick forward, aim, let go) |
 | XRGrabbable | an object | grab with the grip (or a fist), let go to drop or throw |
 | XRHandModel | a hand model under the rig | places its pieces on the hand's joints, finger by finger |
@@ -182,6 +182,14 @@ With the rig's *Simulator* at 1 (when there's no headset: the default) or 2 (alw
 Scripts and tests can drive it too: `XRSimulator::SetHandPose`, `SetTrigger`, `SetGrip`,
 `SetThumbstick`, `SetButton`, `SetHeadPose`, `SetHandTracking` (a tracked hand with each
 finger's curl, and a pinch on any finger), then `XRSimulator::Release()`.
+
+## Addons
+
+Packages that add to this one are listed under it in the Package Manager (they're packages of
+their own, with `AddonFor: OpenXR`). Installing one installs what it needs.
+
+- **XR Browser**: the Web Browser package's browser in a window of its own (Create > XR > Web
+  Browser): touch, lasers, a thumbstick to scroll, a keyboard, a bar to move it by.
 
 ## How it works
 Each eye is rendered with `RenderTexture::RenderScene` from the eye's pose and field of view, and
