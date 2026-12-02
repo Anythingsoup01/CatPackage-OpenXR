@@ -5,9 +5,7 @@
 #include <openxr/openxr.h>
 #include <openxr/openxr_platform.h>
 
-#include <glm/glm.hpp>
-#include <glm/gtc/quaternion.hpp>
-
+#include <algorithm>
 #include <cstring>
 #include <string>
 #include <utility>
@@ -20,12 +18,14 @@
 //                         scene from the eye into a RenderTexture and have it copied into the image
 //   (engine, frame N)     renders and copies, then submits it all
 //   (frame N+1's update)  give the images back and end frame N: the runtime shows it
-// Everything goes through the script core (Graphics, RenderTexture): no engine code involved.
+// Without a headset it keeps looking for one. Everything goes through the script core.
 // ---------------------------------------------------------------------------------------------
+
+using namespace XRDetail;
 
 namespace {
 
-constexpr int kButtonCount = 4;
+constexpr int kButtons = (int)XRButton::Count, kTouches = (int)XRTouch::Count;
 
 struct Eye {
   XrSwapchain Swapchain = XR_NULL_HANDLE;
@@ -35,24 +35,22 @@ struct Eye {
   bool Acquired = false;
 };
 
-struct Hand {
+struct HandIO {
   XrPath Path = XR_NULL_PATH;
   XrSpace Grip = XR_NULL_HANDLE, Aim = XR_NULL_HANDLE;
-  XRPose GripPose, AimPose;
-  float Trigger = 0.0f, Squeeze = 0.0f;
-  Vector2 Stick{0.0f, 0.0f};
-  bool Buttons[kButtonCount] = {};
+  XrHandTrackerEXT Tracker = XR_NULL_HANDLE;
 };
 
+// The instance outlives sessions: it stays while the rig waits for a headset.
 struct Session {
   XrInstance Instance = XR_NULL_HANDLE;
+  bool HandTrackingExtension = false;
   XrSystemId System = XR_NULL_SYSTEM_ID;
   XrSession Handle = XR_NULL_HANDLE;
   XrSpace AppSpace = XR_NULL_HANDLE, ViewSpace = XR_NULL_HANDLE;
   XrSessionState State = XR_SESSION_STATE_UNKNOWN;
   XrEnvironmentBlendMode BlendMode = XR_ENVIRONMENT_BLEND_MODE_OPAQUE;
-  bool Running = false;
-  std::string RuntimeName, SystemName;
+  bool Running = false, Lost = false, InstanceLost = false;
 
   Eye Eyes[2];
   XrView Views[2] = {{XR_TYPE_VIEW}, {XR_TYPE_VIEW}};
@@ -61,43 +59,31 @@ struct Session {
   XrActionSet Actions = XR_NULL_HANDLE;
   XrAction GripPose = XR_NULL_HANDLE, AimPose = XR_NULL_HANDLE, Trigger = XR_NULL_HANDLE, Squeeze = XR_NULL_HANDLE,
            Stick = XR_NULL_HANDLE, Haptic = XR_NULL_HANDLE;
-  XrAction Buttons[kButtonCount] = {};
-  Hand Hands[2];
-  XRPose Head;
+  XrAction Buttons[4] = {};  // primary, secondary, menu, thumbstick click
+  XrAction Touches[kTouches] = {};
+  HandIO Hands[2];
+  PFN_xrLocateHandJointsEXT LocateJoints = nullptr;
 
   bool FramePending = false, Rendered = false;
   XrTime DisplayTime = 0;
 };
 
-Session *s_Session = nullptr; // (the running rig's)
+Session *s_XR = nullptr;
+enum class Status { Idle, NoRuntime, NoHeadset, Connected } s_Status = Status::Idle;
 
 bool Check(XrResult result, const char *what) {
   if (XR_SUCCEEDED(result))
     return true;
   char text[XR_MAX_RESULT_STRING_SIZE] = "";
-  if (s_Session && s_Session->Instance)
-    xrResultToString(s_Session->Instance, result, text);
+  if (s_XR && s_XR->Instance)
+    xrResultToString(s_XR->Instance, result, text);
   Console::Error("XR: {} failed ({} {})", what, (int)result, text);
   return false;
 }
 
 XRPose ToPose(const XrPosef &p, bool valid) {
-  XRPose out;
-  out.Position = Vector3(p.position.x, p.position.y, p.position.z);
-  out.Rotation = Vector4(p.orientation.x, p.orientation.y, p.orientation.z, p.orientation.w);
-  out.Valid = valid;
-  return out;
-}
-
-glm::quat ToQuat(const Vector4 &q) { return glm::quat(q.A, q.X, q.Y, q.Z); }
-
-// A tracked pose onto an object under the rig.
-void Apply(Object &object, const XRPose &pose) {
-  if (!object || !pose.Valid)
-    return;
-  object.transform().local_position() = pose.Position;
-  const glm::vec3 euler = glm::eulerAngles(ToQuat(pose.Rotation));
-  object.transform().local_rotation() = Vector3(euler.x, euler.y, euler.z);
+  return MakePose({p.position.x, p.position.y, p.position.z}, glm::quat(p.orientation.w, p.orientation.x, p.orientation.y, p.orientation.z),
+                  valid);
 }
 
 XRPose Locate(XrSpace space, XrSpace base, XrTime time) {
@@ -108,46 +94,51 @@ XRPose Locate(XrSpace space, XrSpace base, XrTime time) {
   return ToPose(loc.pose, valid);
 }
 
-template <typename Fn> Fn Proc(XrInstance instance, const char *name) {
+template <typename Fn> Fn Proc(const char *name) {
   PFN_xrVoidFunction fn = nullptr;
-  xrGetInstanceProcAddr(instance, name, &fn);
+  xrGetInstanceProcAddr(s_XR->Instance, name, &fn);
   return reinterpret_cast<Fn>(fn);
 }
 
 XrPath Path(const char *path) {
   XrPath out = XR_NULL_PATH;
-  xrStringToPath(s_Session->Instance, path, &out);
+  xrStringToPath(s_XR->Instance, path, &out);
   return out;
 }
+
+// ---- Input actions ----
 
 XrAction MakeAction(XrActionType type, const char *name, const char *label) {
   XrActionCreateInfo info{XR_TYPE_ACTION_CREATE_INFO};
   info.actionType = type;
   std::strncpy(info.actionName, name, XR_MAX_ACTION_NAME_SIZE - 1);
   std::strncpy(info.localizedActionName, label, XR_MAX_LOCALIZED_ACTION_NAME_SIZE - 1);
-  XrPath hands[2] = {s_Session->Hands[0].Path, s_Session->Hands[1].Path};
+  XrPath hands[2] = {s_XR->Hands[0].Path, s_XR->Hands[1].Path};
   info.countSubactionPaths = 2;
   info.subactionPaths = hands;
   XrAction action = XR_NULL_HANDLE;
-  Check(xrCreateAction(s_Session->Actions, &info, &action), name);
+  Check(xrCreateAction(s_XR->Actions, &info, &action), name);
   return action;
 }
 
-// Bindings for one controller type; a runtime without it just says no.
-void Suggest(const char *profile, const std::vector<std::pair<XrAction, const char *>> &bindings) {
+using Bindings = std::vector<std::pair<XrAction, std::string>>;
+
+// Bindings for one controller type; a runtime without that type just says no.
+void Suggest(const char *profile, const Bindings &bindings) {
   std::vector<XrActionSuggestedBinding> list;
   for (const auto &[action, path] : bindings)
     if (action)
-      list.push_back({action, Path(path)});
+      if (const XrPath p = Path(path.c_str()))
+        list.push_back({action, p});
   XrInteractionProfileSuggestedBinding info{XR_TYPE_INTERACTION_PROFILE_SUGGESTED_BINDING};
   info.interactionProfile = Path(profile);
   info.suggestedBindings = list.data();
   info.countSuggestedBindings = (uint32_t)list.size();
-  xrSuggestInteractionProfileBindings(s_Session->Instance, &info);
+  xrSuggestInteractionProfileBindings(s_XR->Instance, &info);
 }
 
 bool CreateInput() {
-  Session &s = *s_Session;
+  Session &s = *s_XR;
   s.Hands[0].Path = Path("/user/hand/left");
   s.Hands[1].Path = Path("/user/hand/right");
   XrActionSetCreateInfo setInfo{XR_TYPE_ACTION_SET_CREATE_INFO};
@@ -160,63 +151,90 @@ bool CreateInput() {
   s.Trigger = MakeAction(XR_ACTION_TYPE_FLOAT_INPUT, "trigger", "Trigger");
   s.Squeeze = MakeAction(XR_ACTION_TYPE_FLOAT_INPUT, "squeeze", "Grip");
   s.Stick = MakeAction(XR_ACTION_TYPE_VECTOR2F_INPUT, "thumbstick", "Thumbstick");
-  s.Buttons[(int)XRButton::Primary] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "primary", "Primary Button");
-  s.Buttons[(int)XRButton::Secondary] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "secondary", "Secondary Button");
-  s.Buttons[(int)XRButton::Menu] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "menu", "Menu");
-  s.Buttons[(int)XRButton::ThumbstickClick] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "thumbstick_click", "Thumbstick Click");
+  s.Buttons[0] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "primary", "Primary Button");
+  s.Buttons[1] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "secondary", "Secondary Button");
+  s.Buttons[2] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "menu", "Menu");
+  s.Buttons[3] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "thumbstick_click", "Thumbstick Click");
+  s.Touches[(int)XRTouch::Trigger] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "trigger_touch", "Trigger Touch");
+  s.Touches[(int)XRTouch::Thumbstick] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "thumbstick_touch", "Thumbstick Touch");
+  s.Touches[(int)XRTouch::Primary] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "primary_touch", "Primary Touch");
+  s.Touches[(int)XRTouch::Secondary] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "secondary_touch", "Secondary Touch");
   s.Haptic = MakeAction(XR_ACTION_TYPE_VIBRATION_OUTPUT, "haptic", "Vibration");
 
+  auto both = [](Bindings &b, XrAction a, const std::string &input) {
+    b.push_back({a, "/user/hand/left/" + input});
+    b.push_back({a, "/user/hand/right/" + input});
+  };
+  auto common = [&](Bindings &b) {
+    both(b, s.GripPose, "input/grip/pose");
+    both(b, s.AimPose, "input/aim/pose");
+    both(b, s.Haptic, "output/haptic");
+  };
   const XrAction primary = s.Buttons[0], secondary = s.Buttons[1], menu = s.Buttons[2], click = s.Buttons[3];
-  auto both = [](std::vector<std::pair<XrAction, const char *>> &list, XrAction a, const char *left, const char *right) {
-    list.push_back({a, left});
-    list.push_back({a, right});
-  };
-  auto common = [&](std::vector<std::pair<XrAction, const char *>> &b) {
-    both(b, s.GripPose, "/user/hand/left/input/grip/pose", "/user/hand/right/input/grip/pose");
-    both(b, s.AimPose, "/user/hand/left/input/aim/pose", "/user/hand/right/input/aim/pose");
-    both(b, s.Haptic, "/user/hand/left/output/haptic", "/user/hand/right/output/haptic");
-  };
+  const XrAction tTrigger = s.Touches[0], tStick = s.Touches[1], tPrimary = s.Touches[2], tSecondary = s.Touches[3];
   { // the simplest: every runtime has it
-    std::vector<std::pair<XrAction, const char *>> b;
+    Bindings b;
     common(b);
-    both(b, s.Trigger, "/user/hand/left/input/select/click", "/user/hand/right/input/select/click");
-    both(b, menu, "/user/hand/left/input/menu/click", "/user/hand/right/input/menu/click");
+    both(b, s.Trigger, "input/select/click");
+    both(b, menu, "input/menu/click");
     Suggest("/interaction_profiles/khr/simple_controller", b);
   }
   { // Quest / Rift
-    std::vector<std::pair<XrAction, const char *>> b;
+    Bindings b;
     common(b);
-    both(b, s.Trigger, "/user/hand/left/input/trigger/value", "/user/hand/right/input/trigger/value");
-    both(b, s.Squeeze, "/user/hand/left/input/squeeze/value", "/user/hand/right/input/squeeze/value");
-    both(b, s.Stick, "/user/hand/left/input/thumbstick", "/user/hand/right/input/thumbstick");
-    both(b, click, "/user/hand/left/input/thumbstick/click", "/user/hand/right/input/thumbstick/click");
+    both(b, s.Trigger, "input/trigger/value");
+    both(b, s.Squeeze, "input/squeeze/value");
+    both(b, s.Stick, "input/thumbstick");
+    both(b, click, "input/thumbstick/click");
+    both(b, tTrigger, "input/trigger/touch");
+    both(b, tStick, "input/thumbstick/touch");
     b.push_back({primary, "/user/hand/left/input/x/click"});
     b.push_back({secondary, "/user/hand/left/input/y/click"});
+    b.push_back({tPrimary, "/user/hand/left/input/x/touch"});
+    b.push_back({tSecondary, "/user/hand/left/input/y/touch"});
     b.push_back({primary, "/user/hand/right/input/a/click"});
     b.push_back({secondary, "/user/hand/right/input/b/click"});
+    b.push_back({tPrimary, "/user/hand/right/input/a/touch"});
+    b.push_back({tSecondary, "/user/hand/right/input/b/touch"});
     b.push_back({menu, "/user/hand/left/input/menu/click"});
     Suggest("/interaction_profiles/oculus/touch_controller", b);
   }
   { // Valve Index
-    std::vector<std::pair<XrAction, const char *>> b;
+    Bindings b;
     common(b);
-    both(b, s.Trigger, "/user/hand/left/input/trigger/value", "/user/hand/right/input/trigger/value");
-    both(b, s.Squeeze, "/user/hand/left/input/squeeze/value", "/user/hand/right/input/squeeze/value");
-    both(b, s.Stick, "/user/hand/left/input/thumbstick", "/user/hand/right/input/thumbstick");
-    both(b, click, "/user/hand/left/input/thumbstick/click", "/user/hand/right/input/thumbstick/click");
-    both(b, primary, "/user/hand/left/input/a/click", "/user/hand/right/input/a/click");
-    both(b, secondary, "/user/hand/left/input/b/click", "/user/hand/right/input/b/click");
+    both(b, s.Trigger, "input/trigger/value");
+    both(b, s.Squeeze, "input/squeeze/value");
+    both(b, s.Stick, "input/thumbstick");
+    both(b, click, "input/thumbstick/click");
+    both(b, tTrigger, "input/trigger/touch");
+    both(b, tStick, "input/thumbstick/touch");
+    both(b, primary, "input/a/click");
+    both(b, secondary, "input/b/click");
+    both(b, tPrimary, "input/a/touch");
+    both(b, tSecondary, "input/b/touch");
+    both(b, menu, "input/system/click");
     Suggest("/interaction_profiles/valve/index_controller", b);
   }
   { // HTC Vive wands
-    std::vector<std::pair<XrAction, const char *>> b;
+    Bindings b;
     common(b);
-    both(b, s.Trigger, "/user/hand/left/input/trigger/value", "/user/hand/right/input/trigger/value");
-    both(b, s.Squeeze, "/user/hand/left/input/squeeze/click", "/user/hand/right/input/squeeze/click");
-    both(b, s.Stick, "/user/hand/left/input/trackpad", "/user/hand/right/input/trackpad");
-    both(b, click, "/user/hand/left/input/trackpad/click", "/user/hand/right/input/trackpad/click");
-    both(b, menu, "/user/hand/left/input/menu/click", "/user/hand/right/input/menu/click");
+    both(b, s.Trigger, "input/trigger/value");
+    both(b, s.Squeeze, "input/squeeze/click");
+    both(b, s.Stick, "input/trackpad");
+    both(b, click, "input/trackpad/click");
+    both(b, tStick, "input/trackpad/touch");
+    both(b, menu, "input/menu/click");
     Suggest("/interaction_profiles/htc/vive_controller", b);
+  }
+  { // Windows Mixed Reality
+    Bindings b;
+    common(b);
+    both(b, s.Trigger, "input/trigger/value");
+    both(b, s.Squeeze, "input/squeeze/click");
+    both(b, s.Stick, "input/thumbstick");
+    both(b, click, "input/thumbstick/click");
+    both(b, menu, "input/menu/click");
+    Suggest("/interaction_profiles/microsoft/motion_controller", b);
   }
 
   XrSessionActionSetsAttachInfo attach{XR_TYPE_SESSION_ACTION_SETS_ATTACH_INFO};
@@ -224,7 +242,7 @@ bool CreateInput() {
   attach.actionSets = &s.Actions;
   if (!Check(xrAttachSessionActionSets(s.Handle, &attach), "attaching the input actions"))
     return false;
-  for (Hand &h : s.Hands)
+  for (HandIO &h : s.Hands)
     for (auto [action, space] : {std::pair{s.GripPose, &h.Grip}, std::pair{s.AimPose, &h.Aim}}) {
       XrActionSpaceCreateInfo info{XR_TYPE_ACTION_SPACE_CREATE_INFO};
       info.action = action;
@@ -235,8 +253,27 @@ bool CreateInput() {
   return true;
 }
 
-void ReadInput() {
-  Session &s = *s_Session;
+void UpdateProfiles() {
+  Session &s = *s_XR;
+  for (int h = 0; h < 2; ++h) {
+    XrInteractionProfileState state{XR_TYPE_INTERACTION_PROFILE_STATE};
+    std::string name;
+    if (XR_SUCCEEDED(xrGetCurrentInteractionProfile(s.Handle, s.Hands[h].Path, &state)) && state.interactionProfile) {
+      char text[XR_MAX_PATH_LENGTH] = "";
+      uint32_t length = 0;
+      xrPathToString(s.Instance, state.interactionProfile, XR_MAX_PATH_LENGTH, &length, text);
+      name = text;
+    }
+    Get().Hands[h].Profile = name;
+  }
+}
+
+// Presses with hysteresis: firmly in to press, well out to let go.
+void Threshold(bool &button, float value) { button = button ? value > 0.45f : value > 0.7f; }
+
+void ReadControllers() {
+  Session &s = *s_XR;
+  State &st = Get();
   const bool focused = s.State == XR_SESSION_STATE_FOCUSED;
   if (focused) {
     XrActiveActionSet active{s.Actions, XR_NULL_PATH};
@@ -245,34 +282,108 @@ void ReadInput() {
     sync.activeActionSets = &active;
     xrSyncActions(s.Handle, &sync);
   }
-  for (Hand &h : s.Hands) {
-    h.GripPose = Locate(h.Grip, s.AppSpace, s.DisplayTime);
-    h.AimPose = Locate(h.Aim, s.AppSpace, s.DisplayTime);
+  for (int h = 0; h < 2; ++h) {
+    HandState &hand = st.Hands[h];
     XrActionStateGetInfo get{XR_TYPE_ACTION_STATE_GET_INFO};
-    get.subactionPath = h.Path;
+    get.subactionPath = s.Hands[h].Path;
+    XrActionStatePose pose{XR_TYPE_ACTION_STATE_POSE};
+    get.action = s.GripPose;
+    const bool active = focused && XR_SUCCEEDED(xrGetActionStatePose(s.Handle, &get, &pose)) && pose.isActive;
+    hand.Source = active ? XRInputSource::Controller : XRInputSource::None;
+    hand.Grip = active ? Locate(s.Hands[h].Grip, s.AppSpace, s.DisplayTime) : XRPose{};
+    hand.Aim = active ? Locate(s.Hands[h].Aim, s.AppSpace, s.DisplayTime) : XRPose{};
     auto readFloat = [&](XrAction action) {
       XrActionStateFloat state{XR_TYPE_ACTION_STATE_FLOAT};
       get.action = action;
-      return focused && XR_SUCCEEDED(xrGetActionStateFloat(s.Handle, &get, &state)) && state.isActive ? state.currentState : 0.0f;
+      return active && XR_SUCCEEDED(xrGetActionStateFloat(s.Handle, &get, &state)) && state.isActive ? state.currentState : 0.0f;
     };
-    h.Trigger = readFloat(s.Trigger);
-    h.Squeeze = readFloat(s.Squeeze);
+    auto readBool = [&](XrAction action) {
+      XrActionStateBoolean state{XR_TYPE_ACTION_STATE_BOOLEAN};
+      get.action = action;
+      return active && action && XR_SUCCEEDED(xrGetActionStateBoolean(s.Handle, &get, &state)) && state.isActive && state.currentState;
+    };
+    hand.Trigger = readFloat(s.Trigger);
+    hand.Squeeze = readFloat(s.Squeeze);
     XrActionStateVector2f stick{XR_TYPE_ACTION_STATE_VECTOR2F};
     get.action = s.Stick;
-    h.Stick = focused && XR_SUCCEEDED(xrGetActionStateVector2f(s.Handle, &get, &stick)) && stick.isActive
-                  ? Vector2(stick.currentState.x, stick.currentState.y)
-                  : Vector2(0.0f, 0.0f);
-    for (int b = 0; b < kButtonCount; ++b) {
-      XrActionStateBoolean state{XR_TYPE_ACTION_STATE_BOOLEAN};
-      get.action = s.Buttons[b];
-      h.Buttons[b] = focused && XR_SUCCEEDED(xrGetActionStateBoolean(s.Handle, &get, &state)) && state.isActive && state.currentState;
+    hand.Stick = active && XR_SUCCEEDED(xrGetActionStateVector2f(s.Handle, &get, &stick)) && stick.isActive
+                     ? Vector2(stick.currentState.x, stick.currentState.y)
+                     : Vector2(0.0f, 0.0f);
+    for (int b = 0; b < 4; ++b)
+      hand.Buttons[b] = readBool(s.Buttons[b]);
+    Threshold(hand.Buttons[(int)XRButton::Trigger], hand.Trigger);
+    Threshold(hand.Buttons[(int)XRButton::Grip], hand.Squeeze);
+    for (int t = 0; t < kTouches; ++t)
+      hand.Touches[t] = readBool(s.Touches[t]);
+  }
+}
+
+// ---- Hand tracking ----
+
+void ReadHands() {
+  Session &s = *s_XR;
+  State &st = Get();
+  for (int h = 0; h < 2; ++h) {
+    HandState &hand = st.Hands[h];
+    hand.Tracked = false;
+    if (!s.Hands[h].Tracker || !s.LocateJoints)
+      continue;
+    XrHandJointLocationEXT joints[XR_HAND_JOINT_COUNT_EXT];
+    XrHandJointLocationsEXT locations{XR_TYPE_HAND_JOINT_LOCATIONS_EXT};
+    locations.jointCount = XR_HAND_JOINT_COUNT_EXT;
+    locations.jointLocations = joints;
+    XrHandJointsLocateInfoEXT info{XR_TYPE_HAND_JOINTS_LOCATE_INFO_EXT};
+    info.baseSpace = s.AppSpace;
+    info.time = s.DisplayTime;
+    if (XR_FAILED(s.LocateJoints(s.Hands[h].Tracker, &info, &locations)) || !locations.isActive)
+      continue;
+    hand.Tracked = true;
+    for (int j = 0; j < XR_HAND_JOINT_COUNT_EXT; ++j) {
+      const bool valid = (joints[j].locationFlags & XR_SPACE_LOCATION_POSITION_VALID_BIT) != 0;
+      hand.Joints[j] = ToPose(joints[j].pose, valid);
+      hand.Radii[j] = joints[j].radius;
     }
   }
 }
 
+// What a tracked hand does, as controller input: pinch as the trigger, a fist as the grip, the
+// palm as the grip pose, a ray from the shoulder through the pinch as the aim.
+void HandsAsControllers() {
+  State &st = Get();
+  for (int h = 0; h < 2; ++h) {
+    HandState &hand = st.Hands[h];
+    if (!hand.Tracked || hand.Source == XRInputSource::Controller)
+      continue;
+    auto at = [&](XRHandJoint j) { return V(hand.Joints[(int)j].Position); };
+    const float pinchGap = glm::distance(at(XRHandJoint::ThumbTip), at(XRHandJoint::IndexTip));
+    hand.Pinch = std::clamp((0.05f - pinchGap) / (0.05f - 0.015f), 0.0f, 1.0f);
+    const glm::vec3 palm = at(XRHandJoint::Palm);
+    float curl = 0.0f;
+    for (XRHandJoint tip : {XRHandJoint::IndexTip, XRHandJoint::MiddleTip, XRHandJoint::RingTip, XRHandJoint::LittleTip})
+      curl += glm::distance(at(tip), palm) * 0.25f;
+    hand.Fist = std::clamp((0.09f - curl) / (0.09f - 0.045f), 0.0f, 1.0f);
+
+    hand.Source = XRInputSource::HandTracking;
+    hand.Grip = hand.Joints[(int)XRHandJoint::Palm];
+    // The aim: from an estimated shoulder through the point between thumb and index.
+    const glm::vec3 head = V(st.Head.Position);
+    const glm::quat yaw = glm::angleAxis(glm::eulerAngles(Q(st.Head.Rotation)).y, glm::vec3(0, 1, 0));
+    const glm::vec3 shoulder = head + yaw * glm::vec3(h == 0 ? -0.18f : 0.18f, -0.15f, 0.0f);
+    const glm::vec3 through = (at(XRHandJoint::IndexProximal) + at(XRHandJoint::ThumbProximal)) * 0.5f;
+    const glm::vec3 forward = glm::normalize(through - shoulder);
+    hand.Aim = MakePose(through, glm::quatLookAt(forward, glm::vec3(0, 1, 0)), hand.Joints[(int)XRHandJoint::Palm].Valid);
+    hand.Trigger = hand.Pinch;
+    hand.Squeeze = hand.Fist;
+    Threshold(hand.Buttons[(int)XRButton::Trigger], hand.Trigger);
+    Threshold(hand.Buttons[(int)XRButton::Grip], hand.Squeeze);
+  }
+}
+
+// ---- Frames ----
+
 // Frame N, after the engine submitted it: the images back to the runtime, and the frame shown.
 void EndPendingFrame() {
-  Session &s = *s_Session;
+  Session &s = *s_XR;
   if (!s.FramePending)
     return;
   bool all = s.Rendered;
@@ -294,55 +405,62 @@ void EndPendingFrame() {
   end.environmentBlendMode = s.BlendMode;
   end.layerCount = all ? 1 : 0;
   end.layers = all ? layers : nullptr;
-  Check(xrEndFrame(s.Handle, &end), "ending the frame");
+  xrEndFrame(s.Handle, &end);
   s.FramePending = false;
   s.Rendered = false;
 }
 
 void PollEvents() {
-  Session &s = *s_Session;
+  Session &s = *s_XR;
   XrEventDataBuffer event{XR_TYPE_EVENT_DATA_BUFFER};
   while (xrPollEvent(s.Instance, &event) == XR_SUCCESS) {
-    if (event.type == XR_TYPE_EVENT_DATA_SESSION_STATE_CHANGED) {
-      const auto *changed = reinterpret_cast<const XrEventDataSessionStateChanged *>(&event);
-      s.State = changed->state;
+    if (event.type == XR_TYPE_EVENT_DATA_SESSION_STATE_CHANGED && s.Handle) {
+      s.State = reinterpret_cast<const XrEventDataSessionStateChanged *>(&event)->state;
       if (s.State == XR_SESSION_STATE_READY) {
         XrSessionBeginInfo begin{XR_TYPE_SESSION_BEGIN_INFO};
         begin.primaryViewConfigurationType = XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO;
         s.Running = Check(xrBeginSession(s.Handle, &begin), "starting the session");
         if (s.Running)
-          Console::Log("XR: running on {}", s.SystemName);
+          Console::Log("XR: running on {}", Get().SystemName);
       } else if (s.State == XR_SESSION_STATE_STOPPING) {
         xrEndSession(s.Handle);
         s.Running = false;
       } else if (s.State == XR_SESSION_STATE_EXITING || s.State == XR_SESSION_STATE_LOSS_PENDING) {
         s.Running = false;
-        Console::Warning("XR: the runtime ended the session");
+        s.Lost = true;
       }
+    } else if (event.type == XR_TYPE_EVENT_DATA_INTERACTION_PROFILE_CHANGED && s.Handle) {
+      UpdateProfiles();
     } else if (event.type == XR_TYPE_EVENT_DATA_INSTANCE_LOSS_PENDING) {
       s.Running = false;
-      Console::Warning("XR: the runtime is going away");
+      s.Lost = s.InstanceLost = true;
     }
     event = {XR_TYPE_EVENT_DATA_BUFFER};
   }
 }
 
-void Destroy() {
-  if (!s_Session)
-    return;
-  Session &s = *s_Session;
-  if (s.FramePending)
+// ---- Setting up and tearing down ----
+
+void DestroySession() {
+  Session &s = *s_XR;
+  if (s.FramePending && s.Handle)
     EndPendingFrame();
+  s.FramePending = false;
   for (Eye &eye : s.Eyes) {
     eye.Target.Release();
     if (eye.Swapchain)
       xrDestroySwapchain(eye.Swapchain);
+    eye = {};
   }
-  for (Hand &h : s.Hands) {
+  auto destroyTracker = s.HandTrackingExtension ? Proc<PFN_xrDestroyHandTrackerEXT>("xrDestroyHandTrackerEXT") : nullptr;
+  for (HandIO &h : s.Hands) {
     if (h.Grip)
       xrDestroySpace(h.Grip);
     if (h.Aim)
       xrDestroySpace(h.Aim);
+    if (h.Tracker && destroyTracker)
+      destroyTracker(h.Tracker);
+    h = {};
   }
   if (s.Actions)
     xrDestroyActionSet(s.Actions); // (and its actions)
@@ -352,37 +470,47 @@ void Destroy() {
     xrDestroySpace(s.AppSpace);
   if (s.Handle)
     xrDestroySession(s.Handle);
-  if (s.Instance)
-    xrDestroyInstance(s.Instance);
-  delete s_Session;
-  s_Session = nullptr;
+  s.Actions = XR_NULL_HANDLE;
+  s.ViewSpace = s.AppSpace = XR_NULL_HANDLE;
+  s.Handle = XR_NULL_HANDLE;
+  s.System = XR_NULL_SYSTEM_ID;
+  s.State = XR_SESSION_STATE_UNKNOWN;
+  s.Running = s.Lost = false;
+  State &st = Get();
+  st.Running = st.Focused = false;
+  for (HandState &h : st.Hands)
+    h.Source = XRInputSource::None, h.Tracked = false, h.Profile.clear();
 }
 
-bool Create(bool standing, float resolutionScale) {
-  s_Session = new Session();
-  Session &s = *s_Session;
+void DestroyAll() {
+  if (!s_XR)
+    return;
+  DestroySession();
+  if (s_XR->Instance)
+    xrDestroyInstance(s_XR->Instance);
+  delete s_XR;
+  s_XR = nullptr;
+}
 
-  VulkanHandles vk;
-  if (Graphics::GetAPI() != GraphicsAPI::Vulkan || !Graphics::GetVulkanHandles(vk)) {
-    Console::Error("XR: OpenXR needs the Vulkan renderer (Settings > Graphics).");
-    return false;
-  }
-
-  // The runtime, and whether it does Vulkan.
+// The runtime (once): an instance, with hand tracking when it has it.
+bool CreateInstance() {
+  Session &s = *s_XR;
   uint32_t count = 0;
-  if (XR_FAILED(xrEnumerateInstanceExtensionProperties(nullptr, 0, &count, nullptr))) {
-    Console::Error("XR: no OpenXR runtime (install SteamVR, Monado or WiVRn and make it the active runtime).");
+  if (XR_FAILED(xrEnumerateInstanceExtensionProperties(nullptr, 0, &count, nullptr)))
     return false;
-  }
   std::vector<XrExtensionProperties> extensions(count, {XR_TYPE_EXTENSION_PROPERTIES});
   xrEnumerateInstanceExtensionProperties(nullptr, count, &count, extensions.data());
-  bool vulkan = false;
-  for (const auto &e : extensions)
-    vulkan |= std::strcmp(e.extensionName, XR_KHR_VULKAN_ENABLE_EXTENSION_NAME) == 0;
-  if (!vulkan) {
-    Console::Error("XR: the OpenXR runtime has no Vulkan support ({}).", XR_KHR_VULKAN_ENABLE_EXTENSION_NAME);
+  auto has = [&](const char *name) {
+    return std::any_of(extensions.begin(), extensions.end(), [&](const auto &e) { return std::strcmp(e.extensionName, name) == 0; });
+  };
+  if (!has(XR_KHR_VULKAN_ENABLE_EXTENSION_NAME)) {
+    Console::Error("XR: the OpenXR runtime has no Vulkan support.");
     return false;
   }
+  std::vector<const char *> enabled = {XR_KHR_VULKAN_ENABLE_EXTENSION_NAME};
+  s.HandTrackingExtension = has(XR_EXT_HAND_TRACKING_EXTENSION_NAME);
+  if (s.HandTrackingExtension)
+    enabled.push_back(XR_EXT_HAND_TRACKING_EXTENSION_NAME);
 
   XrInstanceCreateInfo create{XR_TYPE_INSTANCE_CREATE_INFO};
   std::strncpy(create.applicationInfo.applicationName, Application::GetProductName().c_str(), XR_MAX_APPLICATION_NAME_SIZE - 1);
@@ -390,28 +518,37 @@ bool Create(bool standing, float resolutionScale) {
     std::strcpy(create.applicationInfo.applicationName, "CatEngine Game");
   std::strcpy(create.applicationInfo.engineName, "CatEngine");
   create.applicationInfo.apiVersion = XR_MAKE_VERSION(1, 0, 0);
-  const char *enabled[] = {XR_KHR_VULKAN_ENABLE_EXTENSION_NAME};
-  create.enabledExtensionCount = 1;
-  create.enabledExtensionNames = enabled;
-  if (!Check(xrCreateInstance(&create, &s.Instance), "starting OpenXR"))
+  create.enabledExtensionCount = (uint32_t)enabled.size();
+  create.enabledExtensionNames = enabled.data();
+  if (XR_FAILED(xrCreateInstance(&create, &s.Instance)))
     return false;
   XrInstanceProperties props{XR_TYPE_INSTANCE_PROPERTIES};
   xrGetInstanceProperties(s.Instance, &props);
-  s.RuntimeName = props.runtimeName;
+  Get().RuntimeName = props.runtimeName;
+  return true;
+}
+
+// A headset, if there is one now: the session, its spaces, swapchains, input and hand trackers.
+bool CreateSession(const XRRig &rig) {
+  Session &s = *s_XR;
+  State &st = Get();
+  VulkanHandles vk;
+  Graphics::GetVulkanHandles(vk);
 
   XrSystemGetInfo systemInfo{XR_TYPE_SYSTEM_GET_INFO};
   systemInfo.formFactor = XR_FORM_FACTOR_HEAD_MOUNTED_DISPLAY;
-  if (XR_FAILED(xrGetSystem(s.Instance, &systemInfo, &s.System))) {
-    Console::Error("XR: no headset found on {} (is it connected and the runtime running?).", s.RuntimeName);
-    return false;
-  }
+  if (XR_FAILED(xrGetSystem(s.Instance, &systemInfo, &s.System)))
+    return false; // (no headset yet: asked again later)
+  XrSystemHandTrackingPropertiesEXT handProps{XR_TYPE_SYSTEM_HAND_TRACKING_PROPERTIES_EXT};
   XrSystemProperties system{XR_TYPE_SYSTEM_PROPERTIES};
+  if (s.HandTrackingExtension)
+    system.next = &handProps;
   xrGetSystemProperties(s.Instance, s.System, &system);
-  s.SystemName = system.systemName;
+  st.SystemName = system.systemName;
 
-  // Vulkan: the runtime must be asked what it needs before a session, and must use our GPU.
-  auto getRequirements = Proc<PFN_xrGetVulkanGraphicsRequirementsKHR>(s.Instance, "xrGetVulkanGraphicsRequirementsKHR");
-  auto getDevice = Proc<PFN_xrGetVulkanGraphicsDeviceKHR>(s.Instance, "xrGetVulkanGraphicsDeviceKHR");
+  // Vulkan: the runtime must be asked what it needs before a session, and should use our GPU.
+  auto getRequirements = Proc<PFN_xrGetVulkanGraphicsRequirementsKHR>("xrGetVulkanGraphicsRequirementsKHR");
+  auto getDevice = Proc<PFN_xrGetVulkanGraphicsDeviceKHR>("xrGetVulkanGraphicsDeviceKHR");
   XrGraphicsRequirementsVulkanKHR requirements{XR_TYPE_GRAPHICS_REQUIREMENTS_VULKAN_KHR};
   if (!getRequirements || !Check(getRequirements(s.Instance, s.System, &requirements), "reading the runtime's Vulkan needs"))
     return false;
@@ -440,7 +577,7 @@ bool Create(bool standing, float resolutionScale) {
   const bool hasStage = std::find(spaces.begin(), spaces.end(), XR_REFERENCE_SPACE_TYPE_STAGE) != spaces.end();
   XrReferenceSpaceCreateInfo spaceInfo{XR_TYPE_REFERENCE_SPACE_CREATE_INFO};
   spaceInfo.poseInReferenceSpace.orientation.w = 1.0f;
-  spaceInfo.referenceSpaceType = standing && hasStage ? XR_REFERENCE_SPACE_TYPE_STAGE : XR_REFERENCE_SPACE_TYPE_LOCAL;
+  spaceInfo.referenceSpaceType = rig.StandingSpace && hasStage ? XR_REFERENCE_SPACE_TYPE_STAGE : XR_REFERENCE_SPACE_TYPE_LOCAL;
   if (!Check(xrCreateReferenceSpace(s.Handle, &spaceInfo, &s.AppSpace), "creating the play space"))
     return false;
   spaceInfo.referenceSpaceType = XR_REFERENCE_SPACE_TYPE_VIEW;
@@ -473,7 +610,7 @@ bool Create(bool standing, float resolutionScale) {
       format = preferred;
       break;
     }
-  const float scale = std::clamp(resolutionScale, 0.25f, 2.0f);
+  const float scale = std::clamp(rig.ResolutionScale, 0.25f, 2.0f);
   for (int e = 0; e < 2; ++e) {
     Eye &eye = s.Eyes[e];
     eye.Width = std::max(16, (int)(configs[e].recommendedImageRectWidth * scale));
@@ -499,56 +636,52 @@ bool Create(bool standing, float resolutionScale) {
   }
   if (!CreateInput())
     return false;
-  Console::Log("XR: {} found on {} ({}x{} per eye). Waiting for the headset...", s.SystemName, s.RuntimeName, s.Eyes[0].Width,
-               s.Eyes[0].Height);
+
+  // Hand tracking, where the headset does it.
+  if (rig.HandTracking && s.HandTrackingExtension && handProps.supportsHandTracking) {
+    auto createTracker = Proc<PFN_xrCreateHandTrackerEXT>("xrCreateHandTrackerEXT");
+    s.LocateJoints = Proc<PFN_xrLocateHandJointsEXT>("xrLocateHandJointsEXT");
+    for (int h = 0; h < 2 && createTracker; ++h) {
+      XrHandTrackerCreateInfoEXT info{XR_TYPE_HAND_TRACKER_CREATE_INFO_EXT};
+      info.hand = h == 0 ? XR_HAND_LEFT_EXT : XR_HAND_RIGHT_EXT;
+      info.handJointSet = XR_HAND_JOINT_SET_DEFAULT_EXT;
+      createTracker(s.Handle, &info, &s.Hands[h].Tracker);
+    }
+  }
+  Console::Log("XR: {} on {} ({}x{} per eye{}). Put the headset on.", st.SystemName, st.RuntimeName, s.Eyes[0].Width, s.Eyes[0].Height,
+               s.Hands[0].Tracker ? ", hand tracking" : "");
   return true;
 }
 
-} // namespace
-
-// ---- The rig ----------------------------------------------------------------------------------
-
-void XRRig::OnStart() {
-  if (s_Session) {
-    Console::Warning("XR: another XR Rig is already running; '{}' is ignored.", GetName());
+// Looks for the runtime and a headset (called every couple of seconds while there's no session).
+void Connect(const XRRig &rig) {
+  if (Graphics::GetAPI() != GraphicsAPI::Vulkan) {
+    if (s_Status != Status::NoRuntime)
+      Console::Error("XR: OpenXR needs the Vulkan renderer (Settings > Graphics).");
+    s_Status = Status::NoRuntime;
     return;
   }
-  if (!Head)
-    Head = FindChildWithComponent<Camera>(true);
-  m_Owner = true;
-  if (!Create(StandingSpace, ResolutionScale)) {
-    Destroy();
-    m_Owner = false;
+  if (!s_XR)
+    s_XR = new Session();
+  if (!s_XR->Instance && !CreateInstance()) {
+    if (s_Status != Status::NoRuntime)
+      Console::Warning("XR: no OpenXR runtime (SteamVR, Monado, WiVRn...): playing without a headset.");
+    s_Status = Status::NoRuntime;
+    return;
   }
+  if (!CreateSession(rig)) {
+    DestroySession();
+    if (s_Status != Status::NoHeadset)
+      Console::Log("XR: waiting for a headset on {} (it's picked up when it's on).", Get().RuntimeName);
+    s_Status = Status::NoHeadset;
+    return;
+  }
+  s_Status = Status::Connected;
 }
 
-void XRRig::OnUpdate(float) {
-  if (!m_Owner || !s_Session)
-    return;
-  Session &s = *s_Session;
-  EndPendingFrame(); // (last frame's, now the engine has submitted it)
-  PollEvents();
-  if (!s.Running)
-    return;
-
-  XrFrameWaitInfo wait{XR_TYPE_FRAME_WAIT_INFO};
-  XrFrameState frame{XR_TYPE_FRAME_STATE};
-  if (!Check(xrWaitFrame(s.Handle, &wait, &frame), "waiting for the frame"))
-    return;
-  XrFrameBeginInfo begin{XR_TYPE_FRAME_BEGIN_INFO};
-  if (!Check(xrBeginFrame(s.Handle, &begin), "beginning the frame"))
-    return;
-  s.FramePending = true;
-  s.DisplayTime = frame.predictedDisplayTime;
-
-  ReadInput();
-  s.Head = Locate(s.ViewSpace, s.AppSpace, s.DisplayTime);
-  Apply(Head, s.Head);
-  Apply(LeftHand, s.Hands[0].GripPose);
-  Apply(RightHand, s.Hands[1].GripPose);
-
-  if (!frame.shouldRender)
-    return;
+// Rendering both eyes from where the headset says they are.
+void RenderEyes(XRRig &rig) {
+  Session &s = *s_XR;
   XrViewLocateInfo locate{XR_TYPE_VIEW_LOCATE_INFO};
   locate.viewConfigurationType = XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO;
   locate.displayTime = s.DisplayTime;
@@ -558,35 +691,28 @@ void XRRig::OnUpdate(float) {
   if (XR_FAILED(xrLocateViews(s.Handle, &locate, &viewState, 2, &located, s.Views)) || located != 2 ||
       !(viewState.viewStateFlags & XR_VIEW_STATE_ORIENTATION_VALID_BIT))
     return;
-
-  // The rig's place in the world: each eye's tracked pose is relative to it.
-  const Vector3 rigPosition = transform().position();
-  const Vector3 rigEuler = transform().rotation();
-  const glm::quat rig(glm::vec3(rigEuler.X, rigEuler.Y, rigEuler.Z));
-  const glm::vec3 origin(rigPosition.X, rigPosition.Y, rigPosition.Z);
+  glm::vec3 origin;
+  glm::quat rotation;
+  if (!RigTransform(origin, rotation))
+    return;
   for (int e = 0; e < 2; ++e) {
     Eye &eye = s.Eyes[e];
     XrSwapchainImageAcquireInfo acquire{XR_TYPE_SWAPCHAIN_IMAGE_ACQUIRE_INFO};
     uint32_t index = 0;
-    if (!Check(xrAcquireSwapchainImage(eye.Swapchain, &acquire, &index), "taking an eye's image"))
+    if (XR_FAILED(xrAcquireSwapchainImage(eye.Swapchain, &acquire, &index)))
       return;
     eye.Acquired = true;
-    XrSwapchainImageWaitInfo waitImage{XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO};
-    waitImage.timeout = XR_INFINITE_DURATION;
-    if (!Check(xrWaitSwapchainImage(eye.Swapchain, &waitImage), "waiting for an eye's image"))
+    XrSwapchainImageWaitInfo wait{XR_TYPE_SWAPCHAIN_IMAGE_WAIT_INFO};
+    wait.timeout = XR_INFINITE_DURATION;
+    if (XR_FAILED(xrWaitSwapchainImage(eye.Swapchain, &wait)))
       return;
-
     const XrPosef &pose = s.Views[e].pose;
-    const glm::vec3 local(pose.position.x, pose.position.y, pose.position.z);
-    const glm::quat localRotation(pose.orientation.w, pose.orientation.x, pose.orientation.y, pose.orientation.z);
-    const glm::vec3 world = origin + rig * local;
-    const glm::quat worldRotation = rig * localRotation;
+    const glm::vec3 world = origin + rotation * glm::vec3(pose.position.x, pose.position.y, pose.position.z);
+    const glm::quat look = rotation * glm::quat(pose.orientation.w, pose.orientation.x, pose.orientation.y, pose.orientation.z);
     const XrFovf &fov = s.Views[e].fov;
-    eye.Target.RenderScene(Vector3(world.x, world.y, world.z), Vector4(worldRotation.x, worldRotation.y, worldRotation.z, worldRotation.w),
-                           Vector4(fov.angleLeft, fov.angleRight, fov.angleUp, fov.angleDown), NearClip, FarClip);
+    eye.Target.RenderScene(V(world), Q(look), Vector4(fov.angleLeft, fov.angleRight, fov.angleUp, fov.angleDown), rig.NearClip, rig.FarClip);
     eye.Target.CopyToVulkanImage((uint64_t)eye.Images[index].image, (uint32_t)eye.Width, (uint32_t)eye.Height,
                                  VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
-
     XrCompositionLayerProjectionView &view = s.LayerViews[e];
     view = {XR_TYPE_COMPOSITION_LAYER_PROJECTION_VIEW};
     view.pose = pose;
@@ -597,37 +723,212 @@ void XRRig::OnUpdate(float) {
   s.Rendered = true;
 }
 
-void XRRig::OnDestroy() {
-  if (m_Owner)
-    Destroy();
-  m_Owner = false;
+void Vibrate() {
+  State &st = Get();
+  for (int h = 0; h < 2; ++h) {
+    if (st.VibrateDuration[h] <= 0.0f || st.VibrateAmplitude[h] <= 0.0f)
+      continue;
+    if (s_XR && s_XR->Running && s_XR->Haptic && st.Hands[h].Source == XRInputSource::Controller) {
+      XrHapticActionInfo info{XR_TYPE_HAPTIC_ACTION_INFO};
+      info.action = s_XR->Haptic;
+      info.subactionPath = s_XR->Hands[h].Path;
+      XrHapticVibration vibration{XR_TYPE_HAPTIC_VIBRATION};
+      vibration.amplitude = st.VibrateAmplitude[h];
+      vibration.duration = (XrDuration)(st.VibrateDuration[h] * 1e9f);
+      vibration.frequency = XR_FREQUENCY_UNSPECIFIED;
+      xrApplyHapticFeedback(s_XR->Handle, &info, (const XrHapticBaseHeader *)&vibration);
+    }
+    st.VibrateAmplitude[h] = st.VibrateDuration[h] = 0.0f;
+  }
 }
 
-// ---- XR: the game's view of it ----------------------------------------------------------------
-
-bool XR::IsRunning() { return s_Session && s_Session->Running; }
-bool XR::IsFocused() { return IsRunning() && s_Session->State == XR_SESSION_STATE_FOCUSED; }
-std::string XR::GetRuntimeName() { return s_Session ? s_Session->RuntimeName : std::string(); }
-std::string XR::GetSystemName() { return s_Session ? s_Session->SystemName : std::string(); }
-XRPose XR::GetHeadPose() { return s_Session ? s_Session->Head : XRPose{}; }
-XRPose XR::GetHandPose(XRHand hand) { return s_Session ? s_Session->Hands[(int)hand].GripPose : XRPose{}; }
-XRPose XR::GetAimPose(XRHand hand) { return s_Session ? s_Session->Hands[(int)hand].AimPose : XRPose{}; }
-float XR::GetTrigger(XRHand hand) { return s_Session ? s_Session->Hands[(int)hand].Trigger : 0.0f; }
-float XR::GetGrip(XRHand hand) { return s_Session ? s_Session->Hands[(int)hand].Squeeze : 0.0f; }
-Vector2 XR::GetThumbstick(XRHand hand) { return s_Session ? s_Session->Hands[(int)hand].Stick : Vector2(0.0f, 0.0f); }
-bool XR::IsButtonDown(XRHand hand, XRButton button) {
-  return s_Session && s_Session->Hands[(int)hand].Buttons[(int)button];
-}
-
-void XR::Vibrate(XRHand hand, float amplitude, float duration) {
-  if (!IsFocused())
+void Apply(Object &object, const XRPose &pose) {
+  if (!object || !pose.Valid)
     return;
-  XrHapticActionInfo info{XR_TYPE_HAPTIC_ACTION_INFO};
-  info.action = s_Session->Haptic;
-  info.subactionPath = s_Session->Hands[(int)hand].Path;
-  XrHapticVibration vibration{XR_TYPE_HAPTIC_VIBRATION};
-  vibration.amplitude = std::clamp(amplitude, 0.0f, 1.0f);
-  vibration.duration = (XrDuration)(std::max(duration, 0.0f) * 1e9f);
-  vibration.frequency = XR_FREQUENCY_UNSPECIFIED;
-  xrApplyHapticFeedback(s_Session->Handle, &info, (const XrHapticBaseHeader *)&vibration);
+  object.transform().local_position() = pose.Position;
+  const glm::vec3 euler = glm::eulerAngles(Q(pose.Rotation));
+  object.transform().local_rotation() = Vector3(euler.x, euler.y, euler.z);
+}
+
+} // namespace
+
+// ---- The rig ----------------------------------------------------------------------------------
+
+void XRRig::OnStart() {
+  State &st = Get();
+  if (st.Rig != 0 && st.Rig != (uint64_t)*this && Object(st.Rig)) {
+    Console::Warning("XR: another XR Rig is already running; '{}' is ignored.", GetName());
+    return;
+  }
+  st = {};
+  st.Rig = (uint64_t)*this;
+  m_Owner = true;
+  if (!Head)
+    Head = FindChildWithComponent<Camera>(true);
+  m_Retry = 0.0f; // (looks straight away)
+  s_Status = Status::Idle;
+}
+
+void XRRig::OnUpdate(float ts) {
+  if (!m_Owner)
+    return;
+  State &st = Get();
+  st.Rig = (uint64_t)*this;
+  for (HandState &h : st.Hands)
+    h.Previous = h.Buttons;
+
+  if (s_XR && s_XR->Handle) {
+    EndPendingFrame(); // (last frame's, now the engine has submitted it)
+    PollEvents();
+    if (s_XR->Lost) {
+      const bool instance = s_XR->InstanceLost;
+      Console::Warning("XR: the headset went away; looking for it again.");
+      if (instance)
+        DestroyAll();
+      else
+        DestroySession();
+      s_Status = Status::NoHeadset;
+    }
+  }
+  const bool connected = s_XR && s_XR->Handle;
+  if (!connected && Simulator != 2 && (m_Retry -= ts) <= 0.0f) {
+    m_Retry = s_Status == Status::NoRuntime ? 10.0f : 2.0f;
+    Connect(*this);
+  }
+
+  const bool running = s_XR && s_XR->Running;
+  st.Running = running;
+  if (running) {
+    st.Simulated = false;
+    Session &s = *s_XR;
+    XrFrameWaitInfo wait{XR_TYPE_FRAME_WAIT_INFO};
+    XrFrameState frame{XR_TYPE_FRAME_STATE};
+    if (Check(xrWaitFrame(s.Handle, &wait, &frame), "waiting for the frame")) {
+      XrFrameBeginInfo begin{XR_TYPE_FRAME_BEGIN_INFO};
+      if (Check(xrBeginFrame(s.Handle, &begin), "beginning the frame")) {
+        s.FramePending = true;
+        s.DisplayTime = frame.predictedDisplayTime;
+        st.Focused = s.State == XR_SESSION_STATE_FOCUSED;
+        st.Head = Locate(s.ViewSpace, s.AppSpace, s.DisplayTime);
+        ReadControllers();
+        ReadHands();
+        HandsAsControllers();
+        if (frame.shouldRender)
+          RenderEyes(*this);
+      }
+    }
+  } else if (Simulator == 2 || (Simulator == 1 && !connected)) {
+    Simulate(ts);
+  } else {
+    st.Simulated = st.Focused = false;
+    for (HandState &h : st.Hands)
+      h.Source = XRInputSource::None, h.Buttons = {}, h.Trigger = h.Squeeze = 0.0f, h.Stick = Vector2(0.0f, 0.0f);
+  }
+  ApplyPoses(ts);
+  Vibrate();
+}
+
+void XRRig::ApplyPoses(float ts) {
+  State &st = Get();
+  Apply(Head, st.Head);
+  Apply(LeftHand, st.Hands[0].Grip);
+  Apply(RightHand, st.Hands[1].Grip);
+  // Hands' world velocities (for throwing), smoothed over a few frames.
+  for (HandState &h : st.Hands) {
+    if (!h.Grip.Valid || ts <= 0.0f) {
+      h.HasLastWorld = false;
+      h.Velocity = glm::vec3(0.0f);
+      continue;
+    }
+    const glm::vec3 world = V(ToWorld(h.Grip).Position);
+    if (h.HasLastWorld)
+      h.Velocity = glm::mix(h.Velocity, (world - h.LastWorld) / ts, 0.5f);
+    h.LastWorld = world;
+    h.HasLastWorld = true;
+  }
+  if (ShowHandJoints)
+    for (HandState &h : st.Hands) {
+      if (!h.Tracked)
+        continue;
+      auto at = [&](int j) { return ToWorld(h.Joints[j]).Position; };
+      for (int finger = 0; finger < 5; ++finger) { // (each finger, from the wrist out)
+        const int first = 2 + finger * 5 - (finger > 0 ? 1 : 0), count = finger == 0 ? 4 : 5;
+        Vector3 previous = at((int)XRHandJoint::Wrist);
+        for (int j = first; j < first + count; ++j) {
+          Draw::Line(previous, at(j), {0.4f, 0.8f, 1.0f, 1.0f});
+          previous = at(j);
+        }
+      }
+      for (int j = 0; j < (int)XRHandJoint::Count; ++j)
+        Draw::Point(at(j), std::max(h.Radii[j] * 2.0f, 0.006f), {1.0f, 1.0f, 1.0f, 1.0f});
+    }
+}
+
+// ---- The simulator ----------------------------------------------------------------------------
+
+void XRRig::Simulate(float) {
+  State &st = Get();
+  st.Simulated = true;
+  st.Running = false;
+  st.Focused = true;
+  st.SystemName = "Simulator";
+  const Overrides &o = st.Override;
+
+  // The head: looked around with the right mouse button held.
+  if (Input::MouseButtonPressed(MouseButton::Right)) {
+    const Vector2 d = Input::GetMouseDelta();
+    m_SimYaw -= d.X * 0.004f;
+    m_SimPitch = std::clamp(m_SimPitch - d.Y * 0.004f, -1.4f, 1.4f);
+  }
+  const glm::quat yaw = glm::angleAxis(m_SimYaw, glm::vec3(0, 1, 0));
+  const glm::quat look = yaw * glm::angleAxis(m_SimPitch, glm::vec3(1, 0, 0));
+  const glm::vec3 head(0.0f, SimulatedHeight, 0.0f);
+  st.Head = o.Active && o.Head.Valid ? o.Head : MakePose(head, look);
+
+  const bool shift = Input::KeyPressed(KeyCode::LeftShift);
+  for (int h = 0; h < 2; ++h) {
+    HandState &hand = st.Hands[h];
+    hand.Source = XRInputSource::Simulated;
+    hand.Tracked = false;
+    hand.Profile = "simulator";
+    // Held out in front, either side, pointing where the head looks.
+    const glm::vec3 grip = V(st.Head.Position) + yaw * glm::vec3(h == 0 ? -0.2f : 0.2f, -0.35f, -0.35f);
+    hand.Grip = o.Active && o.Grip[h].Valid ? o.Grip[h] : MakePose(grip, look);
+    hand.Aim = o.Active && o.Aim[h].Valid ? o.Aim[h] : hand.Grip;
+
+    const bool rightHand = h == 1;
+    const bool triggerKey = Input::MouseButtonPressed(MouseButton::Left) && (rightHand != shift);
+    hand.Trigger = o.Active ? o.Trigger[h] : (triggerKey ? 1.0f : 0.0f);
+    hand.Squeeze = o.Active ? o.Squeeze[h] : (Input::KeyPressed(rightHand ? KeyCode::G : KeyCode::F) ? 1.0f : 0.0f);
+    Vector2 stick(0.0f, 0.0f);
+    if (!rightHand) {
+      stick.X = (Input::KeyPressed(KeyCode::D) ? 1.0f : 0.0f) - (Input::KeyPressed(KeyCode::A) ? 1.0f : 0.0f);
+      stick.Y = (Input::KeyPressed(KeyCode::W) ? 1.0f : 0.0f) - (Input::KeyPressed(KeyCode::S) ? 1.0f : 0.0f);
+    } else {
+      stick.X = (Input::KeyPressed(KeyCode::Right) ? 1.0f : 0.0f) - (Input::KeyPressed(KeyCode::Left) ? 1.0f : 0.0f);
+      stick.Y = (Input::KeyPressed(KeyCode::Up) ? 1.0f : 0.0f) - (Input::KeyPressed(KeyCode::Down) ? 1.0f : 0.0f);
+    }
+    hand.Stick = o.Active ? o.Stick[h] : stick;
+    if (o.Active) {
+      for (int b = 0; b < 4; ++b)
+        hand.Buttons[b] = o.Buttons[h][b];
+    } else {
+      hand.Buttons[(int)XRButton::Primary] = rightHand && Input::KeyPressed(KeyCode::D1);
+      hand.Buttons[(int)XRButton::Secondary] = rightHand && Input::KeyPressed(KeyCode::D2);
+      hand.Buttons[(int)XRButton::Menu] = !rightHand && Input::KeyPressed(KeyCode::Tab);
+      hand.Buttons[(int)XRButton::ThumbstickClick] = false;
+    }
+    Threshold(hand.Buttons[(int)XRButton::Trigger], hand.Trigger);
+    Threshold(hand.Buttons[(int)XRButton::Grip], hand.Squeeze);
+    hand.Touches = {};
+  }
+}
+
+void XRRig::OnDestroy() {
+  if (!m_Owner)
+    return;
+  DestroyAll();
+  s_Status = Status::Idle;
+  Get() = {};
+  m_Owner = false;
 }
