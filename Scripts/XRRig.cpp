@@ -69,7 +69,8 @@ struct Session {
 };
 
 Session *s_XR = nullptr;
-enum class Status { Idle, NoRuntime, NoHeadset, Connected } s_Status = Status::Idle;
+enum class Status { Idle, NoRuntime, NoHeadset, Refused, Connected } s_Status = Status::Idle;
+enum class SessionResult { Created, NoHeadset, Refused };
 
 bool Check(XrResult result, const char *what) {
   if (XR_SUCCEEDED(result))
@@ -529,7 +530,7 @@ bool CreateInstance() {
 }
 
 // A headset, if there is one now: the session, its spaces, swapchains, input and hand trackers.
-bool CreateSession(const XRRig &rig) {
+SessionResult CreateSession(const XRRig &rig) {
   Session &s = *s_XR;
   State &st = Get();
   VulkanHandles vk;
@@ -538,7 +539,7 @@ bool CreateSession(const XRRig &rig) {
   XrSystemGetInfo systemInfo{XR_TYPE_SYSTEM_GET_INFO};
   systemInfo.formFactor = XR_FORM_FACTOR_HEAD_MOUNTED_DISPLAY;
   if (XR_FAILED(xrGetSystem(s.Instance, &systemInfo, &s.System)))
-    return false; // (no headset yet: asked again later)
+    return SessionResult::NoHeadset; // (no headset yet: asked again later)
   XrSystemHandTrackingPropertiesEXT handProps{XR_TYPE_SYSTEM_HAND_TRACKING_PROPERTIES_EXT};
   XrSystemProperties system{XR_TYPE_SYSTEM_PROPERTIES};
   if (s.HandTrackingExtension)
@@ -551,10 +552,12 @@ bool CreateSession(const XRRig &rig) {
   auto getDevice = Proc<PFN_xrGetVulkanGraphicsDeviceKHR>("xrGetVulkanGraphicsDeviceKHR");
   XrGraphicsRequirementsVulkanKHR requirements{XR_TYPE_GRAPHICS_REQUIREMENTS_VULKAN_KHR};
   if (!getRequirements || !Check(getRequirements(s.Instance, s.System, &requirements), "reading the runtime's Vulkan needs"))
-    return false;
+    return SessionResult::Refused;
   VkPhysicalDevice wanted = VK_NULL_HANDLE;
-  if (getDevice && XR_SUCCEEDED(getDevice(s.Instance, s.System, (VkInstance)vk.Instance, &wanted)) &&
-      wanted != (VkPhysicalDevice)vk.PhysicalDevice)
+  const XrResult device = getDevice ? getDevice(s.Instance, s.System, (VkInstance)vk.Instance, &wanted) : XR_ERROR_FUNCTION_UNSUPPORTED;
+  if (XR_FAILED(device))
+    Console::Warning("XR: the runtime couldn't say which GPU it wants ({}): the engine's Vulkan may lack what it needs.", (int)device);
+  else if (wanted != (VkPhysicalDevice)vk.PhysicalDevice)
     Console::Warning("XR: the runtime wants a different GPU than the engine is using; the headset may stay dark.");
 
   XrGraphicsBindingVulkanKHR binding{XR_TYPE_GRAPHICS_BINDING_VULKAN_KHR};
@@ -566,8 +569,16 @@ bool CreateSession(const XRRig &rig) {
   XrSessionCreateInfo sessionInfo{XR_TYPE_SESSION_CREATE_INFO};
   sessionInfo.next = &binding;
   sessionInfo.systemId = s.System;
-  if (!Check(xrCreateSession(s.Instance, &sessionInfo, &s.Handle), "creating the session"))
-    return false;
+  const XrResult created = xrCreateSession(s.Instance, &sessionInfo, &s.Handle);
+  if (XR_FAILED(created)) {
+    char text[XR_MAX_RESULT_STRING_SIZE] = "";
+    xrResultToString(s.Instance, created, text);
+    Console::Error("XR: {} refused the session ({}). {}", st.RuntimeName, text,
+                   created == XR_ERROR_VALIDATION_FAILURE ? "The engine's Vulkan device lacks what the runtime needs: update CatEngine (script API 4 or later)."
+                                                          : "Restarting the runtime (SteamVR...) may help.");
+    s.Handle = XR_NULL_HANDLE;
+    return SessionResult::Refused;
+  }
 
   // Spaces: the floor (or the head's start) as the rig's origin, and the head.
   uint32_t spaceCount = 0;
@@ -579,7 +590,7 @@ bool CreateSession(const XRRig &rig) {
   spaceInfo.poseInReferenceSpace.orientation.w = 1.0f;
   spaceInfo.referenceSpaceType = rig.StandingSpace && hasStage ? XR_REFERENCE_SPACE_TYPE_STAGE : XR_REFERENCE_SPACE_TYPE_LOCAL;
   if (!Check(xrCreateReferenceSpace(s.Handle, &spaceInfo, &s.AppSpace), "creating the play space"))
-    return false;
+    return SessionResult::Refused;
   spaceInfo.referenceSpaceType = XR_REFERENCE_SPACE_TYPE_VIEW;
   xrCreateReferenceSpace(s.Handle, &spaceInfo, &s.ViewSpace);
 
@@ -597,7 +608,7 @@ bool CreateSession(const XRRig &rig) {
   xrEnumerateViewConfigurationViews(s.Instance, s.System, XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO, viewCount, &viewCount, configs.data());
   if (viewCount != 2) {
     Console::Error("XR: expected two eyes, the headset has {} views.", viewCount);
-    return false;
+    return SessionResult::Refused;
   }
   uint32_t formatCount = 0;
   xrEnumerateSwapchainFormats(s.Handle, 0, &formatCount, nullptr);
@@ -623,7 +634,7 @@ bool CreateSession(const XRRig &rig) {
     info.height = (uint32_t)eye.Height;
     info.faceCount = info.arraySize = info.mipCount = 1;
     if (!Check(xrCreateSwapchain(s.Handle, &info, &eye.Swapchain), "creating an eye's swapchain"))
-      return false;
+      return SessionResult::Refused;
     uint32_t imageCount = 0;
     xrEnumerateSwapchainImages(eye.Swapchain, 0, &imageCount, nullptr);
     eye.Images.assign(imageCount, {XR_TYPE_SWAPCHAIN_IMAGE_VULKAN_KHR});
@@ -631,11 +642,11 @@ bool CreateSession(const XRRig &rig) {
     eye.Target = RenderTexture::Create((uint32_t)eye.Width, (uint32_t)eye.Height);
     if (!eye.Target) {
       Console::Error("XR: couldn't make a {}x{} render texture.", eye.Width, eye.Height);
-      return false;
+      return SessionResult::Refused;
     }
   }
   if (!CreateInput())
-    return false;
+    return SessionResult::Refused;
 
   // Hand tracking, where the headset does it.
   if (rig.HandTracking && s.HandTrackingExtension && handProps.supportsHandTracking) {
@@ -650,7 +661,7 @@ bool CreateSession(const XRRig &rig) {
   }
   Console::Log("XR: {} on {} ({}x{} per eye{}). Put the headset on.", st.SystemName, st.RuntimeName, s.Eyes[0].Width, s.Eyes[0].Height,
                s.Hands[0].Tracker ? ", hand tracking" : "");
-  return true;
+  return SessionResult::Created;
 }
 
 // Looks for the runtime and a headset (called every couple of seconds while there's no session).
@@ -669,11 +680,13 @@ void Connect(const XRRig &rig) {
     s_Status = Status::NoRuntime;
     return;
   }
-  if (!CreateSession(rig)) {
+  const SessionResult result = CreateSession(rig);
+  if (result != SessionResult::Created) {
     DestroySession();
-    if (s_Status != Status::NoHeadset)
+    const Status status = result == SessionResult::NoHeadset ? Status::NoHeadset : Status::Refused;
+    if (status == Status::NoHeadset && s_Status != Status::NoHeadset)
       Console::Log("XR: waiting for a headset on {} (it's picked up when it's on).", Get().RuntimeName);
-    s_Status = Status::NoHeadset;
+    s_Status = status;
     return;
   }
   s_Status = Status::Connected;
@@ -775,6 +788,8 @@ void XRRig::OnStart() {
     RightHand = FindChildByName("Right Hand");
   m_Retry = 0.0f; // (looks straight away)
   s_Status = Status::Idle;
+  Console::Log("XR: rig '{}' started: {}", GetName(),
+               Simulator == 2 ? "simulator only" : Simulator == 1 ? "looking for a headset (the simulator meanwhile)" : "looking for a headset");
 }
 
 void XRRig::OnUpdate(float ts) {
@@ -801,7 +816,7 @@ void XRRig::OnUpdate(float ts) {
   }
   const bool connected = s_XR && s_XR->Handle;
   if (!connected && Simulator != 2 && (m_Retry -= ts) <= 0.0f) {
-    m_Retry = s_Status == Status::NoRuntime ? 10.0f : 2.0f;
+    m_Retry = s_Status == Status::NoRuntime || s_Status == Status::Refused ? 10.0f : 2.0f;
     Connect(*this);
   }
 

@@ -1,6 +1,6 @@
 Name: OpenXR
 DisplayName: OpenXR
-Version: 0.3.0
+Version: 0.3.1
 Description: >-
   Virtual reality through OpenXR (SteamVR, Monado, WiVRn...): an XR Rig that finds the headset by
   itself (and again if it's switched off), renders the scene to it and tracks the head, controllers
