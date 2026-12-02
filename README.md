@@ -186,7 +186,8 @@ finger's curl, and a pinch on any finger), then `XRSimulator::Release()`.
 ## Addons
 
 Packages that add to this one are listed under it in the Package Manager (they're packages of
-their own, with `AddonFor: OpenXR`). Installing one installs what it needs.
+their own, with `AddonFor: [OpenXR, ...]`; one can add to several, and is listed under each).
+Installing one installs whichever packages it needs that the project doesn't have.
 
 - **XR Browser**: the Web Browser package's browser in a window of its own (Create > XR > Web
   Browser): touch, lasers, a thumbstick to scroll, a keyboard, a bar to move it by.
