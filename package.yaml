@@ -1,0 +1,13 @@
+Name: OpenXR
+DisplayName: OpenXR
+Version: 0.1.0
+Description: >-
+  Virtual reality through OpenXR (SteamVR, Monado, WiVRn...). Add the XR Rig script to an object,
+  with a camera object under it for the head: the headset sees the scene, the controllers move
+  the hand objects, and the XR class gives scripts poses, buttons, triggers and haptics.
+  Needs the Vulkan renderer and the OpenXR loader (openxr / libopenxr-loader) installed.
+Author: CatEngine
+License: Apache-2.0
+ScriptAPI: 2
+Link: [openxr_loader]
+Keywords: [xr, vr, openxr, headset]
