@@ -756,15 +756,23 @@ void Apply(Object &object, const XRPose &pose) {
 
 void XRRig::OnStart() {
   State &st = Get();
-  if (st.Rig != 0 && st.Rig != (uint64_t)*this && Object(st.Rig)) {
+  const uint64_t frame = Application::GetFrameCount();
+  if (st.Rig != 0 && st.Rig != (uint64_t)*this && frame - st.RigFrame <= 2) {
     Console::Warning("XR: another XR Rig is already running; '{}' is ignored.", GetName());
     return;
   }
+  DestroyAll(); // (anything a rig that's gone left behind)
   st = {};
+  st.RigFrame = frame;
   st.Rig = (uint64_t)*this;
   m_Owner = true;
   if (!Head)
     Head = FindChildWithComponent<Camera>(true);
+  // (hands by name when they aren't set: "Left Hand", "Right Hand")
+  if (!LeftHand)
+    LeftHand = FindChildByName("Left Hand");
+  if (!RightHand)
+    RightHand = FindChildByName("Right Hand");
   m_Retry = 0.0f; // (looks straight away)
   s_Status = Status::Idle;
 }
@@ -774,6 +782,7 @@ void XRRig::OnUpdate(float ts) {
     return;
   State &st = Get();
   st.Rig = (uint64_t)*this;
+  st.RigFrame = Application::GetFrameCount();
   for (HandState &h : st.Hands)
     h.Previous = h.Buttons;
 

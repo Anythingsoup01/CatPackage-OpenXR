@@ -83,6 +83,7 @@ struct State {
   bool Simulated = false;  // no headset: the simulator stands in
   std::string RuntimeName, SystemName;
   uint64_t Rig = 0;        // the XR Rig's object
+  uint64_t RigFrame = 0;   // the frame it last updated (a rig that stopped updating has gone)
   XRPose Head;
   std::array<HandState, 2> Hands;
   Overrides Override;

@@ -1,0 +1,833 @@
+Entities:
+  - Entity: 14060651506256544542
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Sun
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [0, 0, 0]
+      LocalRotation: [-0.87266463, 0.52359879, 0]
+      LocalScale: [1, 1, 1]
+      PrefabDirty: false
+    DirectionalLightComponent:
+      Active: true
+      Color: [1, 1, 1]
+      Intensity: 1
+      AmbientColor: [0.180000007, 0.189999998, 0.219999999]
+      CastShadows: true
+      ShadowStrength: 1
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 13039290649224425823
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Floor
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [0, -0.0500000007, 0]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [30, 0.100000001, 30]
+      PrefabDirty: false
+    MeshRendererComponent:
+      Active: true
+      Mesh: 14591099847021953025
+      Materials: []
+      PrefabDirty: false
+    Rigidbody3DComponent:
+      Active: true
+      BodyType: 0
+      LinearDamping: 0
+      AngularDamping: 0.0500000007
+      GravityScale: 1
+      FixedRotation: false
+      Continuous: false
+      PrefabDirty: false
+    BoxCollider3DComponent:
+      Active: true
+      IsTrigger: false
+      Offset: [0, 0, 0]
+      Density: 1
+      Friction: 0.5
+      Restitution: 0
+      Size: [0.5, 0.5, 0.5]
+      Rotation: [0, 0, 0]
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 931422375806340919
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: XR Rig
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [0, 0, 0]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [1, 1, 1]
+      PrefabDirty: false
+    ScriptComponentContainer:
+      - ScriptComponent:
+          ScriptID: 319677141
+          ClassName: XRRig
+          PrefabDirty: false
+          Fields:
+            []
+      - ScriptComponent:
+          ScriptID: 3284486398
+          ClassName: XRUIPointer
+          PrefabDirty: false
+          Fields:
+            []
+      - ScriptComponent:
+          ScriptID: 3010064858
+          ClassName: XRLocomotion
+          PrefabDirty: false
+          Fields:
+            []
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        - Entity: 12995373271260142281
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Head
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 1.64999998, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          CameraComponent:
+            Camera:
+              ProjectionType: 0
+              PerspectiveFOV: 1.22173047
+              PerspectiveNear: 0.0500000007
+              PerspectiveFar: 500
+              OrthographicSize: 10
+              OrthographicNear: -1
+              OrthographicFar: 1
+            Primary: true
+            Active: true
+            AspectMode: 0
+            AspectRatio: [16, 9]
+            Resolution: [1920, 1080]
+            IntegerScaling: false
+            StretchFill: true
+            ViewportRect: [0, 0, 1, 1]
+            OrthoSizeMode: 0
+            PixelsPerUnit: 100
+            ClearMode: 0
+            BackgroundColor: [0.100000001, 0.100000001, 0.100000001, 1]
+            CullingMask: 4294967295
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 931422375806340919
+            Children:
+              []
+        - Entity: 16317251206310706536
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Left Hand
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [-0.200000003, 1.20000005, -0.300000012]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [0.0500000007, 0.0500000007, 0.119999997]
+            PrefabDirty: false
+          MeshRendererComponent:
+            Active: true
+            Mesh: 14591099847021953025
+            Materials: []
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 931422375806340919
+            Children:
+              []
+        - Entity: 5599598889383831897
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Right Hand
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0.200000003, 1.20000005, -0.300000012]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [0.0500000007, 0.0500000007, 0.119999997]
+            PrefabDirty: false
+          MeshRendererComponent:
+            Active: true
+            Mesh: 14591099847021953025
+            Materials: []
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 931422375806340919
+            Children:
+              []
+  - Entity: 10606627773406121261
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Status Board
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [0, 1.70000005, -2.5]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [1, 1, 1]
+      PrefabDirty: false
+    RectTransformComponent:
+      AnchorPreset: 9
+      AnchorMin: [0, 0]
+      AnchorMax: [1, 1]
+      Pivot: [0.5, 0.5]
+      Position: [0, 0]
+      Size: [0, 0]
+      Rotation: 0
+      PrefabDirty: false
+    CanvasComponent:
+      RenderMode: 1
+      SortOrder: 0
+      RenderCamera: 0
+      WorldSize: [1100, 300]
+      PixelsPerUnit: 650
+      ScaleMode: 1
+      ScaleFactor: 1
+      ReferenceResolution: [1920, 1080]
+      ScreenMatchMode: 0
+      MatchWidthOrHeight: 0.5
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        - Entity: 6003647349671352355
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Panel
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 0, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          RectTransformComponent:
+            AnchorPreset: 9
+            AnchorMin: [0, 0]
+            AnchorMax: [1, 1]
+            Pivot: [0.5, 0.5]
+            Position: [0, 0]
+            Size: [0, 0]
+            Rotation: 0
+            PrefabDirty: false
+          PanelComponent:
+            Color: [0.0799999982, 0.0900000036, 0.109999999, 0.920000017]
+            Texture: 0
+            RaycastTarget: true
+            Atlas: 0
+            AtlasRegion: ""
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 10606627773406121261
+            Children:
+              []
+        - Entity: 16157997571915104270
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Status
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 0, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          RectTransformComponent:
+            AnchorPreset: 9
+            AnchorMin: [0, 0]
+            AnchorMax: [1, 1]
+            Pivot: [0.5, 0.5]
+            Position: [0, 0]
+            Size: [-40, -30]
+            Rotation: 0
+            PrefabDirty: false
+          TextComponent:
+            Text: XR status
+            Font: 0
+            FontSize: 26
+            AutoSize: false
+            MinFontSize: 10
+            MaxFontSize: 72
+            Color: [0.899999976, 0.949999988, 1, 1]
+            Alignment: 0
+            VerticalAlignment: 0
+            Wrap: true
+            LineSpacing: 1
+            CharacterSpacing: 0
+            RaycastTarget: false
+            PrefabDirty: false
+          ScriptComponentContainer:
+            - ScriptComponent:
+                ScriptID: 3963485539
+                ClassName: XRStatusDisplay
+                PrefabDirty: false
+                Fields:
+                  []
+          RelationshipComponent:
+            ParentID: 10606627773406121261
+            Children:
+              []
+  - Entity: 14368943833950165090
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: EventSystem
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [0, 0, 0]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [1, 1, 1]
+      PrefabDirty: false
+    EventSystemComponent:
+      PointerInput: true
+      NavigationInput: true
+      DeselectOnEmptyClick: true
+      DragThreshold: 8
+      DoubleClickTime: 0.300000012
+      FirstSelected: 0
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 6486885797277217121
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Pillar
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [0, 1.5, 6]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [0.400000006, 3, 0.400000006]
+      PrefabDirty: false
+    MeshRendererComponent:
+      Active: true
+      Mesh: 14591099847021953028
+      Materials: []
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 10750435324727286323
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Pillar
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [4.2426405, 1.5, 4.2426405]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [0.400000006, 3, 0.400000006]
+      PrefabDirty: false
+    MeshRendererComponent:
+      Active: true
+      Mesh: 14591099847021953028
+      Materials: []
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 8555808113327182805
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Pillar
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [6, 1.5, -2.62268316e-07]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [0.400000006, 3, 0.400000006]
+      PrefabDirty: false
+    MeshRendererComponent:
+      Active: true
+      Mesh: 14591099847021953028
+      Materials: []
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 4666499916535191508
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Pillar
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [4.2426405, 1.5, -4.2426405]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [0.400000006, 3, 0.400000006]
+      PrefabDirty: false
+    MeshRendererComponent:
+      Active: true
+      Mesh: 14591099847021953028
+      Materials: []
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 14689260657944158943
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Pillar
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [-5.24536631e-07, 1.5, -6]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [0.400000006, 3, 0.400000006]
+      PrefabDirty: false
+    MeshRendererComponent:
+      Active: true
+      Mesh: 14591099847021953028
+      Materials: []
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 11751358041142764858
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Pillar
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [-4.24264145, 1.5, -4.24264002]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [0.400000006, 3, 0.400000006]
+      PrefabDirty: false
+    MeshRendererComponent:
+      Active: true
+      Mesh: 14591099847021953028
+      Materials: []
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 10711933480388610494
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Pillar
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [-6, 1.5, 7.15492803e-08]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [0.400000006, 3, 0.400000006]
+      PrefabDirty: false
+    MeshRendererComponent:
+      Active: true
+      Mesh: 14591099847021953028
+      Materials: []
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 4860081278289636563
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Pillar
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [-4.24263906, 1.5, 4.24264193]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [0.400000006, 3, 0.400000006]
+      PrefabDirty: false
+    MeshRendererComponent:
+      Active: true
+      Mesh: 14591099847021953028
+      Materials: []
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 13550295122216317074
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Pedestal
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [1.20000005, 0.449999988, -1.20000005]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [0.400000006, 0.899999976, 0.400000006]
+      PrefabDirty: false
+    MeshRendererComponent:
+      Active: true
+      Mesh: 14591099847021953025
+      Materials: []
+      PrefabDirty: false
+    Rigidbody3DComponent:
+      Active: true
+      BodyType: 0
+      LinearDamping: 0
+      AngularDamping: 0.0500000007
+      GravityScale: 1
+      FixedRotation: false
+      Continuous: false
+      PrefabDirty: false
+    BoxCollider3DComponent:
+      Active: true
+      IsTrigger: false
+      Offset: [0, 0, 0]
+      Density: 1
+      Friction: 0.5
+      Restitution: 0
+      Size: [0.5, 0.5, 0.5]
+      Rotation: [0, 0, 0]
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 16947103069749185815
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Ball
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [1.20000005, 1, -1.20000005]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [0.150000006, 0.150000006, 0.150000006]
+      PrefabDirty: false
+    MeshRendererComponent:
+      Active: true
+      Mesh: 14591099847021953026
+      Materials: []
+      PrefabDirty: false
+    Rigidbody3DComponent:
+      Active: true
+      BodyType: 2
+      LinearDamping: 0
+      AngularDamping: 0.0500000007
+      GravityScale: 1
+      FixedRotation: false
+      Continuous: false
+      PrefabDirty: false
+    SphereCollider3DComponent:
+      Active: true
+      IsTrigger: false
+      Offset: [0, 0, 0]
+      Density: 1
+      Friction: 0.5
+      Restitution: 0
+      Radius: 0.5
+      PrefabDirty: false
+    ScriptComponentContainer:
+      - ScriptComponent:
+          ScriptID: 1326178327
+          ClassName: XRGrabbable
+          PrefabDirty: false
+          Fields:
+            []
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []

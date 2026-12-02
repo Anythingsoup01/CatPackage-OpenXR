@@ -1,0 +1,4117 @@
+Entities:
+  - Entity: 10433814821378184230
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Sun
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [0, 0, 0]
+      LocalRotation: [-0.87266463, 0.52359879, 0]
+      LocalScale: [1, 1, 1]
+      PrefabDirty: false
+    DirectionalLightComponent:
+      Active: true
+      Color: [1, 1, 1]
+      Intensity: 1
+      AmbientColor: [0.180000007, 0.189999998, 0.219999999]
+      CastShadows: true
+      ShadowStrength: 1
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 3807832646047212401
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Floor
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [0, -0.0500000007, 0]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [30, 0.100000001, 30]
+      PrefabDirty: false
+    MeshRendererComponent:
+      Active: true
+      Mesh: 14591099847021953025
+      Materials: []
+      PrefabDirty: false
+    Rigidbody3DComponent:
+      Active: true
+      BodyType: 0
+      LinearDamping: 0
+      AngularDamping: 0.0500000007
+      GravityScale: 1
+      FixedRotation: false
+      Continuous: false
+      PrefabDirty: false
+    BoxCollider3DComponent:
+      Active: true
+      IsTrigger: false
+      Offset: [0, 0, 0]
+      Density: 1
+      Friction: 0.5
+      Restitution: 0
+      Size: [0.5, 0.5, 0.5]
+      Rotation: [0, 0, 0]
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 11770153548848247587
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: XR Rig
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [0, 0, 0]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [1, 1, 1]
+      PrefabDirty: false
+    ScriptComponentContainer:
+      - ScriptComponent:
+          ScriptID: 319677141
+          ClassName: XRRig
+          PrefabDirty: false
+          Fields:
+            []
+      - ScriptComponent:
+          ScriptID: 3284486398
+          ClassName: XRUIPointer
+          PrefabDirty: false
+          Fields:
+            []
+      - ScriptComponent:
+          ScriptID: 3010064858
+          ClassName: XRLocomotion
+          PrefabDirty: false
+          Fields:
+            []
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        - Entity: 15109326869895831365
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Head
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 1.64999998, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          CameraComponent:
+            Camera:
+              ProjectionType: 0
+              PerspectiveFOV: 1.22173047
+              PerspectiveNear: 0.0500000007
+              PerspectiveFar: 500
+              OrthographicSize: 10
+              OrthographicNear: -1
+              OrthographicFar: 1
+            Primary: true
+            Active: true
+            AspectMode: 0
+            AspectRatio: [16, 9]
+            Resolution: [1920, 1080]
+            IntegerScaling: false
+            StretchFill: true
+            ViewportRect: [0, 0, 1, 1]
+            OrthoSizeMode: 0
+            PixelsPerUnit: 100
+            ClearMode: 0
+            BackgroundColor: [0.100000001, 0.100000001, 0.100000001, 1]
+            CullingMask: 4294967295
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 11770153548848247587
+            Children:
+              []
+        - Entity: 16102497863754629246
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Left Hand
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [-0.200000003, 1.20000005, -0.300000012]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [0.0500000007, 0.0500000007, 0.119999997]
+            PrefabDirty: false
+          MeshRendererComponent:
+            Active: true
+            Mesh: 14591099847021953025
+            Materials: []
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 11770153548848247587
+            Children:
+              []
+        - Entity: 15936790947291274868
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Right Hand
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0.200000003, 1.20000005, -0.300000012]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [0.0500000007, 0.0500000007, 0.119999997]
+            PrefabDirty: false
+          MeshRendererComponent:
+            Active: true
+            Mesh: 14591099847021953025
+            Materials: []
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 11770153548848247587
+            Children:
+              []
+  - Entity: 4071223829112185310
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Status Board
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [1.89999998, 1.39999998, -1.20000005]
+      LocalRotation: [0, -0.87266463, 0]
+      LocalScale: [1, 1, 1]
+      PrefabDirty: false
+    RectTransformComponent:
+      AnchorPreset: 9
+      AnchorMin: [0, 0]
+      AnchorMax: [1, 1]
+      Pivot: [0.5, 0.5]
+      Position: [0, 0]
+      Size: [0, 0]
+      Rotation: 0
+      PrefabDirty: false
+    CanvasComponent:
+      RenderMode: 1
+      SortOrder: 0
+      RenderCamera: 0
+      WorldSize: [1100, 300]
+      PixelsPerUnit: 650
+      ScaleMode: 1
+      ScaleFactor: 1
+      ReferenceResolution: [1920, 1080]
+      ScreenMatchMode: 0
+      MatchWidthOrHeight: 0.5
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        - Entity: 4321799648367816619
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Panel
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 0, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          RectTransformComponent:
+            AnchorPreset: 9
+            AnchorMin: [0, 0]
+            AnchorMax: [1, 1]
+            Pivot: [0.5, 0.5]
+            Position: [0, 0]
+            Size: [0, 0]
+            Rotation: 0
+            PrefabDirty: false
+          PanelComponent:
+            Color: [0.0799999982, 0.0900000036, 0.109999999, 0.920000017]
+            Texture: 0
+            RaycastTarget: true
+            Atlas: 0
+            AtlasRegion: ""
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 4071223829112185310
+            Children:
+              []
+        - Entity: 12516800729554963355
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Status
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 0, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          RectTransformComponent:
+            AnchorPreset: 9
+            AnchorMin: [0, 0]
+            AnchorMax: [1, 1]
+            Pivot: [0.5, 0.5]
+            Position: [0, 0]
+            Size: [-40, -30]
+            Rotation: 0
+            PrefabDirty: false
+          TextComponent:
+            Text: XR status
+            Font: 0
+            FontSize: 26
+            AutoSize: false
+            MinFontSize: 10
+            MaxFontSize: 72
+            Color: [0.899999976, 0.949999988, 1, 1]
+            Alignment: 0
+            VerticalAlignment: 0
+            Wrap: true
+            LineSpacing: 1
+            CharacterSpacing: 0
+            RaycastTarget: false
+            PrefabDirty: false
+          ScriptComponentContainer:
+            - ScriptComponent:
+                ScriptID: 3963485539
+                ClassName: XRStatusDisplay
+                PrefabDirty: false
+                Fields:
+                  []
+          RelationshipComponent:
+            ParentID: 4071223829112185310
+            Children:
+              []
+  - Entity: 2241807642156511775
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: EventSystem
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [0, 0, 0]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [1, 1, 1]
+      PrefabDirty: false
+    EventSystemComponent:
+      PointerInput: true
+      NavigationInput: true
+      DeselectOnEmptyClick: true
+      DragThreshold: 8
+      DoubleClickTime: 0.300000012
+      FirstSelected: 0
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        []
+  - Entity: 16742317396166058546
+    TagComponent:
+      Tag: None
+      PrefabDirty: false
+    LayerComponent:
+      Layer: Default
+      RenderLayers: 1
+      PrefabDirty: false
+    NameComponent:
+      Name: Control Panel
+      PrefabDirty: false
+    ObjectStateComponent:
+      Locked: false
+      SelfLocked: false
+      HierarchyLocked: false
+      Active: true
+      SelfActive: true
+      HierarchyActive: true
+      PrefabDirty: false
+      PrefabAdded: false
+    TransformComponent:
+      LocalPosition: [0, 1.35000002, -1.70000005]
+      LocalRotation: [0, 0, 0]
+      LocalScale: [1, 1, 1]
+      PrefabDirty: false
+    RectTransformComponent:
+      AnchorPreset: 9
+      AnchorMin: [0, 0]
+      AnchorMax: [1, 1]
+      Pivot: [0.5, 0.5]
+      Position: [0, 0]
+      Size: [0, 0]
+      Rotation: 0
+      PrefabDirty: false
+    CanvasComponent:
+      RenderMode: 1
+      SortOrder: 0
+      RenderCamera: 0
+      WorldSize: [1000, 700]
+      PixelsPerUnit: 650
+      ScaleMode: 1
+      ScaleFactor: 1
+      ReferenceResolution: [1920, 1080]
+      ScreenMatchMode: 0
+      MatchWidthOrHeight: 0.5
+      PrefabDirty: false
+    RelationshipComponent:
+      ParentID: 0
+      Children:
+        - Entity: 11672406005861700581
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Panel
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 0, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          RectTransformComponent:
+            AnchorPreset: 9
+            AnchorMin: [0, 0]
+            AnchorMax: [1, 1]
+            Pivot: [0.5, 0.5]
+            Position: [0, 0]
+            Size: [0, 0]
+            Rotation: 0
+            PrefabDirty: false
+          PanelComponent:
+            Color: [0.100000001, 0.109999999, 0.140000001, 0.949999988]
+            Texture: 0
+            RaycastTarget: true
+            Atlas: 0
+            AtlasRegion: ""
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 16742317396166058546
+            Children:
+              []
+        - Entity: 3256376261342415230
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Title
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 0, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          RectTransformComponent:
+            AnchorPreset: 4
+            AnchorMin: [0.5, 0.5]
+            AnchorMax: [0.5, 0.5]
+            Pivot: [0.5, 0.5]
+            Position: [0, 300]
+            Size: [940, 60]
+            Rotation: 0
+            PrefabDirty: false
+          TextComponent:
+            Text: Point with the laser; the trigger (or a pinch) clicks
+            Font: 0
+            FontSize: 30
+            AutoSize: false
+            MinFontSize: 10
+            MaxFontSize: 72
+            Color: [1, 1, 1, 1]
+            Alignment: 1
+            VerticalAlignment: 1
+            Wrap: true
+            LineSpacing: 1
+            CharacterSpacing: 0
+            RaycastTarget: false
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 16742317396166058546
+            Children:
+              []
+        - Entity: 4599220654939653035
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Button
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 0, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          RectTransformComponent:
+            AnchorPreset: 4
+            AnchorMin: [0.5, 0.5]
+            AnchorMax: [0.5, 0.5]
+            Pivot: [0.5, 0.5]
+            Position: [-240, 170]
+            Size: [380, 90]
+            Rotation: 0
+            PrefabDirty: false
+          ButtonVisualComponent:
+            NormalColor: [1, 1, 1, 1]
+            Texture: 0
+            RaycastTarget: true
+            Atlas: 0
+            AtlasRegion: ""
+            PrefabDirty: false
+          SelectableComponent:
+            Interactable: true
+            Navigable: true
+            Transition: 1
+            NormalTint: [1, 1, 1, 1]
+            HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+            PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+            SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+            DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+            FadeDuration: 0.100000001
+            TintChildren: false
+            PrefabDirty: false
+          ScriptComponentContainer:
+            - ScriptComponent:
+                ScriptID: 345878528
+                ClassName: XRDemoClickCounter
+                PrefabDirty: false
+                Fields:
+                  []
+          RelationshipComponent:
+            ParentID: 16742317396166058546
+            Children:
+              - Entity: 12922973866900414910
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Text
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 9
+                  AnchorMin: [0, 0]
+                  AnchorMax: [1, 1]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [0, 0]
+                  Rotation: 0
+                  PrefabDirty: false
+                TextComponent:
+                  Text: Click me
+                  Font: 0
+                  FontSize: 24
+                  AutoSize: false
+                  MinFontSize: 10
+                  MaxFontSize: 72
+                  Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                  Alignment: 1
+                  VerticalAlignment: 1
+                  Wrap: true
+                  LineSpacing: 1
+                  CharacterSpacing: 0
+                  RaycastTarget: false
+                  PrefabDirty: false
+                RelationshipComponent:
+                  ParentID: 4599220654939653035
+                  Children:
+                    []
+        - Entity: 13872733054228724312
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Slider Value
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 0, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          RectTransformComponent:
+            AnchorPreset: 4
+            AnchorMin: [0.5, 0.5]
+            AnchorMax: [0.5, 0.5]
+            Pivot: [0.5, 0.5]
+            Position: [-240, 80]
+            Size: [380, 40]
+            Rotation: 0
+            PrefabDirty: false
+          TextComponent:
+            Text: "Slider: 50%"
+            Font: 0
+            FontSize: 24
+            AutoSize: false
+            MinFontSize: 10
+            MaxFontSize: 72
+            Color: [1, 1, 1, 1]
+            Alignment: 1
+            VerticalAlignment: 1
+            Wrap: true
+            LineSpacing: 1
+            CharacterSpacing: 0
+            RaycastTarget: false
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 16742317396166058546
+            Children:
+              []
+        - Entity: 17351173660749681668
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Slider
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 0, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          RectTransformComponent:
+            AnchorPreset: 4
+            AnchorMin: [0.5, 0.5]
+            AnchorMax: [0.5, 0.5]
+            Pivot: [0.5, 0.5]
+            Position: [-240, 35]
+            Size: [380, 40]
+            Rotation: 0
+            PrefabDirty: false
+          SliderComponent:
+            MinValue: 0
+            MaxValue: 1
+            Value: 0.5
+            WholeNumbers: false
+            Direction: 0
+            FillPath: Fill Area/Fill
+            HandlePath: Handle Slide Area/Handle
+            PrefabDirty: false
+          SelectableComponent:
+            Interactable: true
+            Navigable: true
+            Transition: 1
+            NormalTint: [1, 1, 1, 1]
+            HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+            PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+            SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+            DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+            FadeDuration: 0.100000001
+            TintChildren: true
+            PrefabDirty: false
+          ScriptComponentContainer:
+            - ScriptComponent:
+                ScriptID: 2680216289
+                ClassName: XRDemoSliderReadout
+                PrefabDirty: false
+                Fields:
+                  []
+          RelationshipComponent:
+            ParentID: 16742317396166058546
+            Children:
+              - Entity: 12819551769836287011
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Background
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 9
+                  AnchorMin: [0, 0]
+                  AnchorMax: [1, 1]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [0, -8]
+                  Rotation: 0
+                  PrefabDirty: false
+                PanelComponent:
+                  Color: [0.850000024, 0.850000024, 0.850000024, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                RelationshipComponent:
+                  ParentID: 17351173660749681668
+                  Children:
+                    []
+              - Entity: 12291050048931651282
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Fill Area
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 9
+                  AnchorMin: [0, 0]
+                  AnchorMax: [1, 1]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [-20, -8]
+                  Rotation: 0
+                  PrefabDirty: false
+                RelationshipComponent:
+                  ParentID: 17351173660749681668
+                  Children:
+                    - Entity: 9360314409281903654
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Fill
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 10
+                        AnchorMin: [0, 0]
+                        AnchorMax: [0.5, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      PanelComponent:
+                        Color: [0.349999994, 0.600000024, 1, 1]
+                        Texture: 0
+                        RaycastTarget: true
+                        Atlas: 0
+                        AtlasRegion: ""
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 12291050048931651282
+                        Children:
+                          []
+              - Entity: 10492588576991145109
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Handle Slide Area
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 9
+                  AnchorMin: [0, 0]
+                  AnchorMax: [1, 1]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [-20, 0]
+                  Rotation: 0
+                  PrefabDirty: false
+                RelationshipComponent:
+                  ParentID: 17351173660749681668
+                  Children:
+                    - Entity: 5639083922047437140
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Handle
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 10
+                        AnchorMin: [0.5, 0]
+                        AnchorMax: [0.5, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [20, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      PanelComponent:
+                        Color: [1, 1, 1, 1]
+                        Texture: 0
+                        RaycastTarget: true
+                        Atlas: 0
+                        AtlasRegion: ""
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 10492588576991145109
+                        Children:
+                          []
+        - Entity: 5810860200127165095
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Dropdown
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 0, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          RectTransformComponent:
+            AnchorPreset: 4
+            AnchorMin: [0.5, 0.5]
+            AnchorMax: [0.5, 0.5]
+            Pivot: [0.5, 0.5]
+            Position: [-240, -80]
+            Size: [380, 60]
+            Rotation: 0
+            PrefabDirty: false
+          PanelComponent:
+            Color: [1, 1, 1, 1]
+            Texture: 0
+            RaycastTarget: true
+            Atlas: 0
+            AtlasRegion: ""
+            PrefabDirty: false
+          DropdownComponent:
+            Options:
+              - Small
+              - Medium
+              - Large
+              - Huge
+            Value: 0
+            CaptionPath: Label
+            ItemHeight: 32
+            FontSize: 20
+            TextPadding: 10
+            Font: 0
+            ListColor: [1, 1, 1, 1]
+            ItemHighlightColor: [0.800000012, 0.860000014, 1, 1]
+            ItemSelectedColor: [0.899999976, 0.899999976, 0.899999976, 1]
+            TextColor: [0.200000003, 0.200000003, 0.200000003, 1]
+            PrefabDirty: false
+          SelectableComponent:
+            Interactable: true
+            Navigable: true
+            Transition: 1
+            NormalTint: [1, 1, 1, 1]
+            HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+            PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+            SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+            DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+            FadeDuration: 0.100000001
+            TintChildren: false
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 16742317396166058546
+            Children:
+              - Entity: 11695670510789676600
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Label
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 9
+                  AnchorMin: [0, 0]
+                  AnchorMax: [1, 1]
+                  Pivot: [0.5, 0.5]
+                  Position: [-10, 0]
+                  Size: [-40, 0]
+                  Rotation: 0
+                  PrefabDirty: false
+                TextComponent:
+                  Text: Option A
+                  Font: 0
+                  FontSize: 20
+                  AutoSize: false
+                  MinFontSize: 10
+                  MaxFontSize: 72
+                  Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                  Alignment: 0
+                  VerticalAlignment: 1
+                  Wrap: false
+                  LineSpacing: 1
+                  CharacterSpacing: 0
+                  RaycastTarget: false
+                  PrefabDirty: false
+                RelationshipComponent:
+                  ParentID: 5810860200127165095
+                  Children:
+                    []
+              - Entity: 3135420354167024112
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Arrow
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 9
+                  AnchorMin: [0, 0]
+                  AnchorMax: [1, 1]
+                  Pivot: [0.5, 0.5]
+                  Position: [65, 0]
+                  Size: [-130, 0]
+                  Rotation: 0
+                  PrefabDirty: false
+                TextComponent:
+                  Text: v
+                  Font: 0
+                  FontSize: 20
+                  AutoSize: false
+                  MinFontSize: 10
+                  MaxFontSize: 72
+                  Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                  Alignment: 1
+                  VerticalAlignment: 1
+                  Wrap: false
+                  LineSpacing: 1
+                  CharacterSpacing: 0
+                  RaycastTarget: false
+                  PrefabDirty: false
+                RelationshipComponent:
+                  ParentID: 5810860200127165095
+                  Children:
+                    []
+        - Entity: 3352385948191827995
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Grid Title
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 0, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          RectTransformComponent:
+            AnchorPreset: 4
+            AnchorMin: [0.5, 0.5]
+            AnchorMax: [0.5, 0.5]
+            Pivot: [0.5, 0.5]
+            Position: [240, 230]
+            Size: [440, 40]
+            Rotation: 0
+            PrefabDirty: false
+          TextComponent:
+            Text: "Scroll the list: drag its scrollbar"
+            Font: 0
+            FontSize: 22
+            AutoSize: false
+            MinFontSize: 10
+            MaxFontSize: 72
+            Color: [1, 1, 1, 1]
+            Alignment: 1
+            VerticalAlignment: 1
+            Wrap: true
+            LineSpacing: 1
+            CharacterSpacing: 0
+            RaycastTarget: false
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 16742317396166058546
+            Children:
+              []
+        - Entity: 12812645067492637930
+          TagComponent:
+            Tag: None
+            PrefabDirty: false
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+            PrefabDirty: false
+          NameComponent:
+            Name: Grid
+            PrefabDirty: false
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+            PrefabDirty: false
+            PrefabAdded: false
+          TransformComponent:
+            LocalPosition: [0, 0, 0]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+            PrefabDirty: false
+          RectTransformComponent:
+            AnchorPreset: 4
+            AnchorMin: [0.5, 0.5]
+            AnchorMax: [0.5, 0.5]
+            Pivot: [0.5, 0.5]
+            Position: [240, -40]
+            Size: [440, 480]
+            Rotation: 0
+            PrefabDirty: false
+          GridLayoutComponent:
+            CellSize: [130, 70]
+            Spacing: [8, 8]
+            Padding: [8, 8, 8, 8]
+            Constraint: 0
+            ConstraintCount: 3
+            StartAxis: 0
+            Alignment: 0
+            Mask: true
+            ScrollHorizontal: false
+            ScrollVertical: true
+            ScrollSensitivity: 40
+            HorizontalScrollbar: 1
+            VerticalScrollbar: 1
+            ScrollbarWidth: 18
+            ScrollbarColor: [1, 1, 1, 0.550000012]
+            ScrollbarTrackColor: [0, 0, 0, 0.25]
+            PrefabDirty: false
+          PanelComponent:
+            Color: [0.119999997, 0.119999997, 0.140000001, 0.899999976]
+            Texture: 0
+            RaycastTarget: true
+            Atlas: 0
+            AtlasRegion: ""
+            PrefabDirty: false
+          RelationshipComponent:
+            ParentID: 16742317396166058546
+            Children:
+              - Entity: 10559933565198653959
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 17460995924387076884
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 1
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 10559933565198653959
+                        Children:
+                          []
+              - Entity: 13577573380689548723
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 18356472464407618562
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 2
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 13577573380689548723
+                        Children:
+                          []
+              - Entity: 13114518547494546552
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 8637784144701841678
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 3
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 13114518547494546552
+                        Children:
+                          []
+              - Entity: 12288848011166260956
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 13901530799739945284
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 4
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 12288848011166260956
+                        Children:
+                          []
+              - Entity: 10795678054938199420
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 10218365382127684758
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 5
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 10795678054938199420
+                        Children:
+                          []
+              - Entity: 11056550946968294839
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 5474575697067892182
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 6
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 11056550946968294839
+                        Children:
+                          []
+              - Entity: 3753250320450254271
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 1028644219740145262
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 7
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 3753250320450254271
+                        Children:
+                          []
+              - Entity: 16916510116550662011
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 11592261255496149891
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 8
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 16916510116550662011
+                        Children:
+                          []
+              - Entity: 4046631524746571566
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 5990421618413023177
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 9
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 4046631524746571566
+                        Children:
+                          []
+              - Entity: 11114572152060183798
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 16441096042263545242
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 10
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 11114572152060183798
+                        Children:
+                          []
+              - Entity: 2952154808519574184
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 3365178289071066653
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 11
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 2952154808519574184
+                        Children:
+                          []
+              - Entity: 4132212186389295720
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 6534824627069878111
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 12
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 4132212186389295720
+                        Children:
+                          []
+              - Entity: 2449846975226520525
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 17158858276290745395
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 13
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 2449846975226520525
+                        Children:
+                          []
+              - Entity: 15489276808820227859
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 10745852337206860910
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 14
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 15489276808820227859
+                        Children:
+                          []
+              - Entity: 13129381836029777712
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 13925915863313513184
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 15
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 13129381836029777712
+                        Children:
+                          []
+              - Entity: 3965762989333908509
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 12106242475970670435
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 16
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 3965762989333908509
+                        Children:
+                          []
+              - Entity: 512802974139613280
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 10200224036116742308
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 17
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 512802974139613280
+                        Children:
+                          []
+              - Entity: 7433399901141352646
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 6549898306856685216
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 18
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 7433399901141352646
+                        Children:
+                          []
+              - Entity: 11748048745350440771
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 2102404914593021019
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 19
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 11748048745350440771
+                        Children:
+                          []
+              - Entity: 10695267522301633165
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 16369947873891304631
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 20
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 10695267522301633165
+                        Children:
+                          []
+              - Entity: 2225407879987979584
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 8458137457025685036
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 21
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 2225407879987979584
+                        Children:
+                          []
+              - Entity: 15255556282993933435
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 5496837616541246674
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 22
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 15255556282993933435
+                        Children:
+                          []
+              - Entity: 6104517437499686094
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 11178040923261616663
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 23
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 6104517437499686094
+                        Children:
+                          []
+              - Entity: 17504632324068951946
+                TagComponent:
+                  Tag: None
+                  PrefabDirty: false
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                  PrefabDirty: false
+                NameComponent:
+                  Name: Button
+                  PrefabDirty: false
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                  PrefabDirty: false
+                  PrefabAdded: false
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [1, 1, 1]
+                  PrefabDirty: false
+                RectTransformComponent:
+                  AnchorPreset: 4
+                  AnchorMin: [0.5, 0.5]
+                  AnchorMax: [0.5, 0.5]
+                  Pivot: [0.5, 0.5]
+                  Position: [0, 0]
+                  Size: [160, 48]
+                  Rotation: 0
+                  PrefabDirty: false
+                ButtonVisualComponent:
+                  NormalColor: [1, 1, 1, 1]
+                  Texture: 0
+                  RaycastTarget: true
+                  Atlas: 0
+                  AtlasRegion: ""
+                  PrefabDirty: false
+                SelectableComponent:
+                  Interactable: true
+                  Navigable: true
+                  Transition: 1
+                  NormalTint: [1, 1, 1, 1]
+                  HighlightedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  PressedTint: [0.779999971, 0.779999971, 0.779999971, 1]
+                  SelectedTint: [0.959999979, 0.959999979, 0.959999979, 1]
+                  DisabledTint: [0.779999971, 0.779999971, 0.779999971, 0.5]
+                  FadeDuration: 0.100000001
+                  TintChildren: false
+                  PrefabDirty: false
+                ScriptComponentContainer:
+                  - ScriptComponent:
+                      ScriptID: 345878528
+                      ClassName: XRDemoClickCounter
+                      PrefabDirty: false
+                      Fields:
+                        []
+                RelationshipComponent:
+                  ParentID: 12812645067492637930
+                  Children:
+                    - Entity: 1499778270069497492
+                      TagComponent:
+                        Tag: None
+                        PrefabDirty: false
+                      LayerComponent:
+                        Layer: Default
+                        RenderLayers: 1
+                        PrefabDirty: false
+                      NameComponent:
+                        Name: Text
+                        PrefabDirty: false
+                      ObjectStateComponent:
+                        Locked: false
+                        SelfLocked: false
+                        HierarchyLocked: false
+                        Active: true
+                        SelfActive: true
+                        HierarchyActive: true
+                        PrefabDirty: false
+                        PrefabAdded: false
+                      TransformComponent:
+                        LocalPosition: [0, 0, 0]
+                        LocalRotation: [0, 0, 0]
+                        LocalScale: [1, 1, 1]
+                        PrefabDirty: false
+                      RectTransformComponent:
+                        AnchorPreset: 9
+                        AnchorMin: [0, 0]
+                        AnchorMax: [1, 1]
+                        Pivot: [0.5, 0.5]
+                        Position: [0, 0]
+                        Size: [0, 0]
+                        Rotation: 0
+                        PrefabDirty: false
+                      TextComponent:
+                        Text: Item 24
+                        Font: 0
+                        FontSize: 24
+                        AutoSize: false
+                        MinFontSize: 10
+                        MaxFontSize: 72
+                        Color: [0.200000003, 0.200000003, 0.200000003, 1]
+                        Alignment: 1
+                        VerticalAlignment: 1
+                        Wrap: true
+                        LineSpacing: 1
+                        CharacterSpacing: 0
+                        RaycastTarget: false
+                        PrefabDirty: false
+                      RelationshipComponent:
+                        ParentID: 17504632324068951946
+                        Children:
+                          []

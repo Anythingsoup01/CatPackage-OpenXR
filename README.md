@@ -21,6 +21,20 @@ the script core, with no engine changes.
 Play. The rig finds the headset by itself, and if there's none it keeps looking every couple of
 seconds (switch it on any time); if it's switched off mid-game it picks it up again when it's back.
 
+## Test scenes
+Open them from `Packages/OpenXR/Scenes` in the Assets panel and press Play (with a headset, or with
+the simulator: see below). Each has a status board showing what XR reports, live.
+
+| Scene | Tests |
+|---|---|
+| XR_Playground | looking around, the hands following the controllers, walking, turning, teleporting, a ball to pick up |
+| XR_UI | the laser pointer on a world-space panel: a button that counts clicks, a slider, a dropdown, a scrolling grid of buttons |
+| XR_Interaction | grabbing and throwing (cubes and balls on a table, a stack to knock over), teleporting onto a platform, a ramp too steep to teleport onto, tracked hands' joints drawn |
+
+If the project plays its start scene (Project Settings > Scenes > Play From Start Scene), turn that
+off to play the open scene. The sample scripts the scenes use are in `Samples/Scripts`
+(XRStatusDisplay is handy in your own scenes too).
+
 ## The scripts
 | Script | On | Does |
 |---|---|---|
@@ -80,4 +94,4 @@ Scripts and tests can drive it too: `XRSimulator::SetHandPose`, `SetTrigger`, `S
 Each eye is rendered with `RenderTexture::RenderScene` from the eye's pose and field of view, and
 copied into the runtime's swapchain image with `RenderTexture::CopyToVulkanImage`, on the engine's
 own Vulkan device (`Graphics::GetVulkanHandles`). The UI pointer uses `UIPointer::SetRay`, and the
-laser, arc and joints are drawn with `Draw`. Needs script API 3.
+laser, arc and joints are drawn with `Draw`. Needs script API 4.

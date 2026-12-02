@@ -9,7 +9,7 @@ using namespace CatEngine;
 // The player's tracked space. Put it on the object that stands for the play area's floor (move it
 // to move the player), with these children:
 //   Head        a Camera: follows the headset (and is what the desktop window shows)
-//   Left Hand   optional: follows the left controller or tracked hand
+//   Left Hand   optional: follows the left controller or tracked hand (found by that name if not set)
 //   Right Hand  optional: follows the right one
 // It finds the headset by itself: when there's none yet, or it's switched off mid-game, it keeps
 // looking (every couple of seconds) and picks it up when it appears. Meanwhile the game plays on
