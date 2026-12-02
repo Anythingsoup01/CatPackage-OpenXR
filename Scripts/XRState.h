@@ -38,13 +38,21 @@ enum class XRFinger { Thumb = 0, Index, Middle, Ring, Little, Count };
 // Hand shapes, from tracked fingers (hand tracking, or the simulator's tracked hands).
 enum class XRGesture {
   None = 0,
-  Open,      // every finger straight
-  Fist,      // the four fingers curled
-  Point,     // the index straight, the rest curled
-  Peace,     // index and middle straight, ring and little curled
-  ThumbsUp,  // a fist with the thumb straight and pointing up
-  Pinch,     // thumb and index tips together
-  OK,        // pinching, the other three fingers straight
+  Open,        // every finger straight
+  Fist,        // the four fingers curled
+  Point,       // the index straight, the rest curled (the thumb too)
+  Peace,       // index and middle straight, ring and little curled
+  ThumbsUp,    // a fist with the thumb straight and pointing up
+  Pinch,       // thumb and index tips together
+  OK,          // pinching (index), the other three fingers straight
+  MiddlePinch, // thumb and middle tips together
+  RingPinch,   // thumb and ring tips together
+  LittlePinch, // thumb and little tips together
+  Gun,         // thumb and index straight (an L), the rest curled
+  Three,       // index, middle and ring straight, little curled
+  Four,        // the four fingers straight, the thumb tucked in
+  Horns,       // index and little straight, middle and ring curled
+  CallMe,      // thumb and little straight, the rest curled
   Count
 };
 
@@ -78,6 +86,7 @@ struct HandState {
   float Pinch = 0.0f, Fist = 0.0f;  // 0..1
   std::array<float, (size_t)XRFinger::Count> Curl{};        // 0 straight .. 1 fully curled
   std::array<float, (size_t)XRFinger::Count> FingerPinch{}; // thumb tip to each fingertip (thumb's: 0)
+  std::array<bool, (size_t)XRFinger::Count> PinchDown{}, PreviousPinchDown{}; // (on past 0.8, off under 0.6)
   XRGesture Gesture = XRGesture::None, PreviousGesture = XRGesture::None;
   XRGesture Candidate = XRGesture::None; // (a new shape is taken once it holds a few frames)
   int CandidateFrames = 0;
@@ -93,7 +102,8 @@ struct Overrides { // XRSimulator's: values a test or tool forces, over the keyb
   bool Active = false;
   std::array<bool, 2> HandTracked{};                                   // simulated tracked hands
   std::array<std::array<float, (size_t)XRFinger::Count>, 2> Curls{};   // their fingers' curls
-  std::array<float, 2> Pinch{};                                        // thumb and index tips together
+  std::array<float, 2> Pinch{};                                        // thumb and a fingertip together
+  std::array<XRFinger, 2> PinchFinger{XRFinger::Index, XRFinger::Index}; // (which one)
   XRPose Head;
   std::array<XRPose, 2> Grip, Aim;
   std::array<float, 2> Trigger{}, Squeeze{};

@@ -12,6 +12,6 @@ public:
   void OnStart();
 
 public:
-  bool ShowHandJoints = true;
+  bool ShowHandJoints = false; // (the hand models show the hands; on: their joints drawn too)
   int TurnMode = 0; // 0 snap, 1 smooth
 };

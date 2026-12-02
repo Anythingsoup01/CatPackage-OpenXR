@@ -77,7 +77,7 @@ Entities:
             OrthoSizeMode: 0
             PixelsPerUnit: 100
             ClearMode: 0
-            BackgroundColor: [0.1, 0.1, 0.1, 1]
+            BackgroundColor: [0.45, 0.62, 0.85, 1]
             CullingMask: 4294967295
           RelationshipComponent:
             ParentID: 15381052690114339262
@@ -105,7 +105,7 @@ Entities:
           MeshRendererComponent:
             Active: true
             Mesh: 14591099847021953025
-            Materials: []
+            Materials: [11893514213860375042]
           RelationshipComponent:
             ParentID: 15381052690114339262
             Children:
@@ -132,7 +132,7 @@ Entities:
           MeshRendererComponent:
             Active: true
             Mesh: 14591099847021953025
-            Materials: []
+            Materials: [11893514213860375042]
           RelationshipComponent:
             ParentID: 15381052690114339262
             Children:
@@ -181,13 +181,13 @@ Entities:
                   SelfActive: true
                   HierarchyActive: true
                 TransformComponent:
-                  LocalPosition: [0, 0, 0]
+                  LocalPosition: [0, 0, 0.0175]
                   LocalRotation: [0, 0, 0]
-                  LocalScale: [0.08, 0.02, 0.084]
+                  LocalScale: [0.069, 0.02, 0.105]
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953025
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
@@ -214,12 +214,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
               - Entity: 4219524469476777703
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb Joint 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.0225, 0, 0.03]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.01944, 0.01944, 0.01944]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 17107144864596722111
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -241,12 +268,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 17107144864596722111
+              - Entity: 16693592283536795388
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb Joint 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.0489491, 0, 0.00707743]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0162, 0.0162, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 4154241025931482970
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -268,12 +322,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 16693592283536795388
+              - Entity: 11130598312731290947
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb Joint 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.0731312, 0, -0.0138803]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 1081889390565299503
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -295,12 +376,12 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953026
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 4154241025931482970
+              - Entity: 9700264595795756823
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -322,12 +403,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 11130598312731290947
+              - Entity: 14048391859977424729
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index Joint 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.026, 0, -0.035]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.01944, 0.01944, 0.01944]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 16565612908718113401
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -349,12 +457,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 1081889390565299503
+              - Entity: 3345556053750750727
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index Joint 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.026, 0, -0.075]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0162, 0.0162, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 10770109425239547524
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -376,12 +511,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 9700264595795756823
+              - Entity: 11698633078081454954
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index Joint 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.026, 0, -0.1]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 15573072479549088156
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -403,12 +565,12 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953026
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 14048391859977424729
+              - Entity: 2085398710910032182
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -430,12 +592,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 16565612908718113401
+              - Entity: 5385750864868033298
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle Joint 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.008, 0, -0.035]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.01944, 0.01944, 0.01944]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 8718442604505094305
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -457,12 +646,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 3345556053750750727
+              - Entity: 15511610426297121014
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle Joint 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.008, 0, -0.08]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0162, 0.0162, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 4788312701564742092
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -484,12 +700,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 10770109425239547524
+              - Entity: 5090033798620003144
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle Joint 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.008, 0, -0.108]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 16518443311397040671
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -511,12 +754,12 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953026
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 11698633078081454954
+              - Entity: 4965785384071554217
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -538,12 +781,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 15573072479549088156
+              - Entity: 17003479806792920016
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring Joint 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.009, 0, -0.035]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.01944, 0.01944, 0.01944]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 6539954186535842136
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -565,12 +835,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 2085398710910032182
+              - Entity: 17367540176777188687
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring Joint 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.009, 0, -0.077]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0162, 0.0162, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 769818688356107894
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -592,12 +889,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 5385750864868033298
+              - Entity: 2842891250921309235
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring Joint 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.009, 0, -0.103]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 9135303497717430342
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -619,12 +943,12 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953026
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 8718442604505094305
+              - Entity: 17475678927070824138
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -646,12 +970,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 15511610426297121014
+              - Entity: 3434177990218842459
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little Joint 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.025, 0, -0.03]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.01944, 0.01944, 0.01944]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 15048344736065987465
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -673,12 +1024,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 4788312701564742092
+              - Entity: 15242344831679427698
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little Joint 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.025, 0, -0.063]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0162, 0.0162, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 9678074630661838833
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -700,12 +1078,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-              - Entity: 5090033798620003144
+              - Entity: 13346576601016812280
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little Joint 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.025, 0, -0.083]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 390064380733972254
+                  Children:
+                    []
+              - Entity: 3733596381529818157
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -727,12 +1132,12 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953026
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
                   ParentID: 390064380733972254
                   Children:
                     []
-        - Entity: 16518443311397040671
+        - Entity: 1771974852334399922
           TagComponent:
             Tag: None
           LayerComponent:
@@ -760,7 +1165,7 @@ Entities:
           RelationshipComponent:
             ParentID: 15381052690114339262
             Children:
-              - Entity: 4965785384071554217
+              - Entity: 15201839408100927861
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -776,18 +1181,18 @@ Entities:
                   SelfActive: true
                   HierarchyActive: true
                 TransformComponent:
-                  LocalPosition: [0, 0, 0]
+                  LocalPosition: [0, 0, 0.0175]
                   LocalRotation: [0, 0, 0]
-                  LocalScale: [0.08, 0.02, 0.084]
+                  LocalScale: [0.069, 0.02, 0.105]
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953025
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 17003479806792920016
+              - Entity: 11513453488312825900
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -809,12 +1214,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 6539954186535842136
+              - Entity: 13421599408748874374
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb Joint 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.0225, 0, 0.03]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.01944, 0.01944, 0.01944]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 1299722388707343453
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -836,12 +1268,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 17367540176777188687
+              - Entity: 15407050110638463434
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb Joint 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.0489491, 0, 0.00707743]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0162, 0.0162, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 3304946295325266709
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -863,12 +1322,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 769818688356107894
+              - Entity: 11464782073815447122
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb Joint 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.0731312, 0, -0.0138803]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 8077079108715552214
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -890,12 +1376,12 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953026
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 2842891250921309235
+              - Entity: 15769877617409136745
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -917,12 +1403,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 9135303497717430342
+              - Entity: 3624879504814398511
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index Joint 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.026, 0, -0.035]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.01944, 0.01944, 0.01944]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 8640927876030583232
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -944,12 +1457,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 17475678927070824138
+              - Entity: 375106094935727308
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index Joint 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.026, 0, -0.075]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0162, 0.0162, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 9061697820173801331
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -971,12 +1511,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 3434177990218842459
+              - Entity: 5489023798052560359
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index Joint 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.026, 0, -0.1]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 4217794908161426926
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -998,12 +1565,12 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953026
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 15048344736065987465
+              - Entity: 3962799521880065286
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -1025,12 +1592,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 15242344831679427698
+              - Entity: 9367896032816915132
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle Joint 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.008, 0, -0.035]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.01944, 0.01944, 0.01944]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 7971979309942552490
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -1052,12 +1646,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 9678074630661838833
+              - Entity: 5873017790097033372
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle Joint 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.008, 0, -0.08]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0162, 0.0162, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 12256010701189739242
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -1079,12 +1700,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 13346576601016812280
+              - Entity: 9048243710830414215
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle Joint 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.008, 0, -0.108]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 18139358242552059940
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -1106,12 +1754,12 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953026
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 3733596381529818157
+              - Entity: 11091911893258538819
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -1133,12 +1781,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 1771974852334399922
+              - Entity: 17032773961130986401
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring Joint 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.009, 0, -0.035]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.01944, 0.01944, 0.01944]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 9873145624141322138
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -1160,12 +1835,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 15201839408100927861
+              - Entity: 18338963078877420438
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring Joint 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.009, 0, -0.077]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0162, 0.0162, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 6982695991062215300
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -1187,12 +1889,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 11513453488312825900
+              - Entity: 9426780842191902783
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring Joint 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.009, 0, -0.103]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 5538010517083453022
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -1214,12 +1943,12 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953026
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 13421599408748874374
+              - Entity: 12010855593024157015
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -1241,12 +1970,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 1299722388707343453
+              - Entity: 7735304739662534058
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little Joint 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.025, 0, -0.03]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.01944, 0.01944, 0.01944]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 5408216941219370128
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -1268,12 +2024,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 15407050110638463434
+              - Entity: 4004206482684191694
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little Joint 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.025, 0, -0.063]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0162, 0.0162, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 8439480868965262126
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -1295,12 +2078,39 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953028
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []
-              - Entity: 3304946295325266709
+              - Entity: 17389602169797279827
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little Joint 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.025, 0, -0.083]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: [11893514213860375041]
+                RelationshipComponent:
+                  ParentID: 1771974852334399922
+                  Children:
+                    []
+              - Entity: 3784749786700721429
                 TagComponent:
                   Tag: None
                 LayerComponent:
@@ -1322,8 +2132,8 @@ Entities:
                 MeshRendererComponent:
                   Active: true
                   Mesh: 14591099847021953026
-                  Materials: []
+                  Materials: [11893514213860375041]
                 RelationshipComponent:
-                  ParentID: 16518443311397040671
+                  ParentID: 1771974852334399922
                   Children:
                     []

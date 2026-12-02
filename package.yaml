@@ -1,12 +1,12 @@
 Name: OpenXR
 DisplayName: OpenXR
-Version: 0.4.0
+Version: 0.5.0
 Description: >-
   Virtual reality through OpenXR (SteamVR, Monado, WiVRn...): an XR Rig that finds the headset by
   itself (and again if it's switched off), renders the scene to it and tracks the head, controllers
   and hands; a laser pointer for world-space UI; walking, snap / smooth turning and teleporting;
-  grabbing and throwing; finger tracking, gestures and primitive hand models that follow each
-  finger; and a keyboard-and-mouse simulator for working without a headset.
+  grabbing and throwing; finger tracking, per-finger pinches, 15 gestures and primitive hand models
+  that follow each finger; and a keyboard-and-mouse simulator for working without a headset.
   Needs the Vulkan renderer and the OpenXR loader.
 Author: CatEngine
 License: Apache-2.0

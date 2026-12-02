@@ -31,7 +31,7 @@ the simulator: see below). Each has a status board showing what XR reports, live
 |---|---|
 | XR_Playground | looking around, the hands following the controllers, walking, turning, teleporting, a ball to pick up |
 | XR_UI | the laser pointer on a world-space panel: a button that counts clicks, a slider, a dropdown, a scrolling grid of buttons |
-| XR_Interaction | grabbing and throwing (cubes and balls on a table, a stack to knock over), teleporting onto a platform, a ramp too steep to teleport onto, tracked hands' joints drawn, hand models and the gesture each hand makes on the status board (press H in the simulator) |
+| XR_Interaction | grabbing and throwing (cubes and balls on a table, a stack to knock over), teleporting onto a platform, a ramp too steep to teleport onto, hand models and the gesture each hand makes on the status board (press H in the simulator; Demo Setup's *Show Hand Joints* draws the joints too) |
 
 If the project plays its start scene (Project Settings > Scenes > Play From Start Scene), turn that
 off to play the open scene. The sample scripts the scenes use are in `Samples/Scripts`
@@ -86,19 +86,38 @@ if (XR::GestureStarted(XRHand::Left, XRGesture::ThumbsUp)) { /* once, as it's ma
 if (XR::IsPalmFacingHead(XRHand::Left)) { /* show a wrist menu */ }
 ```
 - Each finger (Thumb, Index, Middle, Ring, Little): `GetFingerCurl`, `IsFingerExtended`,
-  `IsFingerCurled`, `GetFingerPinch` (the thumb against each fingertip).
-- Gestures: **Open**, **Fist**, **Point**, **Peace**, **Thumbs Up**, **Pinch**, **OK**, with
-  `GetGesture`, `IsGesture`, `GestureStarted`, `GestureEnded`, `GestureName`. A new shape counts
-  once it has held for a few frames, so passing through one doesn't flicker it.
+  `IsFingerCurled`, `GetFingerPinch` (the thumb against each fingertip, 0..1).
+- Pinches, finger by finger: `IsPinching(hand, XRFinger::Ring)`, `PinchStarted`, `PinchEnded`,
+  `GetPinchingFinger` (which one the thumb is on). A pinch holds from 0.8 until it drops under
+  0.6, so it doesn't flicker at the edge.
+- Gestures, with `GetGesture`, `IsGesture`, `GestureStarted`, `GestureEnded`, `GestureName`. A new
+  shape counts once it has held for a few frames, so passing through one doesn't flicker it:
+
+| Gesture | Shape |
+|---|---|
+| Open | every finger straight |
+| Fist | the four fingers curled |
+| Point | the index straight, the rest curled |
+| Gun | thumb and index straight (an L), the rest curled |
+| Peace | index and middle straight |
+| Three | index, middle and ring straight |
+| Four | the four fingers straight, the thumb tucked in |
+| Horns | index and little straight, middle and ring curled |
+| Call Me | thumb and little straight, the rest curled |
+| Thumbs Up | a fist, the thumb straight and up |
+| Pinch / OK | thumb on the index (OK: the other three straight) |
+| Middle Pinch / Ring Pinch / Little Pinch | thumb on that finger |
 - The palm: `GetPalmPose`, `GetPalmNormal`, `IsPalmFacingHead`.
 
 ### Hand models
-The XR Rig prefab has a hand per side made of primitives (a box palm, a cylinder per finger bone,
-a sphere per fingertip), placed on the tracked joints every frame by **XRHandModel**, so it bends
-finger by finger as yours do. While a hand is tracked its block hand hides; when it's a controller
-again the block comes back and the model hides. Swap the pieces' meshes and materials for your
-own: XRHandModel finds them by name (*Palm*, *Index 1*, *Index 2*, *Index 3*, *Index Tip*... for
-Thumb, Index, Middle, Ring, Little).
+The XR Rig prefab has a hand per side made of primitives, placed on the tracked joints every frame
+by **XRHandModel**, so it bends finger by finger as yours do: a palm fitted to the hand (wrist to
+knuckles, knuckle to knuckle, so the fingers start on its front edge), a cylinder per finger bone,
+and a sphere on every joint and fingertip (bent fingers stay closed). While a hand is tracked its
+block hand hides; when it's a controller again the block comes back and the model hides. Swap the
+pieces' meshes and materials for your own (`Materials/XR Hand`): XRHandModel finds them by name
+(*Palm*; *Index 1*, *Index 2*, *Index 3*; *Index Joint 1*, *2*, *3*; *Index Tip*... for Thumb,
+Index, Middle, Ring, Little), and any can be left out.
 
 With the rig's *Hand Models With Controllers* on, the models show with controllers too, posed from
 them: the index on the trigger, the other fingers on the grip, the thumb down while it touches the
@@ -120,7 +139,7 @@ With the rig's *Simulator* at 1 (when there's no headset: the default) or 2 (alw
 
 Scripts and tests can drive it too: `XRSimulator::SetHandPose`, `SetTrigger`, `SetGrip`,
 `SetThumbstick`, `SetButton`, `SetHeadPose`, `SetHandTracking` (a tracked hand with each
-finger's curl and a pinch), then `XRSimulator::Release()`.
+finger's curl, and a pinch on any finger), then `XRSimulator::Release()`.
 
 ## How it works
 Each eye is rendered with `RenderTexture::RenderScene` from the eye's pose and field of view, and

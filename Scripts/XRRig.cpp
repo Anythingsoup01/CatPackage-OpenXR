@@ -352,7 +352,8 @@ void ReadHands() {
 // A hand's joints made from finger curls (0 straight .. 1 curled: thumb, index, middle, ring,
 // little), around a palm pose: the simulator's tracked hands, and hands posed by controllers.
 // OpenXR's conventions: each joint's -Z along its bone toward the fingertip, +Y the back of the hand.
-void SynthesizeJoints(HandState &hand, int h, const XRPose &palm, const std::array<float, 5> &curls, float pinch = 0.0f) {
+void SynthesizeJoints(HandState &hand, int h, const XRPose &palm, const std::array<float, 5> &curls, float pinch = 0.0f,
+                      XRFinger pinchFinger = XRFinger::Index) {
   const glm::vec3 p = V(palm.Position);
   const glm::quat q = Q(palm.Rotation);
   const float sx = h == 1 ? -1.0f : 1.0f; // (the thumb's side: left on a right hand, palm down)
@@ -391,18 +392,20 @@ void SynthesizeJoints(HandState &hand, int h, const XRPose &palm, const std::arr
     if (k < 3)
       at += dir * thumbLengths[k];
   }
-  // A pinch: the thumb's and index's last joints drawn to where their tips meet.
-  if (pinch > 0.0f) {
-    auto pos = [&](XRHandJoint j) { return V(hand.Joints[(int)j].Position); };
-    const glm::vec3 meet = (pos(XRHandJoint::ThumbTip) + pos(XRHandJoint::IndexTip)) * 0.5f;
-    const glm::vec3 toThumb = meet - pos(XRHandJoint::ThumbTip), toIndex = meet - pos(XRHandJoint::IndexTip);
-    auto move = [&](XRHandJoint j, const glm::vec3 &by) { hand.Joints[(int)j].Position = V(pos(j) + by); };
+  // A pinch: the thumb's and the finger's last joints drawn to where their tips meet.
+  if (pinch > 0.0f && pinchFinger != XRFinger::Thumb && pinchFinger != XRFinger::Count) {
+    const int base = (int)XRHandJoint::IndexMetacarpal + ((int)pinchFinger - 1) * 5;
+    auto pos = [&](int j) { return V(hand.Joints[j].Position); };
+    const int thumbTip = (int)XRHandJoint::ThumbTip, fingerTip = base + 4;
+    const glm::vec3 meet = (pos(thumbTip) + pos(fingerTip)) * 0.5f;
+    const glm::vec3 toThumb = meet - pos(thumbTip), toFinger = meet - pos(fingerTip);
+    auto move = [&](int j, const glm::vec3 &by) { hand.Joints[j].Position = V(pos(j) + by); };
     const float w = std::clamp(pinch, 0.0f, 1.0f);
-    move(XRHandJoint::ThumbDistal, toThumb * 0.5f * w);
-    move(XRHandJoint::ThumbTip, toThumb * w);
-    move(XRHandJoint::IndexIntermediate, toIndex * 0.25f * w);
-    move(XRHandJoint::IndexDistal, toIndex * 0.6f * w);
-    move(XRHandJoint::IndexTip, toIndex * w);
+    move(thumbTip - 1, toThumb * 0.5f * w);
+    move(thumbTip, toThumb * w);
+    move(base + 2, toFinger * 0.25f * w);
+    move(base + 3, toFinger * 0.6f * w);
+    move(fingerTip, toFinger * w);
   }
   hand.HasJoints = true;
 }
@@ -427,6 +430,9 @@ void ReadFingers(HandState &hand) {
   }
   hand.FingerPinch[0] = 0.0f;
   hand.Pinch = hand.FingerPinch[1];
+  hand.PreviousPinchDown = hand.PinchDown;
+  for (int f = 1; f < 5; ++f) // (held from 0.8 until it drops under 0.6: no flicker at the edge)
+    hand.PinchDown[f] = hand.FingerPinch[f] > (hand.PinchDown[f] ? 0.6f : 0.8f);
   // (the least curled of the four: pointing or a peace sign isn't a grab)
   hand.Fist = std::min({hand.Curl[1], hand.Curl[2], hand.Curl[3], hand.Curl[4]});
 
@@ -435,17 +441,33 @@ void ReadFingers(HandState &hand) {
   const bool fourCurled = curled(1) && curled(2) && curled(3) && curled(4);
   const glm::vec3 thumbDir = at(thumb + 3) - at(thumb + 1);
   const bool thumbUp = glm::length(thumbDir) > 1e-4f && glm::normalize(thumbDir).y > 0.6f;
+  int pinched = 0; // (the closest fingertip the thumb is on)
+  for (int f = 1; f < 5; ++f)
+    if (hand.FingerPinch[f] > 0.8f && (pinched == 0 || hand.FingerPinch[f] > hand.FingerPinch[pinched]))
+      pinched = f;
   XRGesture now = XRGesture::None;
-  if (hand.FingerPinch[1] > 0.8f)
+  if (pinched == 1)
     now = straight(2) && straight(3) && straight(4) ? XRGesture::OK : XRGesture::Pinch;
+  else if (pinched == 2)
+    now = XRGesture::MiddlePinch;
+  else if (pinched == 3)
+    now = XRGesture::RingPinch;
+  else if (pinched == 4)
+    now = XRGesture::LittlePinch;
   else if (fourCurled)
     now = straight(0) && thumbUp ? XRGesture::ThumbsUp : XRGesture::Fist;
   else if (straight(1) && curled(2) && curled(3) && curled(4))
-    now = XRGesture::Point;
+    now = straight(0) ? XRGesture::Gun : XRGesture::Point;
   else if (straight(1) && straight(2) && curled(3) && curled(4))
     now = XRGesture::Peace;
-  else if (straight(0) && straight(1) && straight(2) && straight(3) && straight(4))
-    now = XRGesture::Open;
+  else if (straight(1) && straight(2) && straight(3) && curled(4))
+    now = XRGesture::Three;
+  else if (straight(1) && curled(2) && curled(3) && straight(4))
+    now = XRGesture::Horns;
+  else if (straight(0) && curled(1) && curled(2) && curled(3) && straight(4))
+    now = XRGesture::CallMe;
+  else if (straight(1) && straight(2) && straight(3) && straight(4))
+    now = straight(0) ? XRGesture::Open : curled(0) ? XRGesture::Four : XRGesture::None;
   hand.PreviousGesture = hand.Gesture;
   if (now == hand.Gesture) {
     hand.CandidateFrames = 0;
@@ -497,6 +519,7 @@ void UpdateHands(bool modelsWithControllers) {
       ReadFingers(hand);
     } else {
       hand.Gesture = hand.PreviousGesture = XRGesture::None;
+      hand.PinchDown = hand.PreviousPinchDown = {};
     }
   }
 }
@@ -1090,11 +1113,12 @@ void XRRig::Simulate(float) {
     if (tracked) {
       std::array<float, 5> curls = o.Active ? o.Curls[h] : std::array<float, 5>{0.1f, 0.0f, 0.0f, 0.0f, 0.0f};
       float pinch = o.Active ? o.Pinch[h] : 0.0f;
+      const XRFinger pinchFinger = o.Active ? o.PinchFinger[h] : XRFinger::Index;
       if (!o.Active && hand.Squeeze > 0.5f)
         curls = {0.6f, 1.0f, 1.0f, 1.0f, 1.0f};
       else if (!o.Active && hand.Trigger > 0.5f)
         pinch = 1.0f;
-      SynthesizeJoints(hand, h, hand.Grip, curls, pinch);
+      SynthesizeJoints(hand, h, hand.Grip, curls, pinch, pinchFinger);
       hand.Source = XRInputSource::HandTracking;
     }
   }

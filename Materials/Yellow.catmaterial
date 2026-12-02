@@ -1,0 +1,16 @@
+Material:
+  Shader: 0
+  BaseColor: [0.96, 0.78, 0.18, 1]
+  BaseColorTexture: 0
+  Roughness: 0.45
+  Metallic: 0
+  EmissionColor: [1, 1, 1]
+  EmissionStrength: 0
+  Tiling: [1, 1]
+  Offset: [0, 0]
+  NormalMap: 0
+  NormalStrength: 1
+  MetallicRoughnessMap: 0
+  OcclusionMap: 0
+  OcclusionStrength: 1
+  EmissionMap: 0

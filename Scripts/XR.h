@@ -65,8 +65,22 @@ struct XR {
   static bool GestureStarted(XRHand hand, XRGesture g) { return H(hand).Gesture == g && H(hand).PreviousGesture != g; }
   static bool GestureEnded(XRHand hand, XRGesture g) { return H(hand).Gesture != g && H(hand).PreviousGesture == g; }
   static const char *GestureName(XRGesture g) {
-    static const char *names[] = {"None", "Open", "Fist", "Point", "Peace", "Thumbs Up", "Pinch", "OK"};
+    static const char *names[] = {"None", "Open", "Fist", "Point", "Peace", "Thumbs Up", "Pinch", "OK", "Middle Pinch",
+                                  "Ring Pinch", "Little Pinch", "Gun", "Three", "Four", "Horns", "Call Me"};
+    static_assert(sizeof(names) / sizeof(names[0]) == (size_t)XRGesture::Count);
     return (size_t)g < (size_t)XRGesture::Count ? names[(size_t)g] : "?";
+  }
+  // Pinches, finger by finger: the thumb's tip held against Index, Middle, Ring or Little's.
+  static bool IsPinching(XRHand hand, XRFinger f) { return H(hand).PinchDown[(size_t)f]; }
+  static bool PinchStarted(XRHand hand, XRFinger f) { return H(hand).PinchDown[(size_t)f] && !H(hand).PreviousPinchDown[(size_t)f]; }
+  static bool PinchEnded(XRHand hand, XRFinger f) { return !H(hand).PinchDown[(size_t)f] && H(hand).PreviousPinchDown[(size_t)f]; }
+  // The finger the thumb is pinching (the closest, if several), or XRFinger::Count for none.
+  static XRFinger GetPinchingFinger(XRHand hand) {
+    XRFinger best = XRFinger::Count;
+    for (size_t f = 1; f < (size_t)XRFinger::Count; ++f)
+      if (H(hand).PinchDown[f] && (best == XRFinger::Count || H(hand).FingerPinch[f] > H(hand).FingerPinch[(size_t)best]))
+        best = (XRFinger)f;
+    return best;
   }
   // The palm: its pose, and the way it faces (out of the palm), relative to the rig.
   static XRPose GetPalmPose(XRHand hand) { return H(hand).Joints[(size_t)XRHandJoint::Palm]; }
@@ -124,12 +138,14 @@ struct XRSimulator {
   static void SetButton(XRHand hand, XRButton button, bool down) { O().Active = true; O().Buttons[(size_t)hand][(size_t)button] = down; }
   // A tracked hand instead of a controller, its fingers' curls (0 straight .. 1 curled: thumb,
   // index, middle, ring, little). Its joints are made to match, so gestures work as with real hands.
-  // `pinch` brings the thumb and index tips together (1: touching).
-  static void SetHandTracking(XRHand hand, bool tracked, std::array<float, 5> curls = {}, float pinch = 0.0f) {
+  // `pinch` brings the thumb's tip and `pinchFinger`'s together (1: touching).
+  static void SetHandTracking(XRHand hand, bool tracked, std::array<float, 5> curls = {}, float pinch = 0.0f,
+                              XRFinger pinchFinger = XRFinger::Index) {
     O().Active = true;
     O().HandTracked[(size_t)hand] = tracked;
     O().Curls[(size_t)hand] = curls;
     O().Pinch[(size_t)hand] = pinch;
+    O().PinchFinger[(size_t)hand] = pinchFinger;
   }
   static void Release() { O() = {}; }
 

@@ -11,28 +11,42 @@ void XRHandModel::OnStart() {
   }
   m_Palm = FindChildByName("Palm");
   for (int f = 0; f < 5; ++f) {
-    for (int b = 0; b < 3; ++b)
+    for (int b = 0; b < 3; ++b) {
       m_Bones[f][b] = FindChildByName(std::string(kFingers[f]) + " " + std::to_string(b + 1));
+      m_Joints[f][b] = FindChildByName(std::string(kFingers[f]) + " Joint " + std::to_string(b + 1));
+    }
     m_Tips[f] = FindChildByName(std::string(kFingers[f]) + " Tip");
   }
+}
+
+// (No lambdas in this class's methods: editors before CatEngine's fix took them for methods.)
+static void SetShown(Object &piece, bool show) {
+  if (piece)
+    piece.SetActive(show);
 }
 
 void XRHandModel::Show(bool show) {
   if ((int)show == m_Shown)
     return;
   m_Shown = show;
-  if (m_Palm)
-    m_Palm.SetActive(show);
+  SetShown(m_Palm, show);
   for (int f = 0; f < 5; ++f) {
-    for (Object &bone : m_Bones[f])
-      if (bone)
-        bone.SetActive(show);
-    if (m_Tips[f])
-      m_Tips[f].SetActive(show);
+    for (int b = 0; b < 3; ++b) {
+      SetShown(m_Bones[f][b], show);
+      SetShown(m_Joints[f][b], show);
+    }
+    SetShown(m_Tips[f], show);
   }
 }
 
-// A piece placed between two joints: at their middle, along the bone, as long as it.
+static XRPose JointInWorld(const HandState &hand, int j) { return ToWorld(hand.Joints[(size_t)j]); }
+
+static void SetRotation(Object &piece, const glm::quat &q) {
+  const glm::vec3 euler = glm::eulerAngles(q);
+  piece.transform().rotation() = Vector3(euler.x, euler.y, euler.z);
+}
+
+// A piece between two joints: at their middle, along the bone, as long as it.
 static void PlaceBone(Object &piece, const XRPose &from, const XRPose &to, float thickness) {
   if (!piece)
     return;
@@ -46,12 +60,16 @@ static void PlaceBone(Object &piece, const XRPose &from, const XRPose &to, float
   const glm::quat look = glm::quatLookAt(along / length, up * glm::vec3(0, 1, 0)) *
                          glm::angleAxis(glm::radians(-90.0f), glm::vec3(1, 0, 0));
   piece.transform().position() = V((a + b) * 0.5f);
-  const glm::vec3 euler = glm::eulerAngles(look);
-  piece.transform().rotation() = Vector3(euler.x, euler.y, euler.z);
+  SetRotation(piece, look);
   piece.transform().local_scale() = Vector3(thickness, length, thickness);
 }
 
-static XRPose JointInWorld(const HandState &hand, XRHandJoint j) { return ToWorld(hand.Joints[(size_t)j]); }
+static void PlaceBall(Object &piece, const XRPose &at, float size) {
+  if (!piece)
+    return;
+  piece.transform().position() = at.Position;
+  piece.transform().local_scale() = Vector3(size, size, size);
+}
 
 void XRHandModel::OnUpdate(float) {
   const XRHand hand = (XRHand)std::clamp(Hand, 0, 1);
@@ -61,23 +79,32 @@ void XRHandModel::OnUpdate(float) {
   if (!show)
     return;
 
+  // The palm, fitted to this hand's joints: from the wrist to the knuckles (the fingers' first
+  // joints), as wide as the index and little knuckles are apart. So every finger starts on its
+  // front edge, whatever the hand's size.
   if (m_Palm) {
-    const XRPose palm = JointInWorld(state, XRHandJoint::Palm);
-    m_Palm.transform().position() = palm.Position;
-    const glm::vec3 euler = glm::eulerAngles(Q(palm.Rotation));
-    m_Palm.transform().rotation() = Vector3(euler.x, euler.y, euler.z);
-    m_Palm.transform().local_scale() = Vector3(PalmWidth, Thickness * 1.1f, PalmWidth * 1.05f);
+    const glm::vec3 wrist = V(JointInWorld(state, (int)XRHandJoint::Wrist).Position);
+    const glm::vec3 index = V(JointInWorld(state, (int)XRHandJoint::IndexProximal).Position);
+    const glm::vec3 little = V(JointInWorld(state, (int)XRHandJoint::LittleProximal).Position);
+    const glm::vec3 knuckles = (index + little) * 0.5f;
+    const glm::vec3 forward = knuckles - wrist;
+    const float length = glm::length(forward);
+    if (length > 1e-4f) {
+      const glm::vec3 back = Q(JointInWorld(state, (int)XRHandJoint::Palm).Rotation) * glm::vec3(0, 1, 0);
+      m_Palm.transform().position() = V((wrist + knuckles) * 0.5f);
+      SetRotation(m_Palm, glm::quatLookAt(forward / length, back));
+      m_Palm.transform().local_scale() = Vector3(glm::distance(index, little) + Thickness, PalmThickness, length);
+    }
   }
   for (int f = 0; f < 5; ++f) {
     // The thumb's bones start at its metacarpal; the fingers' at the knuckle (their metacarpals
     // are inside the palm).
     const int first = f == 0 ? (int)XRHandJoint::ThumbMetacarpal : (int)XRHandJoint::IndexProximal + (f - 1) * 5;
-    for (int b = 0; b < 3; ++b)
-      PlaceBone(m_Bones[f][b], JointInWorld(state, (XRHandJoint)(first + b)), JointInWorld(state, (XRHandJoint)(first + b + 1)), Thickness * (1.0f - b * 0.1f));
-    if (m_Tips[f]) {
-      const XRPose tip = JointInWorld(state, (XRHandJoint)(first + 3));
-      m_Tips[f].transform().position() = tip.Position;
-      m_Tips[f].transform().local_scale() = Vector3(Thickness * 0.8f, Thickness * 0.8f, Thickness * 0.8f);
+    for (int b = 0; b < 3; ++b) {
+      const float width = Thickness * (1.0f - b * 0.1f);
+      PlaceBone(m_Bones[f][b], JointInWorld(state, first + b), JointInWorld(state, first + b + 1), width);
+      PlaceBall(m_Joints[f][b], JointInWorld(state, first + b), width * (b == 0 ? 1.08f : 1.0f));
     }
+    PlaceBall(m_Tips[f], JointInWorld(state, first + 3), Thickness * 0.8f);
   }
 }
