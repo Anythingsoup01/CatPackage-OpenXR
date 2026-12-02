@@ -17,7 +17,8 @@ void XRStatusDisplay::OnUpdate(float ts) {
   m_Wait = 0.1f; // (ten times a second is plenty to read)
   std::string out;
   if (XR::IsRunning())
-    out = std::format("{} on {}{}\n", XR::GetSystemName(), XR::GetRuntimeName(), XR::IsFocused() ? "" : " (not focused)");
+    out = std::format("{} on {}{} (made for: {})\n", XR::GetSystemName(), XR::GetRuntimeName(), XR::IsFocused() ? "" : " (not focused)",
+                      XR::DeviceName(XR::GetDevice()));
   else if (XR::IsSimulated())
     out = "Simulator (no headset): hold the right mouse button to look\n";
   else

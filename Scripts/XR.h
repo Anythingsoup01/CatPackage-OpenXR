@@ -116,6 +116,20 @@ struct XR {
   static bool IsPassthroughAvailable() { return XRDetail::Get().PassthroughAvailable != XRPassthroughMode::None; }
   static bool IsPassthroughOn() { return XRDetail::Get().Passthrough != XRPassthroughMode::None; }
   static XRPassthroughMode GetPassthroughMode() { return XRDetail::Get().Passthrough; }
+  // The headset the project targets (Settings > OpenXR > Device), and what that brings.
+  static XRDevice GetDevice() { return XRDetail::Get().Device; }
+  static bool IsQuest() { return GetDevice() == XRDevice::Quest2 || GetDevice() == XRDevice::Quest3; }
+  static const char *DeviceName(XRDevice d) {
+    static const char *names[] = {"Standard HMD", "Quest 2", "Quest 3"};
+    return (size_t)d < 3 ? names[(size_t)d] : "?";
+  }
+  // (from the project's setting; an unknown name is a Standard HMD)
+  static XRDevice DeviceFromName(const std::string &name) {
+    for (size_t i = 0; i < 3; ++i)
+      if (name == DeviceName((XRDevice)i))
+        return (XRDevice)i;
+    return XRDevice::StandardHMD;
+  }
   static const char *PassthroughModeName(XRPassthroughMode m) {
     static const char *names[] = {"Off", "Passthrough Layer", "Alpha Blend", "Chroma Key"};
     return (size_t)m < 4 ? names[(size_t)m] : "?";

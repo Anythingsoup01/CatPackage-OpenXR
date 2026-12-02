@@ -71,6 +71,14 @@ if (XR::IsActive()) {
 - Bindings are suggested for Oculus Touch, Valve Index, HTC Vive, Windows Mixed Reality and the
   simple controller.
 
+## Interaction binds
+*Tools > XR Interaction Binds* shows which controller input drives each of the rig's actions
+(Trigger, Grip, Thumbstick, Primary Button...) for each controller type: Oculus Touch, Valve
+Index, Vive wands, Windows Mixed Reality and the simple controller every runtime has. Add, change
+or remove bindings there; they're saved in the project and the rig reads them when it starts
+(scripts: `XRBindings::Load()`). An input only one hand has (X / Y, A / B on Touch) is bound to
+that hand only.
+
 ## Hand tracking
 Where the runtime supports `XR_EXT_hand_tracking`, tracked hands work in place of controllers: a
 **pinch** is the trigger, a **fist** is the grip, and a ray from the shoulder through the pinch is
@@ -125,8 +133,17 @@ With the rig's *Hand Models With Controllers* on, the models show with controlle
 them: the index on the trigger, the other fingers on the grip, the thumb down while it touches the
 stick or buttons (and the block hands hide).
 
+## Device
+*Settings > OpenXR > Device* says which headset the game is made for (saved in the project):
+- **Standard HMD** (the default): plain OpenXR, for any headset: head, controllers, and hand
+  tracking where the runtime has it (`XR_EXT_hand_tracking`). No passthrough, no spatial anchors.
+- **Quest 2 / Quest 3**: also passthrough and spatial anchors, where the runtime offers them.
+
+Scripts can ask: `XR::GetDevice()`, `XR::IsQuest()`. `XRAnchors` still saves places in room space
+on a Standard HMD.
+
 ## Passthrough
-Tick the rig's *Passthrough* (or call `XR::SetPassthrough(true)`) to see the real room behind
+Needs *Device* set to a Quest. Tick the rig's *Passthrough* (or call `XR::SetPassthrough(true)`) to see the real room behind
 the scene. Hide your virtual floor and walls while `XR::IsPassthroughOn()`. The rig uses the best
 the runtime offers (`XR::GetPassthroughMode()`):
 - **Layer**: `XR_FB_passthrough` (Quest over Link / Meta's runtime): the camera feed under the scene.

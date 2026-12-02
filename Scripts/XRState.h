@@ -64,6 +64,15 @@ struct XRPose {
   bool Valid = false;                                    // (tracking lost, or nothing there)
 };
 
+// The headset the project is made for (Settings > OpenXR > Device). It decides which of the
+// headset's own features the rig asks the runtime for: a Standard HMD gets plain OpenXR (head,
+// controllers, hand tracking where the runtime has it), no passthrough, no spatial anchors.
+enum class XRDevice {
+  StandardHMD = 0,
+  Quest2, // passthrough (black and white), spatial anchors, hand tracking
+  Quest3, // passthrough (colour), spatial anchors, hand tracking
+};
+
 // How the headset shows the room behind the game (XR::GetPassthroughMode).
 enum class XRPassthroughMode {
   None = 0,   // it can't (or passthrough is off)
@@ -151,6 +160,7 @@ struct State {
   // Requests from game scripts, done by the rig
   std::array<float, 2> VibrateAmplitude{}, VibrateDuration{};
   // Passthrough: wanted by the game, and how the headset does it (None: it can't, or it's off)
+  XRDevice Device = XRDevice::StandardHMD; // (read from the project when the rig starts)
   bool PassthroughWanted = false;
   XRPassthroughMode PassthroughAvailable = XRPassthroughMode::None; // the best the headset has
   XRPassthroughMode Passthrough = XRPassthroughMode::None;          // what's showing now

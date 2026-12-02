@@ -1,4 +1,5 @@
 #include "XRRig.h"
+#include "XRBindings.h"
 
 #define XR_USE_GRAPHICS_API_VULKAN
 #include <vulkan/vulkan.h>
@@ -197,80 +198,33 @@ bool CreateInput() {
   s.Touches[(int)XRTouch::Secondary] = MakeAction(XR_ACTION_TYPE_BOOLEAN_INPUT, "secondary_touch", "Secondary Touch");
   s.Haptic = MakeAction(XR_ACTION_TYPE_VIBRATION_OUTPUT, "haptic", "Vibration");
 
-  auto both = [](Bindings &b, XrAction a, const std::string &input) {
-    b.push_back({a, "/user/hand/left/" + input});
-    b.push_back({a, "/user/hand/right/" + input});
-  };
-  auto common = [&](Bindings &b) {
-    both(b, s.GripPose, "input/grip/pose");
-    both(b, s.AimPose, "input/aim/pose");
-    both(b, s.Haptic, "output/haptic");
-  };
-  const XrAction primary = s.Buttons[0], secondary = s.Buttons[1], menu = s.Buttons[2], click = s.Buttons[3];
-  const XrAction tTrigger = s.Touches[0], tStick = s.Touches[1], tPrimary = s.Touches[2], tSecondary = s.Touches[3];
-  { // the simplest: every runtime has it
+  // The project's bindings (Tools > XR Interaction Binds), one suggestion per controller type.
+  const XrAction actions[] = {s.GripPose,  s.AimPose,   s.Trigger,    s.Squeeze,    s.Stick,
+                              s.Buttons[0], s.Buttons[1], s.Buttons[2], s.Buttons[3], s.Touches[0],
+                              s.Touches[1], s.Touches[2], s.Touches[3], s.Haptic};
+  static_assert(sizeof(actions) / sizeof(actions[0]) == 14, "one per XRBindings::Actions()");
+  const std::vector<XRBindings::Binding> bindings = XRBindings::Load();
+  for (const XRBindings::Profile &profile : XRBindings::Profiles()) {
     Bindings b;
-    common(b);
-    both(b, s.Trigger, "input/select/click");
-    both(b, menu, "input/menu/click");
-    Suggest("/interaction_profiles/khr/simple_controller", b);
-  }
-  { // Quest / Rift
-    Bindings b;
-    common(b);
-    both(b, s.Trigger, "input/trigger/value");
-    both(b, s.Squeeze, "input/squeeze/value");
-    both(b, s.Stick, "input/thumbstick");
-    both(b, click, "input/thumbstick/click");
-    both(b, tTrigger, "input/trigger/touch");
-    both(b, tStick, "input/thumbstick/touch");
-    b.push_back({primary, "/user/hand/left/input/x/click"});
-    b.push_back({secondary, "/user/hand/left/input/y/click"});
-    b.push_back({tPrimary, "/user/hand/left/input/x/touch"});
-    b.push_back({tSecondary, "/user/hand/left/input/y/touch"});
-    b.push_back({primary, "/user/hand/right/input/a/click"});
-    b.push_back({secondary, "/user/hand/right/input/b/click"});
-    b.push_back({tPrimary, "/user/hand/right/input/a/touch"});
-    b.push_back({tSecondary, "/user/hand/right/input/b/touch"});
-    b.push_back({menu, "/user/hand/left/input/menu/click"});
-    Suggest("/interaction_profiles/oculus/touch_controller", b);
-  }
-  { // Valve Index
-    Bindings b;
-    common(b);
-    both(b, s.Trigger, "input/trigger/value");
-    both(b, s.Squeeze, "input/squeeze/value");
-    both(b, s.Stick, "input/thumbstick");
-    both(b, click, "input/thumbstick/click");
-    both(b, tTrigger, "input/trigger/touch");
-    both(b, tStick, "input/thumbstick/touch");
-    both(b, primary, "input/a/click");
-    both(b, secondary, "input/b/click");
-    both(b, tPrimary, "input/a/touch");
-    both(b, tSecondary, "input/b/touch");
-    both(b, menu, "input/system/click");
-    Suggest("/interaction_profiles/valve/index_controller", b);
-  }
-  { // HTC Vive wands
-    Bindings b;
-    common(b);
-    both(b, s.Trigger, "input/trigger/value");
-    both(b, s.Squeeze, "input/squeeze/click");
-    both(b, s.Stick, "input/trackpad");
-    both(b, click, "input/trackpad/click");
-    both(b, tStick, "input/trackpad/touch");
-    both(b, menu, "input/menu/click");
-    Suggest("/interaction_profiles/htc/vive_controller", b);
-  }
-  { // Windows Mixed Reality
-    Bindings b;
-    common(b);
-    both(b, s.Trigger, "input/trigger/value");
-    both(b, s.Squeeze, "input/squeeze/click");
-    both(b, s.Stick, "input/thumbstick");
-    both(b, click, "input/thumbstick/click");
-    both(b, menu, "input/menu/click");
-    Suggest("/interaction_profiles/microsoft/motion_controller", b);
+    for (const XRBindings::Binding &binding : bindings) {
+      if (binding.Profile != profile.Path)
+        continue;
+      const auto &list = XRBindings::Actions();
+      const auto it = std::find_if(list.begin(), list.end(), [&](const auto &a) { return binding.Action == a.Name; });
+      if (it == list.end())
+        continue;
+      // (an unknown path, or one the hand doesn't have, would make the runtime refuse them all)
+      const XRBindings::Input *input = XRBindings::FindInput(profile, binding.Input);
+      if (!input || !XRBindings::Fits(it->Type, input->Type))
+        continue;
+      const XrAction action = actions[it - list.begin()];
+      if (binding.On != XRBindings::Hands::Right && input->On != XRBindings::Hands::Right)
+        b.push_back({action, "/user/hand/left/" + binding.Input});
+      if (binding.On != XRBindings::Hands::Left && input->On != XRBindings::Hands::Left)
+        b.push_back({action, "/user/hand/right/" + binding.Input});
+    }
+    if (!b.empty())
+      Suggest(profile.Path, b);
   }
 
   XrSessionActionSetsAttachInfo attach{XR_TYPE_SESSION_ACTION_SETS_ATTACH_INFO};
@@ -932,13 +886,15 @@ bool CreateInstance() {
     return false;
   }
   std::vector<const char *> enabled = {XR_KHR_VULKAN_ENABLE_EXTENSION_NAME};
+  // Plain OpenXR for every headset; a Quest's own features only when the project targets one.
+  const bool quest = XR::IsQuest();
   s.HandTrackingExtension = has(XR_EXT_HAND_TRACKING_EXTENSION_NAME);
   if (s.HandTrackingExtension)
     enabled.push_back(XR_EXT_HAND_TRACKING_EXTENSION_NAME);
-  s.PassthroughExtension = has(XR_FB_PASSTHROUGH_EXTENSION_NAME);
+  s.PassthroughExtension = quest && has(XR_FB_PASSTHROUGH_EXTENSION_NAME);
   if (s.PassthroughExtension)
     enabled.push_back(XR_FB_PASSTHROUGH_EXTENSION_NAME);
-  s.AnchorExtensions = has(XR_FB_SPATIAL_ENTITY_EXTENSION_NAME) && has(XR_FB_SPATIAL_ENTITY_STORAGE_EXTENSION_NAME) &&
+  s.AnchorExtensions = quest && has(XR_FB_SPATIAL_ENTITY_EXTENSION_NAME) && has(XR_FB_SPATIAL_ENTITY_STORAGE_EXTENSION_NAME) &&
                        has(XR_FB_SPATIAL_ENTITY_QUERY_EXTENSION_NAME);
   if (s.AnchorExtensions) {
     if (has(XR_EXT_UUID_EXTENSION_NAME))
@@ -1072,8 +1028,11 @@ SessionResult CreateSession(const XRRig &rig) {
         s.PassthroughLayer = XR_NULL_HANDLE;
     }
   }
-  st.PassthroughAvailable = s.PassthroughLayer ? XRPassthroughMode::Layer
-                            : s.AlphaBlend     ? XRPassthroughMode::AlphaBlend
+  // (a Standard HMD: none. A Quest: its layer, else the runtime's alpha blending, else a chroma
+  // key for a streamer that swaps it for the cameras, like ALVR)
+  st.PassthroughAvailable = !XR::IsQuest()          ? XRPassthroughMode::None
+                            : s.PassthroughLayer    ? XRPassthroughMode::Layer
+                            : s.AlphaBlend          ? XRPassthroughMode::AlphaBlend
                             : rig.ChromaKeyPassthrough ? XRPassthroughMode::ChromaKey
                                                        : XRPassthroughMode::None;
 
@@ -1150,8 +1109,8 @@ SessionResult CreateSession(const XRRig &rig) {
       createTracker(s.Handle, &info, &s.Hands[h].Tracker);
     }
   }
-  Console::Log("XR: {} on {} ({}x{} per eye{}; passthrough: {}; saved places: {}). Put the headset on.", st.SystemName,
-               st.RuntimeName, s.Eyes[0].Width, s.Eyes[0].Height, s.Hands[0].Tracker ? ", hand tracking" : "",
+  Console::Log("XR: {} on {}, made for: {} ({}x{} per eye{}; passthrough: {}; saved places: {}). Put the headset on.",
+               st.SystemName, st.RuntimeName, XR::DeviceName(st.Device), s.Eyes[0].Width, s.Eyes[0].Height, s.Hands[0].Tracker ? ", hand tracking" : "",
                XR::PassthroughModeName(st.PassthroughAvailable), XRAnchors::PersistenceName(st.Persistence));
   return SessionResult::Created;
 }
@@ -1357,6 +1316,7 @@ void XRRig::OnStart() {
   st = {};
   st.RigFrame = frame;
   st.Rig = (uint64_t)*this;
+  st.Device = XR::DeviceFromName(Application::GetPackageSetting("OpenXR", "Device", "Standard HMD"));
   m_Owner = true;
   if (!Head)
     Head = FindChildWithComponent<Camera>(true);
@@ -1372,7 +1332,7 @@ void XRRig::OnStart() {
   m_ShownMode = -1;
   if (Camera camera = Head ? Head.GetComponent<Camera>() : Camera())
     m_Background = camera.background_color();
-  Console::Log("XR: rig '{}' started: {}", GetName(),
+  Console::Log("XR: rig '{}' started, made for: {}; {}", GetName(), XR::DeviceName(st.Device),
                Simulator == 2 ? "simulator only" : Simulator == 1 ? "looking for a headset (the simulator meanwhile)" : "looking for a headset");
 }
 
