@@ -256,6 +256,1196 @@ Entities:
             ParentID: 12007512801507176188
             Children:
               []
+        - Entity: 10988722748730957816
+          TagComponent:
+            Tag: None
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+          NameComponent:
+            Name: Left Hand Model
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+          TransformComponent:
+            LocalPosition: [-0.2, 1.2, -0.3]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+          ScriptComponentContainer:
+            - ScriptComponent:
+                ScriptID: 2716991721
+                ClassName: XRHandModel
+                Fields:
+                  []
+          RelationshipComponent:
+            ParentID: 12007512801507176188
+            Children:
+              - Entity: 16589216641789136265
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Palm
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.08, 0.02, 0.084]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953025
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 2652644035718536419
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.0357246, 0, 0.0185387]
+                  LocalRotation: [-1.5708, -0.856706, 0]
+                  LocalScale: [0.018, 0.035, 0.018]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 5117967860372456802
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.0610401, 0, -0.00340146]
+                  LocalRotation: [-1.5708, -0.856706, 0]
+                  LocalScale: [0.0162, 0.032, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 2342819630284056583
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.0825773, 0, -0.022067]
+                  LocalRotation: [-1.5708, -0.856706, 0]
+                  LocalScale: [0.0144, 0.025, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 10760854698107297235
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb Tip
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.0920234, 0, -0.0302536]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 1718518775457896253
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.026, 0, -0.055]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.018, 0.04, 0.018]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 18370084472496334050
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.026, 0, -0.0875]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0162, 0.025, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 9410075860514773763
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.026, 0, -0.11]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0144, 0.02, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 4464680300388034222
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index Tip
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.026, 0, -0.12]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 18379535455767584147
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.008, 0, -0.0575]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.018, 0.045, 0.018]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 744338593360529661
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.008, 0, -0.094]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0162, 0.028, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 514203738572618654
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.008, 0, -0.1185]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0144, 0.021, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 10261521194422445055
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle Tip
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.008, 0, -0.129]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 2390852565369148538
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.009, 0, -0.056]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.018, 0.042, 0.018]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 10755039557763188651
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.009, 0, -0.09]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0162, 0.026, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 5753326122114372231
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.009, 0, -0.113]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0144, 0.02, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 13893349512339705398
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring Tip
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.009, 0, -0.123]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 14426460550639952361
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.025, 0, -0.0465]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.018, 0.033, 0.018]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 11976764218718366808
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.025, 0, -0.073]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0162, 0.02, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 1475050469694608334
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.025, 0, -0.092]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0144, 0.018, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+              - Entity: 15812321136618089655
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little Tip
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.025, 0, -0.101]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 10988722748730957816
+                  Children:
+                    []
+        - Entity: 15168557705398684961
+          TagComponent:
+            Tag: None
+          LayerComponent:
+            Layer: Default
+            RenderLayers: 1
+          NameComponent:
+            Name: Right Hand Model
+          ObjectStateComponent:
+            Locked: false
+            SelfLocked: false
+            HierarchyLocked: false
+            Active: true
+            SelfActive: true
+            HierarchyActive: true
+          TransformComponent:
+            LocalPosition: [0.2, 1.2, -0.3]
+            LocalRotation: [0, 0, 0]
+            LocalScale: [1, 1, 1]
+          ScriptComponentContainer:
+            - ScriptComponent:
+                ScriptID: 2716991721
+                ClassName: XRHandModel
+                Fields:
+                  []
+          RelationshipComponent:
+            ParentID: 12007512801507176188
+            Children:
+              - Entity: 17303247838431715814
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Palm
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0, 0, 0]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.08, 0.02, 0.084]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953025
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 12072851272779312108
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.0357246, 0, 0.0185387]
+                  LocalRotation: [-1.5708, 0.856706, 0]
+                  LocalScale: [0.018, 0.035, 0.018]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 12750013423270658169
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.0610401, 0, -0.00340146]
+                  LocalRotation: [-1.5708, 0.856706, 0]
+                  LocalScale: [0.0162, 0.032, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 11479204564728426948
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.0825773, 0, -0.022067]
+                  LocalRotation: [-1.5708, 0.856706, 0]
+                  LocalScale: [0.0144, 0.025, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 12916166450839009754
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Thumb Tip
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.0920234, 0, -0.0302536]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 1323597577024771256
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.026, 0, -0.055]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.018, 0.04, 0.018]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 7896245044249379859
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.026, 0, -0.0875]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0162, 0.025, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 1644580974006009664
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.026, 0, -0.11]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0144, 0.02, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 1271985405345651694
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Index Tip
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.026, 0, -0.12]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 5778090127136529747
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.008, 0, -0.0575]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.018, 0.045, 0.018]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 14917465898959097240
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.008, 0, -0.094]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0162, 0.028, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 17728071210185984143
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.008, 0, -0.1185]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0144, 0.021, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 11025631299508629919
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Middle Tip
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [-0.008, 0, -0.129]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 1263735205981821934
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.009, 0, -0.056]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.018, 0.042, 0.018]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 9140670152156251147
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.009, 0, -0.09]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0162, 0.026, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 9717086894491851870
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.009, 0, -0.113]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0144, 0.02, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 14794292622971752014
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Ring Tip
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.009, 0, -0.123]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 3305601408263155363
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little 1
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.025, 0, -0.0465]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.018, 0.033, 0.018]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 783670714189509964
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little 2
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.025, 0, -0.073]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0162, 0.02, 0.0162]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 1769632847529203500
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little 3
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.025, 0, -0.092]
+                  LocalRotation: [-1.5708, 0, 0]
+                  LocalScale: [0.0144, 0.018, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953028
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
+              - Entity: 14100636022656332081
+                TagComponent:
+                  Tag: None
+                LayerComponent:
+                  Layer: Default
+                  RenderLayers: 1
+                NameComponent:
+                  Name: Little Tip
+                ObjectStateComponent:
+                  Locked: false
+                  SelfLocked: false
+                  HierarchyLocked: false
+                  Active: true
+                  SelfActive: true
+                  HierarchyActive: true
+                TransformComponent:
+                  LocalPosition: [0.025, 0, -0.101]
+                  LocalRotation: [0, 0, 0]
+                  LocalScale: [0.0144, 0.0144, 0.0144]
+                MeshRendererComponent:
+                  Active: true
+                  Mesh: 14591099847021953026
+                  Materials: []
+                RelationshipComponent:
+                  ParentID: 15168557705398684961
+                  Children:
+                    []
   - Entity: 12355854472372683524
     TagComponent:
       Tag: None

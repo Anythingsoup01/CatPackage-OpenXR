@@ -54,6 +54,34 @@ struct XR {
   static float GetPinch(XRHand hand) { return H(hand).Pinch; } // thumb and index together: 1
   static float GetFist(XRHand hand) { return H(hand).Fist; }   // fingers curled: 1
 
+  // ---- Fingers and gestures (tracked hands) ----
+  static float GetFingerCurl(XRHand hand, XRFinger f) { return H(hand).Curl[(size_t)f]; } // 0 straight .. 1 curled
+  static bool IsFingerExtended(XRHand hand, XRFinger f) { return H(hand).Tracked && H(hand).Curl[(size_t)f] < 0.35f; }
+  static bool IsFingerCurled(XRHand hand, XRFinger f) { return H(hand).Tracked && H(hand).Curl[(size_t)f] > 0.6f; }
+  // The thumb's tip against another fingertip: 1 touching (Index, Middle, Ring, Little).
+  static float GetFingerPinch(XRHand hand, XRFinger f) { return H(hand).FingerPinch[(size_t)f]; }
+  static XRGesture GetGesture(XRHand hand) { return H(hand).Gesture; }
+  static bool IsGesture(XRHand hand, XRGesture g) { return H(hand).Gesture == g; }
+  static bool GestureStarted(XRHand hand, XRGesture g) { return H(hand).Gesture == g && H(hand).PreviousGesture != g; }
+  static bool GestureEnded(XRHand hand, XRGesture g) { return H(hand).Gesture != g && H(hand).PreviousGesture == g; }
+  static const char *GestureName(XRGesture g) {
+    static const char *names[] = {"None", "Open", "Fist", "Point", "Peace", "Thumbs Up", "Pinch", "OK"};
+    return (size_t)g < (size_t)XRGesture::Count ? names[(size_t)g] : "?";
+  }
+  // The palm: its pose, and the way it faces (out of the palm), relative to the rig.
+  static XRPose GetPalmPose(XRHand hand) { return H(hand).Joints[(size_t)XRHandJoint::Palm]; }
+  static CatEngine::Vector3 GetPalmNormal(XRHand hand) {
+    return XRDetail::V(XRDetail::Q(H(hand).Joints[(size_t)XRHandJoint::Palm].Rotation) * glm::vec3(0.0f, -1.0f, 0.0f));
+  }
+  // The palm turned toward the head (a wrist menu's cue), within `degrees`.
+  static bool IsPalmFacingHead(XRHand hand, float degrees = 45.0f) {
+    if (!H(hand).Tracked)
+      return false;
+    const glm::vec3 palm = XRDetail::V(H(hand).Joints[(size_t)XRHandJoint::Palm].Position);
+    const glm::vec3 toHead = glm::normalize(XRDetail::V(XRDetail::Get().Head.Position) - palm);
+    return glm::dot(XRDetail::V(GetPalmNormal(hand)), toHead) > std::cos(glm::radians(degrees));
+  }
+
   // ---- Haptics ----
   // amplitude 0..1, duration in seconds (controllers only).
   static void Vibrate(XRHand hand, float amplitude, float duration) {
@@ -79,6 +107,8 @@ private:
 //   arrow keys                           the right thumbstick (turning, teleport up)
 //   1 / 2                                the right controller's primary / secondary button
 //   Tab                                  menu
+//   H                                    tracked hands instead of controllers: the left mouse
+//                                        button pinches (Shift: the left hand), G / F make a fist
 // Scripts (and tests) can drive it too: anything set here wins over the keyboard until Release().
 // ---------------------------------------------------------------------------------------------
 struct XRSimulator {
@@ -92,6 +122,15 @@ struct XRSimulator {
   static void SetGrip(XRHand hand, float value) { O().Active = true; O().Squeeze[(size_t)hand] = value; }
   static void SetThumbstick(XRHand hand, CatEngine::Vector2 value) { O().Active = true; O().Stick[(size_t)hand] = value; }
   static void SetButton(XRHand hand, XRButton button, bool down) { O().Active = true; O().Buttons[(size_t)hand][(size_t)button] = down; }
+  // A tracked hand instead of a controller, its fingers' curls (0 straight .. 1 curled: thumb,
+  // index, middle, ring, little). Its joints are made to match, so gestures work as with real hands.
+  // `pinch` brings the thumb and index tips together (1: touching).
+  static void SetHandTracking(XRHand hand, bool tracked, std::array<float, 5> curls = {}, float pinch = 0.0f) {
+    O().Active = true;
+    O().HandTracked[(size_t)hand] = tracked;
+    O().Curls[(size_t)hand] = curls;
+    O().Pinch[(size_t)hand] = pinch;
+  }
   static void Release() { O() = {}; }
 
 private:

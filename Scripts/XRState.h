@@ -33,6 +33,21 @@ enum class XRHandJoint {
   Count
 };
 
+enum class XRFinger { Thumb = 0, Index, Middle, Ring, Little, Count };
+
+// Hand shapes, from tracked fingers (hand tracking, or the simulator's tracked hands).
+enum class XRGesture {
+  None = 0,
+  Open,      // every finger straight
+  Fist,      // the four fingers curled
+  Point,     // the index straight, the rest curled
+  Peace,     // index and middle straight, ring and little curled
+  ThumbsUp,  // a fist with the thumb straight and pointing up
+  Pinch,     // thumb and index tips together
+  OK,        // pinching, the other three fingers straight
+  Count
+};
+
 struct XRPose {
   CatEngine::Vector3 Position{0.0f, 0.0f, 0.0f};
   CatEngine::Vector4 Rotation{0.0f, 0.0f, 0.0f, 1.0f}; // quaternion: X Y Z, A = w
@@ -56,10 +71,16 @@ struct HandState {
   std::array<bool, (size_t)XRButton::Count> Buttons{}, Previous{};
   std::array<bool, (size_t)XRTouch::Count> Touches{};
   // Hand tracking
-  bool Tracked = false;
+  bool Tracked = false;    // real (or simulated) tracked fingers
+  bool HasJoints = false;  // joints to show: tracked, or made from a controller's buttons
   std::array<XRPose, (size_t)XRHandJoint::Count> Joints{};
   std::array<float, (size_t)XRHandJoint::Count> Radii{};
   float Pinch = 0.0f, Fist = 0.0f;  // 0..1
+  std::array<float, (size_t)XRFinger::Count> Curl{};        // 0 straight .. 1 fully curled
+  std::array<float, (size_t)XRFinger::Count> FingerPinch{}; // thumb tip to each fingertip (thumb's: 0)
+  XRGesture Gesture = XRGesture::None, PreviousGesture = XRGesture::None;
+  XRGesture Candidate = XRGesture::None; // (a new shape is taken once it holds a few frames)
+  int CandidateFrames = 0;
   // Interaction bookkeeping (the grab scripts)
   uint64_t Holding = 0;             // the object this hand holds
   bool Teleporting = false;         // aiming a teleport (the UI pointer steps aside)
@@ -70,6 +91,9 @@ struct HandState {
 
 struct Overrides { // XRSimulator's: values a test or tool forces, over the keyboard's
   bool Active = false;
+  std::array<bool, 2> HandTracked{};                                   // simulated tracked hands
+  std::array<std::array<float, (size_t)XRFinger::Count>, 2> Curls{};   // their fingers' curls
+  std::array<float, 2> Pinch{};                                        // thumb and index tips together
   XRPose Head;
   std::array<XRPose, 2> Grip, Aim;
   std::array<float, 2> Trigger{}, Squeeze{};

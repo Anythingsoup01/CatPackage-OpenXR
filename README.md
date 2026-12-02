@@ -10,13 +10,15 @@ the script core, with no engine changes.
 - For a headset: an OpenXR runtime set as active. Without one, the simulator stands in.
 
 ## Setup
-1. An empty object for the play area (its floor's centre): add **XRRig**, **XRUIPointer** and
-   **XRLocomotion** to it.
-2. Under it, a **Camera** object for the head (make it the primary camera: the desktop shows it).
-3. Optionally, objects for the hands under the rig too, set as the rig's Left Hand / Right Hand
-   (put a model on them, or anything that should follow the controllers).
-4. For UI: a canvas in **World Space** mode, and an **Event System** in the scene.
-5. For things to pick up: **XRGrabbable** on them (with a Rigidbody 3D to throw them).
+Right-click in the Hierarchy > **XR > XR Rig** (or drag `Prefabs/XR Rig` into the scene). It's the
+whole rig, ready: the play area with **XRRig**, **XRUIPointer** and **XRLocomotion**, the **Head**
+camera, block hands for the controllers, and a primitive hand model per hand. Then:
+- For UI: a canvas in **World Space** mode, and an **Event System** in the scene.
+- For things to pick up: **XRGrabbable** on them (with a Rigidbody 3D to throw them).
+
+By hand instead: an empty object for the play area (its floor's centre) with those three scripts;
+under it a **Camera** object named *Head* (the primary camera: the desktop shows it), and objects
+named *Left Hand* / *Right Hand* that follow the controllers (or set the rig's Left Hand / Right Hand).
 
 Play. The rig finds the headset by itself, and if there's none it keeps looking every couple of
 seconds (switch it on any time); if it's switched off mid-game it picks it up again when it's back.
@@ -29,7 +31,7 @@ the simulator: see below). Each has a status board showing what XR reports, live
 |---|---|
 | XR_Playground | looking around, the hands following the controllers, walking, turning, teleporting, a ball to pick up |
 | XR_UI | the laser pointer on a world-space panel: a button that counts clicks, a slider, a dropdown, a scrolling grid of buttons |
-| XR_Interaction | grabbing and throwing (cubes and balls on a table, a stack to knock over), teleporting onto a platform, a ramp too steep to teleport onto, tracked hands' joints drawn |
+| XR_Interaction | grabbing and throwing (cubes and balls on a table, a stack to knock over), teleporting onto a platform, a ramp too steep to teleport onto, tracked hands' joints drawn, hand models and the gesture each hand makes on the status board (press H in the simulator) |
 
 If the project plays its start scene (Project Settings > Scenes > Play From Start Scene), turn that
 off to play the open scene. The sample scripts the scenes use are in `Samples/Scripts`
@@ -42,6 +44,7 @@ off to play the open scene. The sample scripts the scenes use are in `Samples/Sc
 | XRUIPointer | the rig | a laser at world-space UI: the trigger (or a pinch) clicks, drags sliders and scrollbars |
 | XRLocomotion | the rig | walk (left stick), snap or smooth turn (right stick), teleport (right stick forward, aim, let go) |
 | XRGrabbable | an object | grab with the grip (or a fist), let go to drop or throw |
+| XRHandModel | a hand model under the rig | places its pieces on the hand's joints, finger by finger |
 
 Their settings are in the Inspector: which hand points, laser length, move speed, snap angle,
 teleport reach, grab radius, resolution scale, near / far clip, seated or standing...
@@ -74,6 +77,33 @@ the aim, so the UI pointer, grabbing and everything else work with bare hands to
   `GetJointRadius`, `GetPinch`, `GetFist`.
 - The rig's *Show Hand Joints* draws them.
 
+### Fingers and gestures
+```cpp
+float curl = XR::GetFingerCurl(XRHand::Right, XRFinger::Index);    // 0 straight .. 1 curled
+if (XR::IsFingerExtended(XRHand::Right, XRFinger::Index)) { /* pointing finger out */ }
+float touch = XR::GetFingerPinch(XRHand::Left, XRFinger::Middle);  // thumb tip on the middle's: 1
+if (XR::GestureStarted(XRHand::Left, XRGesture::ThumbsUp)) { /* once, as it's made */ }
+if (XR::IsPalmFacingHead(XRHand::Left)) { /* show a wrist menu */ }
+```
+- Each finger (Thumb, Index, Middle, Ring, Little): `GetFingerCurl`, `IsFingerExtended`,
+  `IsFingerCurled`, `GetFingerPinch` (the thumb against each fingertip).
+- Gestures: **Open**, **Fist**, **Point**, **Peace**, **Thumbs Up**, **Pinch**, **OK**, with
+  `GetGesture`, `IsGesture`, `GestureStarted`, `GestureEnded`, `GestureName`. A new shape counts
+  once it has held for a few frames, so passing through one doesn't flicker it.
+- The palm: `GetPalmPose`, `GetPalmNormal`, `IsPalmFacingHead`.
+
+### Hand models
+The XR Rig prefab has a hand per side made of primitives (a box palm, a cylinder per finger bone,
+a sphere per fingertip), placed on the tracked joints every frame by **XRHandModel**, so it bends
+finger by finger as yours do. While a hand is tracked its block hand hides; when it's a controller
+again the block comes back and the model hides. Swap the pieces' meshes and materials for your
+own: XRHandModel finds them by name (*Palm*, *Index 1*, *Index 2*, *Index 3*, *Index Tip*... for
+Thumb, Index, Middle, Ring, Little).
+
+With the rig's *Hand Models With Controllers* on, the models show with controllers too, posed from
+them: the index on the trigger, the other fingers on the grip, the thumb down while it touches the
+stick or buttons (and the block hands hide).
+
 ## The simulator (no headset)
 With the rig's *Simulator* at 1 (when there's no headset: the default) or 2 (always):
 
@@ -86,9 +116,11 @@ With the rig's *Simulator* at 1 (when there's no headset: the default) or 2 (alw
 | arrow keys | right thumbstick (turn; up to aim a teleport) |
 | 1 / 2 | primary / secondary button |
 | Tab | menu |
+| H | tracked hands instead of controllers: the trigger's button pinches, the grip's makes a fist |
 
 Scripts and tests can drive it too: `XRSimulator::SetHandPose`, `SetTrigger`, `SetGrip`,
-`SetThumbstick`, `SetButton`, `SetHeadPose`, then `XRSimulator::Release()`.
+`SetThumbstick`, `SetButton`, `SetHeadPose`, `SetHandTracking` (a tracked hand with each
+finger's curl and a pinch), then `XRSimulator::Release()`.
 
 ## How it works
 Each eye is rendered with `RenderTexture::RenderScene` from the eye's pose and field of view, and

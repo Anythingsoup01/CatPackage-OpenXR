@@ -31,9 +31,12 @@ void XRStatusDisplay::OnUpdate(float ts) {
                        SourceName(XR::GetInputSource(hand)), XR::GetTrigger(hand), XR::GetGrip(hand), stick.X, stick.Y,
                        XR::IsButtonDown(hand, XRButton::Primary) ? "[primary] " : "", XR::IsButtonDown(hand, XRButton::Secondary) ? "[secondary] " : "",
                        XR::IsButtonDown(hand, XRButton::Menu) ? "[menu] " : "", XR::GetHeld(hand) ? "[holding]" : "");
-    if (XR::IsHandTracked(hand))
-      out += std::format("  pinch {:.2f}  fist {:.2f}", XR::GetPinch(hand), XR::GetFist(hand));
     out += "\n";
+    if (XR::IsHandTracked(hand) || XR::GetGesture(hand) != XRGesture::None)
+      out += std::format("    {}  curls T{:.1f} I{:.1f} M{:.1f} R{:.1f} L{:.1f}  pinch {:.2f}\n", XR::GestureName(XR::GetGesture(hand)),
+                         XR::GetFingerCurl(hand, XRFinger::Thumb), XR::GetFingerCurl(hand, XRFinger::Index),
+                         XR::GetFingerCurl(hand, XRFinger::Middle), XR::GetFingerCurl(hand, XRFinger::Ring),
+                         XR::GetFingerCurl(hand, XRFinger::Little), XR::GetPinch(hand));
   }
   GetComponent<Text>().text() = out;
 }
