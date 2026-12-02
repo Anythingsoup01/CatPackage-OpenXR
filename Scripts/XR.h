@@ -107,8 +107,78 @@ struct XR {
   // ---- Grabbing (the XRGrabbable script) ----
   static uint64_t GetHeld(XRHand hand) { return H(hand).Holding; } // the object a hand holds (0: none)
 
+  // ---- Passthrough (mixed reality: the room behind the game) ----
+  // The rig shows the headset's cameras wherever the Head camera's background would be: Meta's
+  // passthrough layer (Quest), the runtime's alpha blending (WiVRn...), or a key colour a streamer
+  // swaps for the cameras (ALVR's chroma key passthrough; see the rig's Chroma Key Passthrough).
+  static void SetPassthrough(bool on) { XRDetail::Get().PassthroughWanted = on; }
+  static bool IsPassthroughWanted() { return XRDetail::Get().PassthroughWanted; }
+  static bool IsPassthroughAvailable() { return XRDetail::Get().PassthroughAvailable != XRPassthroughMode::None; }
+  static bool IsPassthroughOn() { return XRDetail::Get().Passthrough != XRPassthroughMode::None; }
+  static XRPassthroughMode GetPassthroughMode() { return XRDetail::Get().Passthrough; }
+  static const char *PassthroughModeName(XRPassthroughMode m) {
+    static const char *names[] = {"Off", "Passthrough Layer", "Alpha Blend", "Chroma Key"};
+    return (size_t)m < 4 ? names[(size_t)m] : "?";
+  }
+
 private:
   static const XRDetail::HandState &H(XRHand hand) { return XRDetail::Get().Hands[(size_t)hand]; }
+};
+
+// ---------------------------------------------------------------------------------------------
+// Places in the room that last between runs: a board on the real table, a menu by the door.
+//
+//   XRAnchors::Save("Table", XR::GetHandPose(XRHand::Right));   // rig-relative pose
+//   XRPose table;
+//   if (XRAnchors::Get("Table", table)) PlaceTable(XR::ToWorld(table));
+//
+// Kept as the headset's own spatial anchors where it has them (XR_FB_spatial_entity: Quest),
+// which stay put in the real room even if the guardian is redrawn; otherwise as a pose in the
+// room's stage space (the guardian / chaperone), which lasts while that stays the same. Either
+// way they're written to disk with the game (~/.local/share/CatEngine/<game>/xr_anchors.txt).
+// Needs the rig's Standing Space for anything but Spatial Anchor.
+// ---------------------------------------------------------------------------------------------
+struct XRAnchors {
+  static void Save(const std::string &name, const XRPose &pose) {
+    if (name.empty() || !pose.Valid)
+      return;
+    XRDetail::Anchor &a = XRDetail::Get().Anchors[name];
+    a.Pose = pose;
+    a.Located = false;
+    a.WantsAnchor = true;
+    XRDetail::Get().AnchorsChanged = true;
+  }
+  // Its rig-relative pose now; false if there's none by that name.
+  static bool Get(const std::string &name, XRPose &pose) {
+    const auto &anchors = XRDetail::Get().Anchors;
+    const auto it = anchors.find(name);
+    if (it == anchors.end() || !it->second.Pose.Valid)
+      return false;
+    pose = it->second.Pose;
+    return true;
+  }
+  static bool Has(const std::string &name) { return XRDetail::Get().Anchors.count(name) != 0; }
+  static void Erase(const std::string &name) {
+    auto &s = XRDetail::Get();
+    auto it = s.Anchors.find(name);
+    if (it == s.Anchors.end())
+      return;
+    if (!it->second.Uuid.empty() || it->second.Space)
+      s.ErasedAnchors.push_back(it->second); // (the rig erases the headset's copy)
+    s.Anchors.erase(it);
+    s.AnchorsChanged = true;
+  }
+  // Whether it's held by a headset anchor now (false: the stage-space pose stands in).
+  static bool IsAnchored(const std::string &name) {
+    const auto &anchors = XRDetail::Get().Anchors;
+    const auto it = anchors.find(name);
+    return it != anchors.end() && it->second.Located;
+  }
+  static XRPersistence GetPersistence() { return XRDetail::Get().Persistence; }
+  static const char *PersistenceName(XRPersistence p) {
+    static const char *names[] = {"None (seated space)", "Room space", "Spatial anchors"};
+    return (size_t)p < 3 ? names[(size_t)p] : "?";
+  }
 };
 
 // ---------------------------------------------------------------------------------------------

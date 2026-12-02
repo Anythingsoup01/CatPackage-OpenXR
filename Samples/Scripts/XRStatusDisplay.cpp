@@ -23,7 +23,10 @@ void XRStatusDisplay::OnUpdate(float ts) {
   else
     out = "No headset (looking for one...)\n";
   const XRPose head = XR::GetHeadPose();
-  out += std::format("Head ({:.2f}, {:.2f}, {:.2f})\n", head.Position.X, head.Position.Y, head.Position.Z);
+  out += std::format("Head ({:.2f}, {:.2f}, {:.2f})  passthrough: {}{}  places: {}\n", head.Position.X, head.Position.Y, head.Position.Z,
+                     XR::PassthroughModeName(XR::GetPassthroughMode()),
+                     XR::IsPassthroughWanted() && !XR::IsPassthroughOn() ? " (wanted, unavailable)" : "",
+                     XRAnchors::PersistenceName(XRAnchors::GetPersistence()));
   for (int h = 0; h < 2; ++h) {
     const XRHand hand = (XRHand)h;
     const Vector2 stick = XR::GetThumbstick(hand);

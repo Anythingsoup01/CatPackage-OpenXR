@@ -6,7 +6,11 @@
 #include <openxr/openxr_platform.h>
 
 #include <algorithm>
+#include <cstdlib>
 #include <cstring>
+#include <filesystem>
+#include <fstream>
+#include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
@@ -19,6 +23,9 @@
 //   (engine, frame N)     renders and copies, then submits it all
 //   (frame N+1's update)  give the images back and end frame N: the runtime shows it
 // Without a headset it keeps looking for one. Everything goes through the script core.
+// Passthrough goes under the eyes' layer (Meta's passthrough layer), or the runtime blends by the
+// eyes' alpha, or the background is a key colour for a streamer. Saved places are headset spatial
+// anchors where there are any, and rig-space poses in a file either way.
 // ---------------------------------------------------------------------------------------------
 
 using namespace XRDetail;
@@ -45,12 +52,40 @@ struct HandIO {
 struct Session {
   XrInstance Instance = XR_NULL_HANDLE;
   bool HandTrackingExtension = false;
+  bool PassthroughExtension = false; // XR_FB_passthrough
+  bool AnchorExtensions = false;     // XR_FB_spatial_entity, _storage, _query
   XrSystemId System = XR_NULL_SYSTEM_ID;
   XrSession Handle = XR_NULL_HANDLE;
   XrSpace AppSpace = XR_NULL_HANDLE, ViewSpace = XR_NULL_HANDLE;
   XrSessionState State = XR_SESSION_STATE_UNKNOWN;
   XrEnvironmentBlendMode BlendMode = XR_ENVIRONMENT_BLEND_MODE_OPAQUE;
+  bool AlphaBlend = false; // the runtime can blend the eyes over its cameras
   bool Running = false, Lost = false, InstanceLost = false;
+
+  // Passthrough (Meta's layer)
+  XrPassthroughFB Passthrough = XR_NULL_HANDLE;
+  XrPassthroughLayerFB PassthroughLayer = XR_NULL_HANDLE;
+  bool PassthroughStarted = false;
+  XRPassthroughMode FrameMode = XRPassthroughMode::None; // (how the pending frame was rendered)
+  PFN_xrCreatePassthroughFB CreatePassthrough = nullptr;
+  PFN_xrDestroyPassthroughFB DestroyPassthrough = nullptr;
+  PFN_xrPassthroughStartFB StartPassthrough = nullptr;
+  PFN_xrPassthroughPauseFB PausePassthrough = nullptr;
+  PFN_xrCreatePassthroughLayerFB CreatePassthroughLayer = nullptr;
+  PFN_xrDestroyPassthroughLayerFB DestroyPassthroughLayer = nullptr;
+  PFN_xrPassthroughLayerResumeFB ResumePassthroughLayer = nullptr;
+  PFN_xrPassthroughLayerPauseFB PausePassthroughLayer = nullptr;
+
+  // Spatial anchors
+  bool Anchors = false;         // the headset has them (this session)
+  bool AnchorsQueried = false;  // the saved ones have been asked for
+  std::vector<std::pair<XrAsyncRequestIdFB, std::string>> AnchorCreates; // (request, name)
+  PFN_xrCreateSpatialAnchorFB CreateAnchor = nullptr;
+  PFN_xrSetSpaceComponentStatusFB SetComponentStatus = nullptr;
+  PFN_xrSaveSpaceFB SaveSpace = nullptr;
+  PFN_xrEraseSpaceFB EraseSpace = nullptr;
+  PFN_xrQuerySpacesFB QuerySpaces = nullptr;
+  PFN_xrRetrieveSpaceQueryResultsFB RetrieveQuery = nullptr;
 
   Eye Eyes[2];
   XrView Views[2] = {{XR_TYPE_VIEW}, {XR_TYPE_VIEW}};
@@ -540,19 +575,239 @@ void EndPendingFrame() {
     } else {
       all = false;
     }
+  // Passthrough: the cameras under the eyes (Meta's layer), or blended by the runtime; either way
+  // the eyes' alpha says where the room shows through (the background clears to alpha 0).
+  const XRPassthroughMode mode = s.FrameMode;
   XrCompositionLayerProjection layer{XR_TYPE_COMPOSITION_LAYER_PROJECTION};
   layer.space = s.AppSpace;
   layer.viewCount = 2;
   layer.views = s.LayerViews;
-  const XrCompositionLayerBaseHeader *layers[] = {(const XrCompositionLayerBaseHeader *)&layer};
+  if (mode == XRPassthroughMode::Layer || mode == XRPassthroughMode::AlphaBlend)
+    layer.layerFlags = XR_COMPOSITION_LAYER_BLEND_TEXTURE_SOURCE_ALPHA_BIT | XR_COMPOSITION_LAYER_UNPREMULTIPLIED_ALPHA_BIT;
+  XrCompositionLayerPassthroughFB passthrough{XR_TYPE_COMPOSITION_LAYER_PASSTHROUGH_FB};
+  passthrough.flags = XR_COMPOSITION_LAYER_BLEND_TEXTURE_SOURCE_ALPHA_BIT;
+  passthrough.layerHandle = s.PassthroughLayer;
+  const XrCompositionLayerBaseHeader *layers[2];
+  uint32_t count = 0;
+  if (mode == XRPassthroughMode::Layer && s.PassthroughLayer)
+    layers[count++] = (const XrCompositionLayerBaseHeader *)&passthrough;
+  if (all)
+    layers[count++] = (const XrCompositionLayerBaseHeader *)&layer;
   XrFrameEndInfo end{XR_TYPE_FRAME_END_INFO};
   end.displayTime = s.DisplayTime;
-  end.environmentBlendMode = s.BlendMode;
-  end.layerCount = all ? 1 : 0;
-  end.layers = all ? layers : nullptr;
+  end.environmentBlendMode = mode == XRPassthroughMode::AlphaBlend ? XR_ENVIRONMENT_BLEND_MODE_ALPHA_BLEND : s.BlendMode;
+  end.layerCount = count;
+  end.layers = count ? layers : nullptr;
   xrEndFrame(s.Handle, &end);
   s.FramePending = false;
   s.Rendered = false;
+}
+
+// ---- Spatial anchors ----
+
+std::string UuidToString(const XrUuidEXT &u) {
+  static const char *hex = "0123456789abcdef";
+  std::string out;
+  for (uint8_t b : u.data)
+    out += hex[b >> 4], out += hex[b & 15];
+  return out;
+}
+
+bool UuidFromString(const std::string &text, XrUuidEXT &u) {
+  if (text.size() != 2 * XR_UUID_SIZE_EXT)
+    return false;
+  for (int i = 0; i < XR_UUID_SIZE_EXT; ++i)
+    u.data[i] = (uint8_t)std::strtoul(text.substr(i * 2, 2).c_str(), nullptr, 16);
+  return true;
+}
+
+Anchor *AnchorWithSpace(XrSpace space) {
+  for (auto &[name, a] : Get().Anchors)
+    if (a.Space == (uint64_t)space)
+      return &a;
+  return nullptr;
+}
+
+void SaveAnchorToHeadset(Anchor &a) {
+  Session &s = *s_XR;
+  XrSpaceSaveInfoFB info{XR_TYPE_SPACE_SAVE_INFO_FB};
+  info.space = (XrSpace)a.Space;
+  info.location = XR_SPACE_STORAGE_LOCATION_LOCAL_FB;
+  info.persistenceMode = XR_SPACE_PERSISTENCE_MODE_INDEFINITE_FB;
+  XrAsyncRequestIdFB request = 0;
+  const XrResult result = s.SaveSpace(s.Handle, &info, &request);
+  if (result == XR_ERROR_SPACE_COMPONENT_NOT_ENABLED_FB) { // (storable first, then saved when it is)
+    XrSpaceComponentStatusSetInfoFB status{XR_TYPE_SPACE_COMPONENT_STATUS_SET_INFO_FB};
+    status.componentType = XR_SPACE_COMPONENT_TYPE_STORABLE_FB;
+    status.enabled = XR_TRUE;
+    s.SetComponentStatus((XrSpace)a.Space, &status, &request);
+  } else {
+    Check(result, "saving a spatial anchor");
+  }
+}
+
+void HandleAnchorEvent(const XrEventDataBuffer &event) {
+  Session &s = *s_XR;
+  State &st = Get();
+  switch (event.type) {
+  case XR_TYPE_EVENT_DATA_SPATIAL_ANCHOR_CREATE_COMPLETE_FB: {
+    const auto &e = reinterpret_cast<const XrEventDataSpatialAnchorCreateCompleteFB &>(event);
+    auto it = std::find_if(s.AnchorCreates.begin(), s.AnchorCreates.end(), [&](const auto &c) { return c.first == e.requestId; });
+    if (it == s.AnchorCreates.end())
+      break;
+    const std::string name = it->second;
+    s.AnchorCreates.erase(it);
+    auto found = st.Anchors.find(name);
+    if (XR_FAILED(e.result) || found == st.Anchors.end()) {
+      if (XR_FAILED(e.result))
+        Console::Warning("XR: the headset couldn't anchor '{}' ({}); it's kept in room space.", name, (int)e.result);
+      else if (e.space)
+        xrDestroySpace(e.space); // (erased while it was being made)
+      break;
+    }
+    found->second.Space = (uint64_t)e.space;
+    SaveAnchorToHeadset(found->second);
+    break;
+  }
+  case XR_TYPE_EVENT_DATA_SPACE_SET_STATUS_COMPLETE_FB: {
+    const auto &e = reinterpret_cast<const XrEventDataSpaceSetStatusCompleteFB &>(event);
+    Anchor *a = AnchorWithSpace(e.space);
+    if (a && XR_SUCCEEDED(e.result) && e.componentType == XR_SPACE_COMPONENT_TYPE_STORABLE_FB && a->Uuid.empty())
+      SaveAnchorToHeadset(*a);
+    break;
+  }
+  case XR_TYPE_EVENT_DATA_SPACE_SAVE_COMPLETE_FB: {
+    const auto &e = reinterpret_cast<const XrEventDataSpaceSaveCompleteFB &>(event);
+    if (Anchor *a = AnchorWithSpace(e.space)) {
+      if (XR_SUCCEEDED(e.result)) {
+        a->Uuid = UuidToString(e.uuid);
+        st.AnchorsChanged = true;
+      } else {
+        Console::Warning("XR: the headset couldn't save an anchor ({}); it's kept in room space.", (int)e.result);
+      }
+    }
+    break;
+  }
+  case XR_TYPE_EVENT_DATA_SPACE_QUERY_RESULTS_AVAILABLE_FB: {
+    const auto &e = reinterpret_cast<const XrEventDataSpaceQueryResultsAvailableFB &>(event);
+    XrSpaceQueryResultsFB results{XR_TYPE_SPACE_QUERY_RESULTS_FB};
+    if (XR_FAILED(s.RetrieveQuery(s.Handle, e.requestId, &results)) || results.resultCountOutput == 0)
+      break;
+    std::vector<XrSpaceQueryResultFB> list(results.resultCountOutput);
+    results.resultCapacityInput = (uint32_t)list.size();
+    results.results = list.data();
+    if (XR_FAILED(s.RetrieveQuery(s.Handle, e.requestId, &results)))
+      break;
+    for (const XrSpaceQueryResultFB &r : list) {
+      const std::string uuid = UuidToString(r.uuid);
+      Anchor *match = nullptr;
+      for (auto &[name, a] : st.Anchors)
+        if (a.Uuid == uuid && !a.Space)
+          match = &a;
+      if (!match) {
+        xrDestroySpace(r.space);
+        continue;
+      }
+      match->Space = (uint64_t)r.space;
+      match->Querying = false;
+      XrSpaceComponentStatusSetInfoFB status{XR_TYPE_SPACE_COMPONENT_STATUS_SET_INFO_FB};
+      status.componentType = XR_SPACE_COMPONENT_TYPE_LOCATABLE_FB;
+      status.enabled = XR_TRUE;
+      XrAsyncRequestIdFB request = 0;
+      s.SetComponentStatus(r.space, &status, &request); // (already on is fine: it's located below either way)
+    }
+    break;
+  }
+  case XR_TYPE_EVENT_DATA_SPACE_QUERY_COMPLETE_FB:
+    for (auto &[name, a] : st.Anchors)
+      if (a.Querying) {
+        a.Querying = false;
+        Console::Log("XR: the headset has no anchor for '{}' any more; its room-space place stands in.", name);
+      }
+    break;
+  default:
+    break;
+  }
+}
+
+// Each frame: new places anchored, saved ones looked for (once a session), anchored ones located.
+void UpdateAnchors() {
+  Session &s = *s_XR;
+  State &st = Get();
+  if (!s.Anchors) {
+    for (auto &[name, a] : st.Anchors)
+      a.WantsAnchor = false;
+    st.ErasedAnchors.clear();
+    return;
+  }
+  for (Anchor &gone : st.ErasedAnchors)
+    if (gone.Space) {
+      XrSpaceEraseInfoFB erase{XR_TYPE_SPACE_ERASE_INFO_FB};
+      erase.space = (XrSpace)gone.Space;
+      erase.location = XR_SPACE_STORAGE_LOCATION_LOCAL_FB;
+      XrAsyncRequestIdFB request = 0;
+      s.EraseSpace(s.Handle, &erase, &request); // (the space itself goes with the session)
+    }
+  st.ErasedAnchors.clear();
+
+  std::vector<XrUuidEXT> wanted;
+  for (auto &[name, a] : st.Anchors) {
+    if (a.WantsAnchor) { // (a new place: the old anchor erased, a new one made where it is now)
+      a.WantsAnchor = false;
+      if (a.Space) {
+        XrSpaceEraseInfoFB erase{XR_TYPE_SPACE_ERASE_INFO_FB};
+        erase.space = (XrSpace)a.Space;
+        erase.location = XR_SPACE_STORAGE_LOCATION_LOCAL_FB;
+        XrAsyncRequestIdFB request = 0;
+        s.EraseSpace(s.Handle, &erase, &request);
+        a.Space = 0;
+      }
+      a.Uuid.clear();
+      a.Located = a.Querying = false;
+      XrSpatialAnchorCreateInfoFB info{XR_TYPE_SPATIAL_ANCHOR_CREATE_INFO_FB};
+      info.space = s.AppSpace;
+      info.poseInSpace.position = {a.Pose.Position.X, a.Pose.Position.Y, a.Pose.Position.Z};
+      info.poseInSpace.orientation = {a.Pose.Rotation.X, a.Pose.Rotation.Y, a.Pose.Rotation.Z, a.Pose.Rotation.A};
+      info.time = s.DisplayTime;
+      XrAsyncRequestIdFB request = 0;
+      if (Check(s.CreateAnchor(s.Handle, &info, &request), "anchoring a place"))
+        s.AnchorCreates.push_back({request, name});
+    } else if (!s.AnchorsQueried && !a.Uuid.empty() && !a.Space) {
+      XrUuidEXT uuid;
+      if (UuidFromString(a.Uuid, uuid)) {
+        wanted.push_back(uuid);
+        a.Querying = true;
+      }
+    }
+    if (a.Space) { // (its pose: the headset's, as tracking corrects it)
+      const XRPose pose = Locate((XrSpace)a.Space, s.AppSpace, s.DisplayTime);
+      if (pose.Valid) {
+        if (!a.Located)
+          Console::Log("XR: found '{}' where it was left.", name);
+        a.Pose = pose;
+        a.Located = true;
+      }
+    }
+  }
+  if (!s.AnchorsQueried) {
+    s.AnchorsQueried = true;
+    if (!wanted.empty()) {
+      XrSpaceStorageLocationFilterInfoFB where{XR_TYPE_SPACE_STORAGE_LOCATION_FILTER_INFO_FB};
+      where.location = XR_SPACE_STORAGE_LOCATION_LOCAL_FB;
+      XrSpaceUuidFilterInfoFB filter{XR_TYPE_SPACE_UUID_FILTER_INFO_FB};
+      filter.next = &where;
+      filter.uuidCount = (uint32_t)wanted.size();
+      filter.uuids = wanted.data();
+      XrSpaceQueryInfoFB query{XR_TYPE_SPACE_QUERY_INFO_FB};
+      query.queryAction = XR_SPACE_QUERY_ACTION_LOAD_FB;
+      query.maxResultCount = (uint32_t)wanted.size();
+      query.filter = (const XrSpaceFilterInfoBaseHeaderFB *)&filter;
+      XrAsyncRequestIdFB request = 0;
+      if (!Check(s.QuerySpaces(s.Handle, (const XrSpaceQueryInfoBaseHeaderFB *)&query, &request), "looking for saved anchors"))
+        for (auto &[name, a] : st.Anchors)
+          a.Querying = false;
+    }
+  }
 }
 
 void PollEvents() {
@@ -579,6 +834,8 @@ void PollEvents() {
     } else if (event.type == XR_TYPE_EVENT_DATA_INSTANCE_LOSS_PENDING) {
       s.Running = false;
       s.Lost = s.InstanceLost = true;
+    } else if (s.Handle && s.Anchors) {
+      HandleAnchorEvent(event);
     }
     event = {XR_TYPE_EVENT_DATA_BUFFER};
   }
@@ -601,6 +858,23 @@ void DestroySession() {
       xrDestroySwapchain(eye.Swapchain);
     eye = {};
   }
+  // (the anchors' spaces go with the session; their uuids stay, to be found again)
+  for (auto &[name, a] : Get().Anchors) {
+    if (a.Space && s.Handle)
+      xrDestroySpace((XrSpace)a.Space);
+    a.Space = 0;
+    a.Located = a.Querying = false;
+  }
+  s.AnchorCreates.clear();
+  s.Anchors = s.AnchorsQueried = false;
+  if (s.PassthroughLayer && s.DestroyPassthroughLayer)
+    s.DestroyPassthroughLayer(s.PassthroughLayer);
+  if (s.Passthrough && s.DestroyPassthrough)
+    s.DestroyPassthrough(s.Passthrough);
+  s.PassthroughLayer = XR_NULL_HANDLE;
+  s.Passthrough = XR_NULL_HANDLE;
+  s.PassthroughStarted = false;
+  s.FrameMode = XRPassthroughMode::None;
   auto destroyTracker = s.HandTrackingExtension ? Proc<PFN_xrDestroyHandTrackerEXT>("xrDestroyHandTrackerEXT") : nullptr;
   for (HandIO &h : s.Hands) {
     if (h.Grip)
@@ -627,6 +901,7 @@ void DestroySession() {
   s.Running = s.Lost = false;
   State &st = Get();
   st.Running = st.Focused = false;
+  st.Passthrough = st.PassthroughAvailable = XRPassthroughMode::None;
   for (HandState &h : st.Hands)
     h.Source = XRInputSource::None, h.Tracked = false, h.Profile.clear();
 }
@@ -660,6 +935,18 @@ bool CreateInstance() {
   s.HandTrackingExtension = has(XR_EXT_HAND_TRACKING_EXTENSION_NAME);
   if (s.HandTrackingExtension)
     enabled.push_back(XR_EXT_HAND_TRACKING_EXTENSION_NAME);
+  s.PassthroughExtension = has(XR_FB_PASSTHROUGH_EXTENSION_NAME);
+  if (s.PassthroughExtension)
+    enabled.push_back(XR_FB_PASSTHROUGH_EXTENSION_NAME);
+  s.AnchorExtensions = has(XR_FB_SPATIAL_ENTITY_EXTENSION_NAME) && has(XR_FB_SPATIAL_ENTITY_STORAGE_EXTENSION_NAME) &&
+                       has(XR_FB_SPATIAL_ENTITY_QUERY_EXTENSION_NAME);
+  if (s.AnchorExtensions) {
+    if (has(XR_EXT_UUID_EXTENSION_NAME))
+      enabled.push_back(XR_EXT_UUID_EXTENSION_NAME);
+    enabled.push_back(XR_FB_SPATIAL_ENTITY_EXTENSION_NAME);
+    enabled.push_back(XR_FB_SPATIAL_ENTITY_STORAGE_EXTENSION_NAME);
+    enabled.push_back(XR_FB_SPATIAL_ENTITY_QUERY_EXTENSION_NAME);
+  }
 
   XrInstanceCreateInfo create{XR_TYPE_INSTANCE_CREATE_INFO};
   std::strncpy(create.applicationInfo.applicationName, Application::GetProductName().c_str(), XR_MAX_APPLICATION_NAME_SIZE - 1);
@@ -689,9 +976,23 @@ SessionResult CreateSession(const XRRig &rig) {
   if (XR_FAILED(xrGetSystem(s.Instance, &systemInfo, &s.System)))
     return SessionResult::NoHeadset; // (no headset yet: asked again later)
   XrSystemHandTrackingPropertiesEXT handProps{XR_TYPE_SYSTEM_HAND_TRACKING_PROPERTIES_EXT};
+  XrSystemPassthroughPropertiesFB passthroughProps{XR_TYPE_SYSTEM_PASSTHROUGH_PROPERTIES_FB};
+  XrSystemSpatialEntityPropertiesFB anchorProps{XR_TYPE_SYSTEM_SPATIAL_ENTITY_PROPERTIES_FB};
   XrSystemProperties system{XR_TYPE_SYSTEM_PROPERTIES};
-  if (s.HandTrackingExtension)
-    system.next = &handProps;
+  {
+    // (each extension's properties, where it's enabled)
+    XrBaseOutStructure *last = reinterpret_cast<XrBaseOutStructure *>(&system);
+    auto add = [&](auto &props) {
+      last->next = reinterpret_cast<XrBaseOutStructure *>(&props);
+      last = last->next;
+    };
+    if (s.HandTrackingExtension)
+      add(handProps);
+    if (s.PassthroughExtension)
+      add(passthroughProps);
+    if (s.AnchorExtensions)
+      add(anchorProps);
+  }
   xrGetSystemProperties(s.Instance, s.System, &system);
   st.SystemName = system.systemName;
 
@@ -746,8 +1047,50 @@ SessionResult CreateSession(const XRRig &rig) {
   xrEnumerateEnvironmentBlendModes(s.Instance, s.System, XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO, 0, &blendCount, nullptr);
   std::vector<XrEnvironmentBlendMode> blends(blendCount);
   xrEnumerateEnvironmentBlendModes(s.Instance, s.System, XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO, blendCount, &blendCount, blends.data());
-  if (!blends.empty())
-    s.BlendMode = blends.front();
+  auto hasBlend = [&](XrEnvironmentBlendMode m) { return std::find(blends.begin(), blends.end(), m) != blends.end(); };
+  // Opaque normally (the game's own background); alpha blending when passthrough is on.
+  s.BlendMode = hasBlend(XR_ENVIRONMENT_BLEND_MODE_OPAQUE) || blends.empty() ? XR_ENVIRONMENT_BLEND_MODE_OPAQUE : blends.front();
+  s.AlphaBlend = hasBlend(XR_ENVIRONMENT_BLEND_MODE_ALPHA_BLEND);
+
+  // Meta's passthrough: made paused, started when the game wants it.
+  if (s.PassthroughExtension && passthroughProps.supportsPassthrough) {
+    s.CreatePassthrough = Proc<PFN_xrCreatePassthroughFB>("xrCreatePassthroughFB");
+    s.DestroyPassthrough = Proc<PFN_xrDestroyPassthroughFB>("xrDestroyPassthroughFB");
+    s.StartPassthrough = Proc<PFN_xrPassthroughStartFB>("xrPassthroughStartFB");
+    s.PausePassthrough = Proc<PFN_xrPassthroughPauseFB>("xrPassthroughPauseFB");
+    s.CreatePassthroughLayer = Proc<PFN_xrCreatePassthroughLayerFB>("xrCreatePassthroughLayerFB");
+    s.DestroyPassthroughLayer = Proc<PFN_xrDestroyPassthroughLayerFB>("xrDestroyPassthroughLayerFB");
+    s.ResumePassthroughLayer = Proc<PFN_xrPassthroughLayerResumeFB>("xrPassthroughLayerResumeFB");
+    s.PausePassthroughLayer = Proc<PFN_xrPassthroughLayerPauseFB>("xrPassthroughLayerPauseFB");
+    XrPassthroughCreateInfoFB info{XR_TYPE_PASSTHROUGH_CREATE_INFO_FB};
+    if (s.CreatePassthrough && s.CreatePassthroughLayer &&
+        Check(s.CreatePassthrough(s.Handle, &info, &s.Passthrough), "creating passthrough")) {
+      XrPassthroughLayerCreateInfoFB layer{XR_TYPE_PASSTHROUGH_LAYER_CREATE_INFO_FB};
+      layer.passthrough = s.Passthrough;
+      layer.purpose = XR_PASSTHROUGH_LAYER_PURPOSE_RECONSTRUCTION_FB;
+      if (!Check(s.CreatePassthroughLayer(s.Handle, &layer, &s.PassthroughLayer), "creating the passthrough layer"))
+        s.PassthroughLayer = XR_NULL_HANDLE;
+    }
+  }
+  st.PassthroughAvailable = s.PassthroughLayer ? XRPassthroughMode::Layer
+                            : s.AlphaBlend     ? XRPassthroughMode::AlphaBlend
+                            : rig.ChromaKeyPassthrough ? XRPassthroughMode::ChromaKey
+                                                       : XRPassthroughMode::None;
+
+  // Spatial anchors, where the headset keeps them.
+  s.Anchors = s.AnchorExtensions && anchorProps.supportsSpatialEntity;
+  if (s.Anchors) {
+    s.CreateAnchor = Proc<PFN_xrCreateSpatialAnchorFB>("xrCreateSpatialAnchorFB");
+    s.SetComponentStatus = Proc<PFN_xrSetSpaceComponentStatusFB>("xrSetSpaceComponentStatusFB");
+    s.SaveSpace = Proc<PFN_xrSaveSpaceFB>("xrSaveSpaceFB");
+    s.EraseSpace = Proc<PFN_xrEraseSpaceFB>("xrEraseSpaceFB");
+    s.QuerySpaces = Proc<PFN_xrQuerySpacesFB>("xrQuerySpacesFB");
+    s.RetrieveQuery = Proc<PFN_xrRetrieveSpaceQueryResultsFB>("xrRetrieveSpaceQueryResultsFB");
+    s.Anchors = s.CreateAnchor && s.SetComponentStatus && s.SaveSpace && s.EraseSpace && s.QuerySpaces && s.RetrieveQuery;
+  }
+  st.Persistence = s.Anchors                       ? XRPersistence::SpatialAnchor
+                   : rig.StandingSpace && hasStage ? XRPersistence::RoomSpace
+                                                   : XRPersistence::None;
 
   // Each eye: a swapchain from the runtime, and a texture the scene renders into.
   uint32_t viewCount = 0;
@@ -807,8 +1150,9 @@ SessionResult CreateSession(const XRRig &rig) {
       createTracker(s.Handle, &info, &s.Hands[h].Tracker);
     }
   }
-  Console::Log("XR: {} on {} ({}x{} per eye{}). Put the headset on.", st.SystemName, st.RuntimeName, s.Eyes[0].Width, s.Eyes[0].Height,
-               s.Hands[0].Tracker ? ", hand tracking" : "");
+  Console::Log("XR: {} on {} ({}x{} per eye{}; passthrough: {}; saved places: {}). Put the headset on.", st.SystemName,
+               st.RuntimeName, s.Eyes[0].Width, s.Eyes[0].Height, s.Hands[0].Tracker ? ", hand tracking" : "",
+               XR::PassthroughModeName(st.PassthroughAvailable), XRAnchors::PersistenceName(st.Persistence));
   return SessionResult::Created;
 }
 
@@ -871,6 +1215,7 @@ void RenderEyes(XRRig &rig) {
     const glm::vec3 world = origin + rotation * glm::vec3(pose.position.x, pose.position.y, pose.position.z);
     const glm::quat look = rotation * glm::quat(pose.orientation.w, pose.orientation.x, pose.orientation.y, pose.orientation.z);
     const XrFovf &fov = s.Views[e].fov;
+    s.FrameMode = Get().Passthrough;
     eye.Target.RenderScene(V(world), Q(look), Vector4(fov.angleLeft, fov.angleRight, fov.angleUp, fov.angleDown), rig.NearClip, rig.FarClip);
     eye.Target.CopyToVulkanImage((uint64_t)eye.Images[index].image, (uint32_t)eye.Width, (uint32_t)eye.Height,
                                  VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
@@ -900,6 +1245,92 @@ void Vibrate() {
       xrApplyHapticFeedback(s_XR->Handle, &info, (const XrHapticBaseHeader *)&vibration);
     }
     st.VibrateAmplitude[h] = st.VibrateDuration[h] = 0.0f;
+  }
+}
+
+// Passthrough on or off, as the game wants and the headset can.
+void UpdatePassthrough(bool running) {
+  State &st = Get();
+  const XRPassthroughMode mode = running && st.PassthroughWanted ? st.PassthroughAvailable : XRPassthroughMode::None;
+  if (s_XR && s_XR->PassthroughLayer) {
+    Session &s = *s_XR;
+    const bool on = mode == XRPassthroughMode::Layer;
+    if (on && !s.PassthroughStarted) {
+      s.PassthroughStarted = Check(s.StartPassthrough(s.Passthrough), "starting passthrough") &&
+                             Check(s.ResumePassthroughLayer(s.PassthroughLayer), "showing passthrough");
+    } else if (!on && s.PassthroughStarted) {
+      s.PausePassthroughLayer(s.PassthroughLayer);
+      s.PausePassthrough(s.Passthrough);
+      s.PassthroughStarted = false;
+    }
+    if (on && !s.PassthroughStarted) {
+      st.Passthrough = XRPassthroughMode::None;
+      return;
+    }
+  }
+  st.Passthrough = mode;
+}
+
+// Saved places, on disk: one line each, "name|x y z qx qy qz qw|uuid" (rig space; uuid may be empty).
+std::filesystem::path AnchorFile() {
+  std::filesystem::path base;
+  if (const char *xdg = std::getenv("XDG_DATA_HOME"); xdg && *xdg)
+    base = xdg;
+  else if (const char *home = std::getenv("HOME"); home && *home)
+    base = std::filesystem::path(home) / ".local" / "share";
+  else
+    return {};
+  std::string game = Application::GetProductName();
+  if (game.empty())
+    game = "CatEngine Game";
+  for (char &c : game)
+    if (c == '/' || c == '\\')
+      c = '_';
+  return base / "CatEngine" / game / "xr_anchors.txt";
+}
+
+void LoadAnchors() {
+  const std::filesystem::path file = AnchorFile();
+  std::ifstream in(file);
+  if (file.empty() || !in)
+    return;
+  State &st = Get();
+  std::string line;
+  while (std::getline(in, line)) {
+    const size_t a = line.find('|'), b = a == std::string::npos ? a : line.find('|', a + 1);
+    if (b == std::string::npos)
+      continue;
+    Anchor anchor;
+    std::istringstream pose(line.substr(a + 1, b - a - 1));
+    Vector3 &p = anchor.Pose.Position;
+    Vector4 &q = anchor.Pose.Rotation;
+    if (!(pose >> p.X >> p.Y >> p.Z >> q.X >> q.Y >> q.Z >> q.A))
+      continue;
+    anchor.Pose.Valid = true;
+    anchor.Uuid = line.substr(b + 1);
+    st.Anchors[line.substr(0, a)] = anchor;
+  }
+}
+
+void SaveAnchors() {
+  State &st = Get();
+  st.AnchorsChanged = false;
+  const std::filesystem::path file = AnchorFile();
+  if (file.empty())
+    return;
+  std::error_code error;
+  std::filesystem::create_directories(file.parent_path(), error);
+  std::ofstream out(file, std::ios::trunc);
+  if (!out) {
+    Console::Warning("XR: couldn't save places to {}", file.string());
+    return;
+  }
+  for (const auto &[name, a] : st.Anchors) {
+    if (!a.Pose.Valid || name.find_first_of("|\n") != std::string::npos)
+      continue;
+    const Vector3 &p = a.Pose.Position;
+    const Vector4 &q = a.Pose.Rotation;
+    out << name << '|' << p.X << ' ' << p.Y << ' ' << p.Z << ' ' << q.X << ' ' << q.Y << ' ' << q.Z << ' ' << q.A << '|' << a.Uuid << '\n';
   }
 }
 
@@ -936,6 +1367,11 @@ void XRRig::OnStart() {
     RightHand = FindChildByName("Right Hand");
   m_Retry = 0.0f; // (looks straight away)
   s_Status = Status::Idle;
+  st.PassthroughWanted = Passthrough;
+  LoadAnchors();
+  m_ShownMode = -1;
+  if (Camera camera = Head ? Head.GetComponent<Camera>() : Camera())
+    m_Background = camera.background_color();
   Console::Log("XR: rig '{}' started: {}", GetName(),
                Simulator == 2 ? "simulator only" : Simulator == 1 ? "looking for a headset (the simulator meanwhile)" : "looking for a headset");
 }
@@ -984,13 +1420,20 @@ void XRRig::OnUpdate(float ts) {
         st.Head = Locate(s.ViewSpace, s.AppSpace, s.DisplayTime);
         ReadControllers();
         ReadHands();
+        UpdateAnchors();
+        UpdatePassthrough(true);
+        ShowPassthrough();
         if (frame.shouldRender)
           RenderEyes(*this);
       }
     }
   } else if (Simulator == 2 || (Simulator == 1 && !connected)) {
+    UpdatePassthrough(false);
+    ShowPassthrough();
     Simulate(ts);
   } else {
+    UpdatePassthrough(false);
+    ShowPassthrough();
     st.Simulated = st.Focused = false;
     for (HandState &h : st.Hands)
       h.Source = XRInputSource::None, h.Tracked = false, h.Buttons = {}, h.Trigger = h.Squeeze = 0.0f, h.Stick = Vector2(0.0f, 0.0f);
@@ -998,6 +1441,32 @@ void XRRig::OnUpdate(float ts) {
   UpdateHands(HandModelsWithControllers);
   ApplyPoses(ts);
   Vibrate();
+  if (st.AnchorsChanged)
+    SaveAnchors();
+}
+
+// The Head camera's background: see-through for passthrough (or the streamer's key colour), its
+// own colour otherwise.
+void XRRig::ShowPassthrough() {
+  const XRPassthroughMode mode = Get().Passthrough;
+  if ((int)mode == m_ShownMode)
+    return;
+  Camera camera = Head ? Head.GetComponent<Camera>() : Camera();
+  if (!camera)
+    return;
+  m_ShownMode = (int)mode;
+  switch (mode) {
+  case XRPassthroughMode::Layer:
+  case XRPassthroughMode::AlphaBlend:
+    camera.background_color() = Vector4(0.0f, 0.0f, 0.0f, 0.0f);
+    break;
+  case XRPassthroughMode::ChromaKey:
+    camera.background_color() = Vector4(ChromaKeyRed, ChromaKeyGreen, ChromaKeyBlue, 1.0f);
+    break;
+  default:
+    camera.background_color() = m_Background;
+    break;
+  }
 }
 
 void XRRig::ApplyPoses(float ts) {
@@ -1053,8 +1522,10 @@ void XRRig::Simulate(float) {
   st.Simulated = true;
   st.Running = false;
   st.Focused = true;
-  if (!(s_XR && s_XR->Handle)) // (while a headset is getting ready, its name stays)
+  if (!(s_XR && s_XR->Handle)) { // (while a headset is getting ready, its name stays)
     st.SystemName = "Simulator";
+    st.Persistence = XRPersistence::RoomSpace; // (the rig's space stands for the room)
+  }
   const Overrides &o = st.Override;
 
   // The head: looked around with the right mouse button held.
@@ -1130,6 +1601,10 @@ void XRRig::Simulate(float) {
 void XRRig::OnDestroy() {
   if (!m_Owner)
     return;
+  if (Get().AnchorsChanged)
+    SaveAnchors();
+  if (Camera camera = Head ? Head.GetComponent<Camera>() : Camera())
+    camera.background_color() = m_Background;
   DestroyAll();
   s_Status = Status::Idle;
   Get() = {};

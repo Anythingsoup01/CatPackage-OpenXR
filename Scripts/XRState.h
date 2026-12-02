@@ -10,7 +10,9 @@
 
 #include <array>
 #include <cstdint>
+#include <map>
 #include <string>
+#include <vector>
 
 enum class XRHand { Left = 0, Right = 1 };
 
@@ -62,6 +64,21 @@ struct XRPose {
   bool Valid = false;                                    // (tracking lost, or nothing there)
 };
 
+// How the headset shows the room behind the game (XR::GetPassthroughMode).
+enum class XRPassthroughMode {
+  None = 0,   // it can't (or passthrough is off)
+  Layer,      // Meta's passthrough layer (XR_FB_passthrough: Quest, native or through WiVRn)
+  AlphaBlend, // the runtime blends the game over the cameras by its alpha (WiVRn and others)
+  ChromaKey   // the background is a key colour the streamer replaces with the cameras (ALVR)
+};
+
+// How saved places last between runs (XRAnchors::GetPersistence).
+enum class XRPersistence {
+  None = 0,      // a seated / local space: places last only while the game runs
+  RoomSpace,     // the room's stage space (the guardian / chaperone): saved with the game
+  SpatialAnchor  // the headset's own spatial anchors (XR_FB_spatial_entity), tied to the real room
+};
+
 namespace XRDetail {
 
 inline glm::vec3 V(const CatEngine::Vector3 &v) { return {v.X, v.Y, v.Z}; }
@@ -111,6 +128,16 @@ struct Overrides { // XRSimulator's: values a test or tool forces, over the keyb
   std::array<std::array<bool, (size_t)XRButton::Count>, 2> Buttons{};
 };
 
+// A named place kept between runs (XRAnchors).
+struct Anchor {
+  XRPose Pose;              // rig-relative, now (an anchor's follows the room as tracking corrects)
+  std::string Uuid;         // the headset's anchor for it, saved there ("" for none)
+  bool Located = false;     // a headset anchor has been found and located this session
+  bool WantsAnchor = false; // a headset anchor is to be made for it (when the session can)
+  bool Querying = false;    // being looked for among the headset's saved anchors
+  uint64_t Space = 0;       // (its XrSpace, while the session has it)
+};
+
 struct State {
   bool Running = false;    // frames are going to a headset
   bool Focused = false;    // and it has input
@@ -123,6 +150,15 @@ struct State {
   Overrides Override;
   // Requests from game scripts, done by the rig
   std::array<float, 2> VibrateAmplitude{}, VibrateDuration{};
+  // Passthrough: wanted by the game, and how the headset does it (None: it can't, or it's off)
+  bool PassthroughWanted = false;
+  XRPassthroughMode PassthroughAvailable = XRPassthroughMode::None; // the best the headset has
+  XRPassthroughMode Passthrough = XRPassthroughMode::None;          // what's showing now
+  // Saved places
+  std::map<std::string, Anchor> Anchors;
+  XRPersistence Persistence = XRPersistence::None;
+  bool AnchorsChanged = false; // (to be written to disk)
+  std::vector<Anchor> ErasedAnchors; // (their headset copies to be erased)
 };
 
 inline State &Get() {

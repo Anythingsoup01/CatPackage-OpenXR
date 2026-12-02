@@ -15,6 +15,7 @@ using namespace CatEngine;
 // looking (every couple of seconds) and picks it up when it appears. Meanwhile the game plays on
 // the desktop, or with the simulator (keyboard and mouse: see XR.h) when that's on.
 // Needs the Vulkan renderer and the OpenXR loader; a runtime (SteamVR, Monado...) for a headset.
+// Passthrough (XR::SetPassthrough) and saved places (XRAnchors) are run here too.
 class XRRig : public Object {
 public:
   void OnStart();
@@ -35,6 +36,12 @@ public:
                                           // (off: the controllers show as the block hands)
   int Simulator = 1;              // 0 off, 1 when there's no headset, 2 always
   float SimulatedHeight = 1.65f;  // the simulated head above the rig (metres)
+  bool Passthrough = false;       // start with the room showing behind the game (XR::SetPassthrough)
+  // With no passthrough of its own (SteamVR), the background shows this colour for a streamer to
+  // replace with the cameras: ALVR's RGB chroma key passthrough (green by default). Keep it out of
+  // the game's own colours.
+  bool ChromaKeyPassthrough = true;
+  float ChromaKeyRed = 0.0f, ChromaKeyGreen = 1.0f, ChromaKeyBlue = 0.0f;
 
 private:
   bool m_Owner = false; // (one rig runs XR; any other is ignored)
@@ -43,6 +50,9 @@ private:
   bool m_SimHands = false;          // H: simulated tracked hands
   bool m_SimHandsKeyHeld = false;
   int m_BlocksShown[2] = {-1, -1};  // (the block hands' shown state, last set)
+  Vector4 m_Background{0.0f, 0.0f, 0.0f, 1.0f}; // (the Head camera's own)
+  int m_ShownMode = -1;                          // (the passthrough mode its background shows)
   void Simulate(float ts);
   void ApplyPoses(float ts);
+  void ShowPassthrough();
 };

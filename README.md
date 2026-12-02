@@ -50,8 +50,10 @@ Their settings are in the Inspector: which hand points, laser length, move speed
 teleport reach, grab radius, resolution scale, near / far clip, seated or standing...
 
 ## Scripting
+`Assets` isn't on the include path: include it relative to your script, e.g. from
+`Assets/Scripts/Player/Player.h`:
 ```cpp
-#include "Packages/OpenXR/Scripts/XR.h"
+#include "../../Packages/OpenXR/Scripts/XR.h"
 
 if (XR::IsActive()) {
   XRPose aim = XR::ToWorld(XR::GetAimPose(XRHand::Right));         // rig-relative -> world
@@ -122,6 +124,29 @@ Index, Middle, Ring, Little), and any can be left out.
 With the rig's *Hand Models With Controllers* on, the models show with controllers too, posed from
 them: the index on the trigger, the other fingers on the grip, the thumb down while it touches the
 stick or buttons (and the block hands hide).
+
+## Passthrough
+Tick the rig's *Passthrough* (or call `XR::SetPassthrough(true)`) to see the real room behind
+the scene. Hide your virtual floor and walls while `XR::IsPassthroughOn()`. The rig uses the best
+the runtime offers (`XR::GetPassthroughMode()`):
+- **Layer**: `XR_FB_passthrough` (Quest over Link / Meta's runtime): the camera feed under the scene.
+- **AlphaBlend**: a runtime with the alpha-blend mode (Monado, WiVRn): the Head camera's background
+  goes transparent.
+- **ChromaKey**: anything else, like SteamVR + ALVR. The background is painted the
+  *ChromaKey* colour (green, ALVR's default) and ALVR swaps it for the camera: set ALVR's
+  passthrough to *RGB chroma key* with that colour. Keep that colour out of your scene.
+  Untick *ChromaKeyPassthrough* to have no passthrough at all there.
+
+## Saved places (XRAnchors)
+```cpp
+XRAnchors::Save("Table", pose);            // a rig-relative pose
+XRPose p; if (XRAnchors::Get("Table", p)) { /* p is where it is now, rig-relative */ }
+XRAnchors::Erase("Table");
+```
+With `XR_FB_spatial_entity` (Quest) a saved place is a spatial anchor kept by the headset, so it
+stays put in the room across sessions and recentering (`XRAnchors::GetPersistence()` is
+SpatialAnchor). Otherwise it's kept in room (stage) space, in
+`~/.local/share/CatEngine/<product>/xr_anchors.txt`: right as long as the play area isn't redone.
 
 ## The simulator (no headset)
 With the rig's *Simulator* at 1 (when there's no headset: the default) or 2 (always):
