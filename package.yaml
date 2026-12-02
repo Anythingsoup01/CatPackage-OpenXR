@@ -26,5 +26,14 @@ Settings:
       The headset the game is made for. Standard HMD is plain OpenXR (head, controllers, hand
       tracking where the runtime has it) and works on any headset. Quest 2 / Quest 3 add
       passthrough and spatial anchors, where the runtime offers them.
+  - Name: RuntimeLog
+    Label: Runtime Log
+    Type: Toggle
+    Default: "false"
+    Tooltip: >-
+      Let the XR runtime (SteamVR) write its own log into the terminal. Off, everything written
+      straight to the terminal while XR runs is dropped (the runtime's log, and the server it
+      starts); the engine's own log and the Console carry on. Turn it on to see why a headset
+      doesn't connect.
 CreateMenu:
   - {Menu: XR/XR Rig, Prefab: Prefabs/XR Rig.catprefab}

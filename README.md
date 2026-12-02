@@ -41,7 +41,7 @@ off to play the open scene. The sample scripts the scenes use are in `Samples/Sc
 | Script | On | Does |
 |---|---|---|
 | XRRig | the play area | the session; head, controllers and hands; renders both eyes |
-| XRUIPointer | the rig | world-space UI with your hands: a fingertip (or a controller's tip) touching a panel presses it, and drags while it stays; or a laser, the trigger (or a pinch) clicking and dragging |
+| XRUIPointer | the rig | world-space UI with your hands: a fingertip (or a controller's tip) touching a panel presses it, and drags while it stays; or a laser, the trigger (or a pinch) clicking and dragging. UI made touch-only (`XR::SetTouchOnly(root, true)`) takes only touch: lasers stop short of it |
 | XRLocomotion | the rig | walk (left stick), snap or smooth turn (right stick), teleport (right stick forward, aim, let go) |
 | XRGrabbable | an object | grab with the grip (or a fist), let go to drop or throw |
 | XRHandModel | a hand model under the rig | places its pieces on the hand's joints, finger by finger |

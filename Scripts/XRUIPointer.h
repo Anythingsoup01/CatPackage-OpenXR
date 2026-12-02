@@ -12,7 +12,8 @@ using namespace CatEngine;
 //     drag (sliders, scrollbars, a web page); lift to let go.
 //   - Point: a laser from a controller (or a tracked hand); the trigger (or a pinch) clicks,
 //     drags, opens dropdowns: anything the mouse does.
-// A touching hand wins over pointing.
+// A touching hand wins over pointing. UI made touch-only (XR::SetTouchOnly) takes only touch:
+// lasers stop short of it.
 class XRUIPointer : public Object {
 public:
   void OnUpdate(float ts);

@@ -8,6 +8,7 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/quaternion.hpp>
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <map>
@@ -169,6 +170,8 @@ struct State {
   XRPersistence Persistence = XRPersistence::None;
   bool AnchorsChanged = false; // (to be written to disk)
   std::vector<Anchor> ErasedAnchors; // (their headset copies to be erased)
+  // UI used like a touch screen (XR::SetTouchOnly): the objects at its top.
+  std::vector<uint64_t> TouchOnly;
 };
 
 inline State &Get() {

@@ -110,12 +110,18 @@ void XRUIPointer::OnUpdate(float) {
   const glm::vec3 origin = V(aim.Position);
   const glm::vec3 direction = Q(aim.Rotation) * glm::vec3(0.0f, 0.0f, -1.0f);
   const bool pressed = XR::IsButtonDown(hand, XRButton::Trigger);
-  UIPointer::SetRay(V(origin), V(direction), pressed, MaxDistance);
+  // Touch-only UI (XR::SetTouchOnly) isn't for lasers: the ray stops short of it.
+  float reach = MaxDistance;
+  const UIRayHit ahead = UIPointer::Raycast(V(origin), V(direction), MaxDistance);
+  const bool blocked = ahead.Hit && XR::IsTouchOnly(ahead.Entity);
+  if (blocked)
+    reach = std::max(ahead.Distance - 0.001f, 0.0f);
+  UIPointer::SetRay(V(origin), V(direction), pressed, reach);
 
-  // The laser: to what it hits (last frame's UI update), or a short stub.
-  const UIRayHit hit = UIPointer::GetHit();
+  // The laser: to what it hits (last frame's UI update), or a short stub (up to touch-only UI).
+  const UIRayHit hit = blocked ? UIRayHit{} : UIPointer::GetHit();
   if (ShowLaser) {
-    const float length = hit.Hit ? hit.Distance : IdleLength;
+    const float length = hit.Hit ? hit.Distance : blocked ? std::min(IdleLength, ahead.Distance) : IdleLength;
     const Vector4 color = !hit.Hit ? Vector4(1.0f, 1.0f, 1.0f, 0.5f) : pressed ? Vector4(0.3f, 1.0f, 0.5f, 1.0f) : Vector4(0.4f, 0.8f, 1.0f, 1.0f);
     Draw::Ray(V(origin), V(direction), length, color);
     if (hit.Hit)

@@ -104,6 +104,28 @@ struct XR {
     s.VibrateDuration[(size_t)hand] = std::max(duration, 0.0f);
   }
 
+  // ---- Touch-only UI ----
+  // World-space UI under `root` used like a touch screen: fingertips (or a controller's tip) press
+  // it through the XRUIPointer, but lasers pass it by: no pointing, no clicks, not drawn onto it.
+  static void SetTouchOnly(uint64_t root, bool touchOnly) {
+    auto &list = XRDetail::Get().TouchOnly;
+    const auto it = std::find(list.begin(), list.end(), root);
+    if (touchOnly && it == list.end())
+      list.push_back(root);
+    else if (!touchOnly && it != list.end())
+      list.erase(it);
+  }
+  // That object, or one above it, was made touch-only.
+  static bool IsTouchOnly(uint64_t object) {
+    const auto &list = XRDetail::Get().TouchOnly;
+    if (list.empty())
+      return false;
+    for (CatEngine::Object o(object); o; o = o.GetParent())
+      if (std::find(list.begin(), list.end(), (uint64_t)o) != list.end())
+        return true;
+    return false;
+  }
+
   // ---- Grabbing (the XRGrabbable script) ----
   static uint64_t GetHeld(XRHand hand) { return H(hand).Holding; } // the object a hand holds (0: none)
 

@@ -2,11 +2,16 @@
 #include "XRBindings.h"
 
 #define XR_USE_GRAPHICS_API_VULKAN
+#if defined(__linux__)
+#include <fcntl.h>
+#include <unistd.h>
+#endif
 #include <vulkan/vulkan.h>
 #include <openxr/openxr.h>
 #include <openxr/openxr_platform.h>
 
 #include <algorithm>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
@@ -32,6 +37,44 @@
 using namespace XRDetail;
 
 namespace {
+
+// SteamVR's client runs inside the game and writes its own log ("[Info] - ...") straight to the
+// terminal the whole time it runs, as does the vrserver it starts (which inherits the terminal):
+// a lot of writing, every frame at times. From starting the runtime until it's gone, standard
+// output and error point at /dev/null instead, unless Settings > OpenXR > Runtime Log is on. The
+// engine's own log keeps its copy of the terminal (Log::Init), and the Console keeps everything.
+struct QuietRuntime {
+  int Out = -1, Err = -1;
+  QuietRuntime() {
+#if defined(__linux__)
+    if (Application::GetPackageSetting("OpenXR", "RuntimeLog", "false") == "true")
+      return;
+    std::fflush(stdout);
+    std::fflush(stderr);
+    const int null = open("/dev/null", O_WRONLY | O_CLOEXEC);
+    if (null < 0)
+      return;
+    Out = fcntl(1, F_DUPFD_CLOEXEC, 3); // (not passed on to the processes the runtime starts)
+    Err = fcntl(2, F_DUPFD_CLOEXEC, 3);
+    dup2(null, 1);
+    dup2(null, 2);
+    close(null);
+#endif
+  }
+  ~QuietRuntime() {
+#if defined(__linux__)
+    std::fflush(stdout);
+    std::fflush(stderr);
+    if (Out >= 0)
+      dup2(Out, 1), close(Out);
+    if (Err >= 0)
+      dup2(Err, 2), close(Err);
+#endif
+  }
+  QuietRuntime(const QuietRuntime &) = delete;
+  QuietRuntime &operator=(const QuietRuntime &) = delete;
+};
+QuietRuntime *s_Quiet = nullptr; // (while the runtime is loaded: CreateInstance to DestroyAll)
 
 constexpr int kButtons = (int)XRButton::Count, kTouches = (int)XRTouch::Count;
 
@@ -803,8 +846,12 @@ void DestroySession() {
   // now, before the images go back to the runtime, or the GPU would write into freed images.
   if (s.Handle)
     Graphics::Finish();
-  if (s.FramePending && s.Handle)
+  if (s.FramePending && s.Handle) {
     EndPendingFrame();
+    // (xrEndFrame submitted the runtime's own GPU work: it finishes before the runtime frees what
+    // it uses, with the swapchains and session below)
+    Graphics::Finish();
+  }
   s.FramePending = false;
   for (Eye &eye : s.Eyes) {
     eye.Target.Release();
@@ -861,13 +908,15 @@ void DestroySession() {
 }
 
 void DestroyAll() {
-  if (!s_XR)
-    return;
-  DestroySession();
-  if (s_XR->Instance)
-    xrDestroyInstance(s_XR->Instance);
-  delete s_XR;
-  s_XR = nullptr;
+  if (s_XR) {
+    DestroySession();
+    if (s_XR->Instance)
+      xrDestroyInstance(s_XR->Instance);
+    delete s_XR;
+    s_XR = nullptr;
+  }
+  delete s_Quiet; // (the terminal back, now the runtime's gone)
+  s_Quiet = nullptr;
 }
 
 // The runtime (once): an instance, with hand tracking when it has it.
@@ -912,6 +961,8 @@ bool CreateInstance() {
   create.applicationInfo.apiVersion = XR_MAKE_VERSION(1, 0, 0);
   create.enabledExtensionCount = (uint32_t)enabled.size();
   create.enabledExtensionNames = enabled.data();
+  if (!s_Quiet)
+    s_Quiet = new QuietRuntime;
   if (XR_FAILED(xrCreateInstance(&create, &s.Instance)))
     return false;
   XrInstanceProperties props{XR_TYPE_INSTANCE_PROPERTIES};
@@ -1127,7 +1178,9 @@ void Connect(const XRRig &rig) {
     s_XR = new Session();
   if (!s_XR->Instance && !CreateInstance()) {
     if (s_Status != Status::NoRuntime)
-      Console::Warning("XR: no OpenXR runtime (SteamVR, Monado, WiVRn...): playing without a headset.");
+      Console::Warning("XR: the OpenXR runtime (SteamVR, Monado, WiVRn...) didn't start, or there's none: playing "
+                       "without a headset. (SteamVR: is the headset connected? Settings > OpenXR > Runtime Log "
+                       "shows its own log.)");
     s_Status = Status::NoRuntime;
     return;
   }
