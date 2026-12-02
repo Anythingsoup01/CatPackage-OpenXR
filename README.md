@@ -94,4 +94,4 @@ Scripts and tests can drive it too: `XRSimulator::SetHandPose`, `SetTrigger`, `S
 Each eye is rendered with `RenderTexture::RenderScene` from the eye's pose and field of view, and
 copied into the runtime's swapchain image with `RenderTexture::CopyToVulkanImage`, on the engine's
 own Vulkan device (`Graphics::GetVulkanHandles`). The UI pointer uses `UIPointer::SetRay`, and the
-laser, arc and joints are drawn with `Draw`. Needs script API 4.
+laser, arc and joints are drawn with `Draw`. Needs script API 5.

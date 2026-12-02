@@ -444,6 +444,10 @@ void PollEvents() {
 
 void DestroySession() {
   Session &s = *s_XR;
+  // The engine may have recorded copies into the eyes' images this frame (not yet run): they run
+  // now, before the images go back to the runtime, or the GPU would write into freed images.
+  if (s.Handle)
+    Graphics::Finish();
   if (s.FramePending && s.Handle)
     EndPendingFrame();
   s.FramePending = false;
@@ -895,7 +899,8 @@ void XRRig::Simulate(float) {
   st.Simulated = true;
   st.Running = false;
   st.Focused = true;
-  st.SystemName = "Simulator";
+  if (!(s_XR && s_XR->Handle)) // (while a headset is getting ready, its name stays)
+    st.SystemName = "Simulator";
   const Overrides &o = st.Override;
 
   // The head: looked around with the right mouse button held.
