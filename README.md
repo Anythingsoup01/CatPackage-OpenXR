@@ -1,5 +1,12 @@
 # OpenXR for CatEngine
 
+> **Retired.** XR is built into CatEngine from script API 18: the XR Rig and the XR components
+> (Grabbable, Locomotion, UI Pointer, Hand Model, Avatar), Settings > XR, Tools > XR Interaction
+> Binds and the same script API (`XR::`, `XRAnchors`, `XRSimulator`) without this package. Engines
+> with it don't offer or install this package. A project that used it: remove the package (Window >
+> Package Manager), then put the engine's components where its scripts were (Create > XR > XR Rig
+> makes a new rig). This package stays for older engines.
+
 Virtual reality through OpenXR: SteamVR, Monado, WiVRn or any other OpenXR runtime.
 A CatEngine package (install it from **Window > PackageManager**): it runs entirely as scripts on
 the script core, with no engine changes.
