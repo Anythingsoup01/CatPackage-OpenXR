@@ -1,6 +1,6 @@
 Name: OpenXR
 DisplayName: OpenXR
-Version: 0.9.0
+Version: 0.9.1
 Description: >-
   Virtual reality through OpenXR (SteamVR, Monado, WiVRn...): an XR Rig that finds the headset by
   itself (and again if it's switched off), renders the scene to it and tracks the head, controllers
@@ -13,7 +13,7 @@ Description: >-
   Needs the Vulkan renderer and the OpenXR loader.
 Author: CatEngine
 License: Apache-2.0
-ScriptAPI: 8
+ScriptAPI: 13
 Link: [openxr_loader]
 Keywords: [xr, vr, mixed-reality, openxr, headset, hand-tracking, gestures, locomotion, passthrough, anchors]
 Settings:

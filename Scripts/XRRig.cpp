@@ -2,7 +2,11 @@
 #include "XRBindings.h"
 
 #define XR_USE_GRAPHICS_API_VULKAN
-#if defined(__linux__)
+#if defined(__ANDROID__)
+// Android (Meta Quest): the loader is given the app's Java VM and activity first (CreateInstance).
+#define XR_USE_PLATFORM_ANDROID
+#include <jni.h>
+#elif defined(__linux__)
 #include <fcntl.h>
 #include <unistd.h>
 #endif
@@ -46,7 +50,7 @@ namespace {
 struct QuietRuntime {
   int Out = -1, Err = -1;
   QuietRuntime() {
-#if defined(__linux__)
+#if defined(__linux__) && !defined(__ANDROID__) // (Android's output is the engine's log: logcat)
     if (Application::GetPackageSetting("OpenXR", "RuntimeLog", "false") == "true")
       return;
     std::fflush(stdout);
@@ -62,7 +66,7 @@ struct QuietRuntime {
 #endif
   }
   ~QuietRuntime() {
-#if defined(__linux__)
+#if defined(__linux__) && !defined(__ANDROID__)
     std::fflush(stdout);
     std::fflush(stderr);
     if (Out >= 0)
@@ -922,6 +926,33 @@ void DestroyAll() {
 // The runtime (once): an instance, with hand tracking when it has it.
 bool CreateInstance() {
   Session &s = *s_XR;
+#if defined(__ANDROID__)
+  // Android's loader needs the app's Java VM and activity before anything else (it finds the
+  // headset's runtime through Java).
+  void *javaVM = nullptr, *activity = nullptr;
+  if (!Application::GetAndroidContext(javaVM, activity)) {
+    Console::Error("XR: the engine gave no Android context (the OpenXR loader needs it)");
+    return false;
+  }
+  static bool s_LoaderReady = false;
+  if (!s_LoaderReady) {
+    PFN_xrInitializeLoaderKHR initializeLoader = nullptr;
+    if (XR_FAILED(xrGetInstanceProcAddr(XR_NULL_HANDLE, "xrInitializeLoaderKHR",
+                                        reinterpret_cast<PFN_xrVoidFunction *>(&initializeLoader))) ||
+        !initializeLoader) {
+      Console::Error("XR: this OpenXR loader can't start on Android (no xrInitializeLoaderKHR)");
+      return false;
+    }
+    XrLoaderInitInfoAndroidKHR loaderInfo{XR_TYPE_LOADER_INIT_INFO_ANDROID_KHR};
+    loaderInfo.applicationVM = javaVM;
+    loaderInfo.applicationContext = activity;
+    if (XR_FAILED(initializeLoader(reinterpret_cast<const XrLoaderInitInfoBaseHeaderKHR *>(&loaderInfo)))) {
+      Console::Error("XR: the OpenXR loader didn't start");
+      return false;
+    }
+    s_LoaderReady = true;
+  }
+#endif
   uint32_t count = 0;
   if (XR_FAILED(xrEnumerateInstanceExtensionProperties(nullptr, 0, &count, nullptr)))
     return false;
@@ -935,6 +966,10 @@ bool CreateInstance() {
     return false;
   }
   std::vector<const char *> enabled = {XR_KHR_VULKAN_ENABLE_EXTENSION_NAME};
+#if defined(__ANDROID__)
+  if (has(XR_KHR_ANDROID_CREATE_INSTANCE_EXTENSION_NAME))
+    enabled.push_back(XR_KHR_ANDROID_CREATE_INSTANCE_EXTENSION_NAME);
+#endif
   // Plain OpenXR for every headset; a Quest's own features only when the project targets one.
   const bool quest = XR::IsQuest();
   s.HandTrackingExtension = has(XR_EXT_HAND_TRACKING_EXTENSION_NAME);
@@ -961,6 +996,13 @@ bool CreateInstance() {
   create.applicationInfo.apiVersion = XR_MAKE_VERSION(1, 0, 0);
   create.enabledExtensionCount = (uint32_t)enabled.size();
   create.enabledExtensionNames = enabled.data();
+#if defined(__ANDROID__)
+  XrInstanceCreateInfoAndroidKHR android{XR_TYPE_INSTANCE_CREATE_INFO_ANDROID_KHR};
+  android.applicationVM = javaVM;
+  android.applicationActivity = activity;
+  if (has(XR_KHR_ANDROID_CREATE_INSTANCE_EXTENSION_NAME))
+    create.next = &android;
+#endif
   if (!s_Quiet)
     s_Quiet = new QuietRuntime;
   if (XR_FAILED(xrCreateInstance(&create, &s.Instance)))
@@ -1286,12 +1328,20 @@ void UpdatePassthrough(bool running) {
 // Saved places, on disk: one line each, "name|x y z qx qy qz qw|uuid" (rig space; uuid may be empty).
 std::filesystem::path AnchorFile() {
   std::filesystem::path base;
+#if defined(__ANDROID__)
+  // (the app's own storage: the player runs in it)
+  std::error_code ec;
+  base = std::filesystem::current_path(ec);
+  if (ec)
+    return {};
+#else
   if (const char *xdg = std::getenv("XDG_DATA_HOME"); xdg && *xdg)
     base = xdg;
   else if (const char *home = std::getenv("HOME"); home && *home)
     base = std::filesystem::path(home) / ".local" / "share";
   else
     return {};
+#endif
   std::string game = Application::GetProductName();
   if (game.empty())
     game = "CatEngine Game";
