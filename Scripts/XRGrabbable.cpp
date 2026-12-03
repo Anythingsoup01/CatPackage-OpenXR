@@ -22,12 +22,19 @@ void XRGrabbable::OnDestroy() {
   std::erase(s_All, this);
 }
 
+// A client playing online, and this a networked object: the server lends it to whoever holds it.
+static bool Networked(Object o) { return Network::IsClient() && o.HasComponent<NetworkObject>(); }
+
 void XRGrabbable::Release() {
   HandState &hand = Get().Hands[m_HeldBy];
   hand.Holding = 0;
   if (HasComponent<Rigidbody3D>())
     GetComponent<Rigidbody3D>().SetVelocity(V(hand.Velocity * ThrowMultiplier));
   m_HeldBy = -1;
+  if (m_Taken) {
+    m_Taken = false;
+    Network::ReleaseOwnership(*this); // (the server carries on from here, as it's moving)
+  }
 }
 
 void XRGrabbable::OnUpdate(float) {
@@ -42,6 +49,9 @@ void XRGrabbable::OnUpdate(float) {
     for (int h = 0; h < 2; ++h) {
       HandState &hand = Get().Hands[h];
       if (hand.Holding || !XR::WasPressed((XRHand)h, XRButton::Grip))
+        continue;
+      // (Someone else has it.)
+      if (Networked(*this) && Network::GetOwner(*this) != Network::ServerID && !Network::IsOwner(*this))
         continue;
       const XRPose grip = XR::ToWorld(hand.Grip);
       if (!grip.Valid)
@@ -59,6 +69,8 @@ void XRGrabbable::OnUpdate(float) {
         continue;
       m_HeldBy = h;
       hand.Holding = (uint64_t)*this;
+      if (Networked(*this))
+        m_Taken = Network::RequestOwnership(*this);
       const glm::quat handRotation = Q(grip.Rotation);
       m_OffsetRotation = KeepOffset ? glm::inverse(handRotation) * WorldRotation(*this) : glm::quat(1, 0, 0, 0);
       m_OffsetPosition = KeepOffset ? glm::inverse(handRotation) * (me - V(grip.Position)) : glm::vec3(0.0f);
@@ -70,8 +82,17 @@ void XRGrabbable::OnUpdate(float) {
   }
 
   HandState &hand = Get().Hands[m_HeldBy];
+  if (m_Taken && !Network::IsClient())
+    m_Taken = false; // (the connection went: nothing to give back)
   if (!XR::IsButtonDown((XRHand)m_HeldBy, XRButton::Grip) || hand.Holding != (uint64_t)*this) {
     Release();
+    return;
+  }
+  if (m_Taken && !Network::HasAuthority(*this)) {
+    // The server gave it to someone else first: let go of it.
+    m_Taken = false;
+    hand.Holding = 0;
+    m_HeldBy = -1;
     return;
   }
   // Held: where the hand puts it.

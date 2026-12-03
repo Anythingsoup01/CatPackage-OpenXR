@@ -43,7 +43,8 @@ off to play the open scene. The sample scripts the scenes use are in `Samples/Sc
 | XRRig | the play area | the session; head, controllers and hands; renders both eyes |
 | XRUIPointer | the rig | world-space UI with your hands: a fingertip (or a controller's tip) touching a panel presses it, and drags while it stays; or a laser, the trigger (or a pinch) clicking and dragging. UI made touch-only (`XR::SetTouchOnly(root, true)`) takes only touch: lasers stop short of it |
 | XRLocomotion | the rig | walk (left stick), snap or smooth turn (right stick), teleport (right stick forward, aim, let go) |
-| XRGrabbable | an object | grab with the grip (or a fist), let go to drop or throw |
+| XRGrabbable | an object | grab with the grip (or a fist), let go to drop or throw. Online (a Network Object on it, Transferable), grabbing takes it over: whoever holds it moves it for everyone, someone else's held object can't be taken, and letting go hands it back to the server, where it stays |
+| XRAvatar | an avatar (an Avatar component) | the body follows this headset and hands: head, arms, fingers closing with the grip, legs stepping. Online (a Network Object, owned by its player), only the owner's copy follows its headset; everyone else sees it move. Your own head is kept out of your eyes (on render layer *Own Head Render Layer*, which the Head camera stops drawing) but shows in mirrors, and the rig's hand models hide while the body's hands stand in (*Hide Rig Hands*) |
 | XRHandModel | a hand model under the rig | places its pieces on the hand's joints, finger by finger |
 
 Their settings are in the Inspector: which hand points, laser length, move speed, snap angle,

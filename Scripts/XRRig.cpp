@@ -1409,6 +1409,9 @@ void Apply(Object &object, const XRPose &pose) {
 // ---- The rig ----------------------------------------------------------------------------------
 
 void XRRig::OnStart() {
+  // A dedicated server (headless) has no headset and nobody to show it to: the rig stays as made.
+  if (Application::IsHeadless())
+    return;
   State &st = Get();
   const uint64_t frame = Application::GetFrameCount();
   if (st.Rig != 0 && st.Rig != (uint64_t)*this && frame - st.RigFrame <= 2) {
